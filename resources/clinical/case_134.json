@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Nour Hassan\n\nAge: 19 years\n\nGender: Female\n\nMedical History:\nMild seasonal allergies.\nHistory of acne since adolescence.\nNo known chronic illnesses.\n\nFamily History:\nNo significant dermatological conditions.\nNo family history of autoimmune diseases or hormonal disorders.\n\nSocial History:\nUniversity student under moderate stress due to exams.\nDiet includes high intake of dairy and processed foods.\nDoes not smoke or consume alcohol.",
+  "complaint_dic": "Persistent acne on the face and occasional dryness and flaking of the skin despite frequent use of over-the-counter products.",
+  "diagnosis_dic": "Primary Diagnosis: Mild to moderate acne vulgaris with associated dry skin due to over-cleansing or environmental factors. Differential Diagnosis: Irritant or contact dermatitis from using harsh skincare products. Seborrheic dermatitis.",
+  "lab_dic": "No lab tests ordered for this case, as the diagnosis is clinical and based on visual examination and patient history.",
+  "interaction_dic": "MEKAKO (Acne Soap):\nAntibacterial and cleansing agent to manage acne by reducing bacterial load and oil production.\nInstructions: Use twice daily (morning and evening) on affected areas, followed by rinsing with lukewarm water.\n\nMAREXAL (Skin Moisturizing Cream):\nHydrating cream to restore the skin barrier and combat dryness caused by acne treatments.\nInstructions: Apply to clean, dry skin once daily or as needed, avoiding areas with active acne."
+}

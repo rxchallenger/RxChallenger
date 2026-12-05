@@ -114,7 +114,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 1080.0
-offset_right = 1080.0
+offset_right = 1080.0002
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_q44is")
@@ -125,13 +125,9 @@ Clinical_Node = NodePath("Clinical")
 [node name="CaseMarginContainer" parent="." unique_id=822392967 instance=ExtResource("2_0ls0t")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -498.0
-offset_top = -811.0
-offset_right = 502.0
-offset_bottom = 136.0
+anchors_preset = 5
+offset_top = 60.0
+offset_bottom = 1007.0
 
 [node name="Speciality" parent="CaseMarginContainer/Panel" parent_id_path=PackedInt32Array(822392967, 35377892) index="0" unique_id=2140577637]
 offset_left = 0.0
@@ -471,10 +467,6 @@ theme_override_styles/focus = ExtResource("10_j1ypi")
 [node name="ToolsPanel" parent="." unique_id=1501458437 instance=ExtResource("11_o2a02")]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = -500.0
-offset_top = 147.0
-offset_right = 500.0
-offset_bottom = 301.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1964160]
 unique_name_in_owner = true
@@ -519,7 +511,5 @@ autostart = true
 [connection signal="timeout" from="CameraTimer" to="." method="_on_camera_timer_timeout"]
 
 [editable path="CaseMarginContainer"]
-[editable path="ToolsPanel"]
-[editable path="VirtualKeyboard"]
 [editable path="TipPanel"]
 [editable path="Clinical"]

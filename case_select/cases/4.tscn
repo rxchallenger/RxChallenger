@@ -125,13 +125,13 @@ Clinical_Node = NodePath("Clinical")
 [node name="CaseMarginContainer" parent="." unique_id=1112116760 instance=ExtResource("2_ijxy6")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -498.0
-offset_top = -811.0
-offset_right = 502.0
-offset_bottom = 136.0
+anchor_left = 0.50200003
+anchor_right = 0.50200003
+offset_left = -502.16016
+offset_top = 60.0
+offset_right = 497.83984
+offset_bottom = 1007.0
+grow_vertical = 2
 
 [node name="Speciality" parent="CaseMarginContainer/Panel" parent_id_path=PackedInt32Array(1112116760, 35377892) index="0" unique_id=2140577637]
 offset_left = 0.0
@@ -471,10 +471,6 @@ theme_override_styles/focus = ExtResource("10_iiddr")
 [node name="ToolsPanel" parent="." unique_id=888111849 instance=ExtResource("11_f86mn")]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = -500.0
-offset_top = 147.0
-offset_right = 500.0
-offset_bottom = 301.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1090291416]
 unique_name_in_owner = true

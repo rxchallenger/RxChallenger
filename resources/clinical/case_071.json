@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Ahmed Mostafa\n\nAge: 54 years\n\nGender: Male\n\nMedical History:\nChronic knee pain diagnosed as osteoarthritis (OA) for the past 5 years.\nMild hypertension managed with medication (losartan 50 mg daily).\nNo known drug allergies.\n\nSocial History:\nWorks a desk job with minimal physical activity.\nSmokes one pack of cigarettes per week.\n\nFamily History:\nFather had arthritis and required knee replacement surgery in his late 60s.",
+  "complaint_dic": "Primary Complaint: My knees hurt even more lately, and I struggle to go up and down stairs. Associated Symptoms: Stiffness in the morning lasting about 30 minutes. Occasional swelling and a cracking sound in the knees during movement.",
+  "diagnosis_dic": "Primary Diagnosis: Osteoarthritis (knee) – moderate stage. Differential Diagnosis: Rheumatoid arthritis (unlikely as no systemic or symmetrical joint involvement). Gout (ruled out due to absence of sudden, severe pain and lab confirmation).",
+  "lab_dic": "Complete Blood Count (CBC): Normal.\nErythrocyte Sedimentation Rate (ESR): Slightly elevated, consistent with mild inflammation.\nC-Reactive Protein (CRP): Within normal range.\n\nJoint X-Ray:\nReduced joint space in both knees, osteophyte formation.",
+  "interaction_dic": "Low Risk:\nGlucosamine and chondroitin are generally safe and do not interact with common antihypertensive medications."
+}

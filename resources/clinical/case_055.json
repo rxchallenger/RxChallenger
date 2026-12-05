@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Fatima Hassan\n\nAge: 34 years\n\nGender: Female\n\nMedical History:\nHistory of functional dyspepsia diagnosed two years ago.\nOccasional constipation and bloating episodes.\nNo known allergies.\n\nSocial History:\nSedentary lifestyle with irregular meal patterns.\nNon-smoker and non-alcoholic.\nDrinks 3-4 cups of coffee daily.",
+  "complaint_dic": "Primary Complaint: I’ve been feeling bloated and uncomfortable in my stomach after eating, with frequent belching. Associated Symptoms: Early satiety during meals. Intermittent abdominal pain (mild, non-radiating). Nausea without vomiting.",
+  "diagnosis_dic": "Primary Diagnosis: Functional Dyspepsia (Postprandial Distress Syndrome subtype). Differential Diagnosis: Gastroesophageal Reflux Disease (GERD) ruled out due to absence of significant heartburn. Gastritis excluded by absence of acute inflammation markers.",
+  "lab_dic": "Complete Blood Count (CBC):\nNormal hemoglobin and white blood cell count.\n\nStool Analysis:\nNegative for occult blood, no parasitic infection.\n\nAbdominal Ultrasound:\nNormal findings, ruling out structural abnormalities.",
+  "interaction_dic": "GASTORELIVE (Itopride):\nA prokinetic agent to improve gastric motility and alleviate symptoms like bloating and early satiety.\n\nVERDO (Peppermint Oil + Anise Oil + Ginger Oil):\nA natural formulation to relieve bloating and improve digestion through its antispasmodic and carminative properties."
+}

@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Mostafa Ali\n\nAge: 42 years\n\nGender: Male\n\nMedical History:\nHistory of chronic obstructive pulmonary disease (COPD).\nSeasonal allergic rhinitis.\nNo known drug allergies.\n\nSocial History:\nWorks as a construction supervisor, frequently exposed to dust and pollutants.\nSmoker (10 cigarettes/day for 20 years).\n\nFamily History:\nFather: Hypertension and diabetes.\nMother: Asthma.",
+  "complaint_dic": "I've had a persistent cough, shortness of breath, and mild fever for three days",
+  "diagnosis_dic": "Primary Diagnosis: Acute exacerbation of COPD due to bacterial respiratory tract infection. Differential Diagnosis: Asthma exacerbation (less likely due to smoking history and absence of wheezing). Viral upper respiratory infection (less likely due to elevated WBC count).",
+  "lab_dic": "Complete Blood Count (CBC):\nWBC: 12,500/μL (elevated, indicating infection).\nNeutrophils: 78% (elevated).\nLymphocytes: 18%.\nC-Reactive Protein (CRP): 35 mg/L (elevated, supporting bacterial infection).\n\nChest X-Ray:\nNo signs of pneumonia. Mild hyperinflation noted, consistent with COPD.\nLiver and Kidney Function Tests: Normal.",
+  "interaction_dic": "Ephedrine + Ciprofloxacin:\nCiprofloxacin can increase the plasma concentration of theophylline, potentially leading to toxicity (e.g., nausea, tremors, palpitations). Monitor theophylline levels and symptoms.\n\nIbuprofen + Hydroxyzine:\nMinimal interaction; use ibuprofen cautiously to avoid gastrointestinal irritation."
+}

@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Ahmed Saleh\n\nAge: 19 years\n\nGender: Male\n\nMedical History:\nRecurring acne flare-ups over the past 2 years.\nNo known allergies.\nNo chronic medical conditions.\n\nSocial History:\nUniversity student with stress-induced flare-ups during exams.\nDiet includes occasional fast food and sugary snacks.\n\nFamily History:\nBoth parents had a history of acne during adolescence.",
+  "complaint_dic": "Primary Complaint: My acne is getting worse, with redness and occasional pus-filled bumps. Associated Symptoms: Painful cystic lesions on the face and upper back. Persistent redness and post-inflammatory hyperpigmentation in affected areas.",
+  "diagnosis_dic": "Primary Diagnosis: Moderate to Severe Acne Vulgaris with inflammation and secondary bacterial infection. Differential Diagnosis: Folliculitis or hormonal imbalance (less likely based on history and clinical findings).",
+  "lab_dic": "Routine lab tests were not required for this case. Diagnosis made clinically.",
+  "interaction_dic": "ACNESTOP + DALACIN:\nNo significant interactions; both act synergistically to reduce acne severity.\n\nFUSIZON + ACNESTOP/DALACIN:\nHydrocortisone may reduce inflammation but should be used sparingly to avoid skin thinning or rebound effects.\n\nGeneral Notes:\nMonitor for signs of antibiotic resistance or skin irritation."
+}

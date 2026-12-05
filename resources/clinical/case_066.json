@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Ahmed Khaled\n\nAge: 34 years\n\nGender: Male\n\nMedical History:\nNo significant past medical history.\nHas a history of atopic dermatitis diagnosed in childhood, currently well-managed.\nNo known allergies.\n\nSocial History:\nWorks as an accountant in an office environment.\nNon-smoker, consumes alcohol occasionally.\nNo recent travel or changes in environment.\n\nFamily History:\nNo family history of skin disorders or autoimmune diseases.",
+  "complaint_dic": "Primary Complaint: I have a persistent rash on my arms and legs that won’t go away. Associated Symptoms: Itching and discomfort, particularly in the evenings. Rash has been present for about 2 months and has not improved with over-the-counter creams. No fever or systemic symptoms reported.",
+  "diagnosis_dic": "Primary Diagnosis: Contact dermatitis, likely due to irritants or allergens from environmental exposure. Differential Diagnosis: Atopic dermatitis flare-up. Psoriasis. Fungal infections (less likely due to clinical presentation).",
+  "lab_dic": "Complete Blood Count (CBC):\nNormal with no signs of infection or anemia.\n\nSkin Scraping (if indicated):\nNegative for fungal elements.\n\nAllergy Testing:\nPatch testing could be considered if contact dermatitis is suspected; however, not performed during this visit.",
+  "interaction_dic": "Minimal risk of interaction between these supplements/topical agents.\nBoth are complementary in addressing skin hydration and mild irritation."
+}

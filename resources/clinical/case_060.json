@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Mahmoud Hassan\n\nAge: 55 years\n\nGender: Male\n\nMedical History:\nHistory of gout diagnosed 3 years ago.\nFrequent episodes of abdominal discomfort and bloating.\nNo known drug allergies.\n\nSocial History:\nWorks as an accountant, leading a sedentary lifestyle.\nRegular consumption of high-purine foods such as red meat and seafood.\nDrinks alcohol occasionally.\n\nFamily History:\nFather had a history of gout and hypertension.",
+  "complaint_dic": "Primary Complaint: I've been experiencing bloating, stomach discomfort, and joint pain in my big toe. Associated Symptoms: Recurrent abdominal cramps, especially after meals. Pain and swelling in the right big toe joint.",
+  "diagnosis_dic": "Primary Diagnosis: Gouty Arthritis with Irritable Bowel Syndrome (IBS). Differential Diagnosis: Dyspepsia due to medications or diet. Other forms of arthritis (less likely given history and symptoms).",
+  "lab_dic": "Complete Blood Count (CBC): Normal\nUric Acid Level: Elevated at 8.5 mg/dL (normal range: 3.5–7.2 mg/dL).\nLiver and Kidney Function Tests: Normal\nCRP (C-Reactive Protein): Elevated, suggesting inflammation.",
+  "interaction_dic": "COLOVATIL + ITOMASH:\nNo significant interactions; both target gastrointestinal symptoms synergistically.\n\nCOLOVATIL + ANDOURISTAT:\nMonitor for CNS effects such as drowsiness due to sulpiride.\n\nITOMASH + ANDOURISTAT:\nNo direct interactions."
+}

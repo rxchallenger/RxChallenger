@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Ahmed Salim\n\nAge: 45 years\n\nGender: Male\n\nMedical History:\nHistory of osteoarthritis diagnosed 5 years ago, managed with NSAIDs as needed.\nNo previous surgeries related to the musculoskeletal system.\nNo known drug allergies.\n\nSocial History:\nWorks as an office manager.\nSedentary lifestyle, occasional walking for exercise.\nNon-smoker, drinks alcohol socially.\n\nFamily History:\nFamily history of osteoarthritis in mother and father.",
+  "complaint_dic": "I've been experiencing persistent pain and swelling in my right knee for the past month, especially after sitting for long periods.",
+  "diagnosis_dic": "Primary Diagnosis: Osteoarthritis of the right knee, with associated pain and swelling.",
+  "lab_dic": "Physical Examination:\nSwelling and tenderness noted on the medial aspect of the right knee.\nRange of motion is limited due to pain.\nNo signs of redness or warmth suggestive of infection.\n\nImaging Studies:\nX-ray of the right knee: Mild joint space narrowing and osteophyte formation consistent with osteoarthritis.",
+  "interaction_dic": "ALPHINTERN (Chymotrypsin + Trypsin):\nGenerally well-tolerated with a low risk of significant drug interactions.\nCaution is advised if the patient is taking anticoagulants (e.g., warfarin) due to the potential for increased bleeding risk, although this is minimal."
+}

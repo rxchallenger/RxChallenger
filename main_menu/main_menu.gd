@@ -123,23 +123,23 @@ func _on_website_button_button_down() -> void:
 	OS.shell_open("https://imc-hub.github.io/digital-solutions/rx-challenger")
 func _on_faq_button_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
-	OS.shell_open("https://imc-hub.github.io/faq")
+	OS.shell_open("https://imc-hub.github.io/digital-solutions/rx-challenger/faq")
 func _on_privacy_button_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
-	OS.shell_open("https://imc-hub.github.io/privacy")
+	OS.shell_open("https://imc-hub.github.io/digital-solutions/rx-challenger/privacy")
 func _on_terms_button_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
-	OS.shell_open("https://imc-hub.github.io/terms")
+	OS.shell_open("https://imc-hub.github.io/digital-solutions/rx-challenger/terms")
 func _on_about_us_button_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
-	OS.shell_open("https://imc-hub.github.io/about")
+	OS.shell_open("https://imc-hub.github.io/digital-solutions/rx-challenger/about")
 func _on_contact_us_button_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
-	OS.shell_open("https://imc-hub.github.io/contact")
+	OS.shell_open("https://imc-hub.github.io/digital-solutions/rx-challenger/contact")
 
 func _on_imc_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
-	OS.shell_open("https://imc-hub.github.io/")
+	OS.shell_open("https://imc-hub.github.io")
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "Out":

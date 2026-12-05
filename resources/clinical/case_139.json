@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Fatma Nabil\n\nAge: 35 years\n\nGender: Female\n\nMedical History:\nHistory of seasonal allergic conjunctivitis.\nNo known drug allergies.\nNo systemic conditions like diabetes or hypertension.\n\nFamily History:\nMother with dry eye syndrome.\n\nSocial History:\nWorks as a data analyst, spends prolonged hours in front of a screen.\nOccasional contact lens user, primarily for social events.",
+  "complaint_dic": "Persistent eye redness, dryness, and a gritty sensation in both eyes for two weeks.",
+  "diagnosis_dic": "Primary Diagnosis: Moderate dry eye syndrome with mild corneal irritation. Differential Diagnoses: Meibomian gland dysfunction (MGD). Ocular surface inflammation secondary to environmental factors.",
+  "lab_dic": "Schirmer Test:\nLeft Eye: 5 mm (reduced tear production).\nRight Eye: 6 mm (reduced tear production).\nTear Break-Up Time (TBUT): 6 seconds (shortened, indicating tear film instability).\n\nOcular Surface Staining: Positive with fluorescein dye, showing punctate epithelial erosions.",
+  "interaction_dic": "Prednisolone + Vitamin A Palmitate:\nNo significant interaction; both support healing and inflammation reduction.\nLong-term use of corticosteroids like OPTIPRED should be monitored for increased intraocular pressure or cataract formation."
+}

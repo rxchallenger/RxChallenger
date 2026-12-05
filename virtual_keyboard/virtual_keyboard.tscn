@@ -9,15 +9,12 @@
 
 [node name="VirtualKeyboard" type="Control" unique_id=1732730614]
 layout_mode = 3
-anchors_preset = 8
+anchors_preset = 13
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 1.0
 offset_left = -540.0
-offset_top = -960.0
 offset_right = 540.0
-offset_bottom = 960.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -26,10 +23,10 @@ script = ExtResource("1_65jgd")
 
 [node name="SolvingPanel" type="Panel" parent="." unique_id=134795614]
 layout_mode = 0
-offset_left = 42.0
-offset_top = 1274.0
-offset_right = 1042.0
-offset_bottom = 1481.0
+offset_left = 40.0
+offset_top = 1362.0
+offset_right = 1040.0
+offset_bottom = 1569.0
 mouse_filter = 2
 theme_override_styles/panel = ExtResource("3_xfky4")
 
@@ -58,12 +55,13 @@ mouse_filter = 1
 placeholder_text = "Type Medication Name"
 alignment = 1
 max_length = 18
-editable = false
+keep_editing_on_text_submit = true
 context_menu_enabled = false
+backspace_deletes_composite_character_enabled = true
 middle_mouse_paste_enabled = false
 selecting_enabled = false
+deselect_on_focus_loss_enabled = false
 drag_and_drop_selection_enabled = false
-virtual_keyboard_enabled = false
 text_direction = 1
 language = "en"
 
@@ -90,20 +88,26 @@ disabled = true
 text = "Char: 0"
 
 [node name="KeyboardPanel" type="Panel" parent="." unique_id=1269089906]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
 offset_left = 42.0
-offset_top = 1489.0
+offset_top = 1537.0
 offset_right = 1042.0
-offset_bottom = 1898.0
+offset_bottom = 2060.0
 mouse_filter = 2
 theme_override_styles/panel = ExtResource("3_xfky4")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="KeyboardPanel" unique_id=724231486]
-layout_mode = 0
-offset_left = 35.0
-offset_top = 28.0
-offset_right = 970.0
-offset_bottom = 380.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.50200003
+anchor_top = 0.054
+anchor_right = 0.50200003
+anchor_bottom = 1.042
+offset_left = -467.00003
+offset_top = -0.26800156
+offset_right = 467.99997
+offset_bottom = -50.764038
 theme_override_constants/separation = 20
 
 [node name="HBoxContainer" type="HBoxContainer" parent="KeyboardPanel/VBoxContainer" unique_id=559512780]
@@ -283,5 +287,10 @@ text = "Enter"
 wait_time = 0.5
 one_shot = true
 
+[node name="FilterTimer" type="Timer" parent="." unique_id=13685860]
+wait_time = 0.15
+one_shot = true
+
 [connection signal="text_changed" from="SolvingPanel/VBoxContainer/LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="FilterTimer" to="." method="_on_filter_timer_timeout"]

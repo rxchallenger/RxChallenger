@@ -127,11 +127,15 @@ unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -498.0
-offset_top = -811.0
-offset_right = 502.0
-offset_bottom = 136.0
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -1140.0
+offset_right = 500.0
+offset_bottom = -193.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="Speciality" parent="CaseMarginContainer/Panel" parent_id_path=PackedInt32Array(997980430, 35377892) index="0" unique_id=2140577637]
 offset_left = 0.0
@@ -291,10 +295,16 @@ theme_override_styles/focus = ExtResource("10_5i7i6")
 [node name="ToolsPanel" parent="." unique_id=923871921 instance=ExtResource("11_xw4hj")]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = -500.0
-offset_top = 147.0
-offset_right = 500.0
-offset_bottom = 301.0
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -540.0
+offset_right = -540.0
+offset_bottom = -2400.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1496288283]
 unique_name_in_owner = true

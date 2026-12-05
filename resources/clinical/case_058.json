@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Mariam Abdallah\n\nAge: 27 years\n\nGender: Female\n\nMedical History:\nOccasional dry skin during winter months.\nNo history of allergies or chronic dermatological conditions.\n\nSocial History:\nWorks as an office assistant, frequently exposed to air-conditioned environments.\nModerate water intake.\n\nFamily History:\nMother has a history of eczema.",
+  "complaint_dic": "Primary Complaint: My skin feels excessively dry and flaky, especially on my arms and legs. Associated Symptoms: Tightness and mild itching of the skin. Visible scaling and dull appearance in affected areas.",
+  "diagnosis_dic": "Primary Diagnosis: Xerosis (Dry Skin) likely exacerbated by environmental factors such as cold weather and low humidity. Differential Diagnosis: Mild eczema or early-stage psoriasis (less likely due to absence of inflammation and lesions).",
+  "lab_dic": "No laboratory investigations were required for this case.\nDiagnosis made based on clinical presentation and history.",
+  "interaction_dic": "LUMIERE:\nMinimal systemic absorption; no significant drug interactions expected.\nSafe for use in individuals with no history of topical allergies."
+}

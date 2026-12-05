@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Salma Ahmed\n\nAge: 32 years\n\nGender: Female\n\nMedical History:\nIrritable Bowel Syndrome (IBS) for 5 years\nNo known allergies\nIntermittent tension headaches\n\nLifestyle:\nOffice worker with a sedentary lifestyle\nNon-smoker\nRegular caffeine intake (2–3 cups/day)",
+  "complaint_dic": "Primary Complaint: Recurrent abdominal cramping, bloating, and excessive gas for the past 3 days. Associated Symptoms: Mild headache, Loss of appetite",
+  "diagnosis_dic": "Primary Diagnosis: Exacerbation of Irritable Bowel Syndrome (IBS) triggered by stress or dietary changes. Secondary Diagnosis: Tension-Type Headache due to stress or prolonged sedentary posture.",
+  "lab_dic": "Complete Blood Count (CBC):\nWBC: 6,500/µL (normal)\nHemoglobin: 13.1 g/dL (normal)\nPlatelets: 280,000/µL (normal)\n\nRenal Function Tests:\nUrea: 28 mg/dL (normal)\nCreatinine: 0.9 mg/dL (normal)\n\nLiver Function Tests:\nAST/ALT: Within normal limits\n\nStool Analysis:\nNo ova, parasites, or blood detected\nPositive for undigested food particles (suggestive of IBS)",
+  "interaction_dic": "SPASMODIGESTIN (Dicyclomine + Simethicone) + ADOL (Paracetamol):\nRisk: Minimal interaction; safe combination for symptomatic relief of abdominal discomfort and headache.\nManagement: Monitor for rare side effects like drowsiness from dicyclomine."
+}

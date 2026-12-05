@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Ali Mansour\n\nAge: 27 years\n\nGender: Male\n\nMedical History:\nSeasonal Allergic Conjunctivitis diagnosed three years ago.\nNo known chronic illnesses.\nNo history of prior eye surgeries or trauma.\n\nSocial History:\nWorks as a software developer with long hours in front of a screen.\nNo smoking or alcohol consumption.",
+  "complaint_dic": "Primary Complaint: My left eye has been red, watery, and painful for the past two days. Associated Symptoms: Eye discharge (yellowish). Mild swelling of the eyelids. Blurred vision in the affected eye.",
+  "diagnosis_dic": "Primary Diagnosis: Bacterial Conjunctivitis in the left eye, likely caused by improper hygiene or environmental exposure. Differential Diagnosis: Viral conjunctivitis or an allergic reaction ruled out based on symptoms and discharge characteristics.",
+  "lab_dic": "Tear Sample Culture: Growth of Staphylococcus aureus confirming bacterial etiology.\nComplete Blood Count (CBC):\nMild leukocytosis (WBC = 12,000/mm³) indicative of an infection.",
+  "interaction_dic": "No significant interactions as CIPROCIN is applied topically with minimal systemic absorption."
+}

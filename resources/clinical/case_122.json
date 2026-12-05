@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Youssef Mahmoud\n\nAge: 9 years\n\nGender: Male\n\nMedical History:\nHistory of seasonal allergies (allergic rhinitis).\nPrevious episode of acute otitis media 2 years ago, resolved with antibiotics.\nNo significant chronic illnesses.\n\nFamily History:\nMother has asthma.\nNo family history of autoimmune or metabolic diseases.\nAllergies: Penicillin allergy (documented rash and swelling after use).",
+  "complaint_dic": "Fever (38.5°C), sore throat, difficulty swallowing, and fatigue for the past 3 days.",
+  "diagnosis_dic": "Primary Diagnosis: Acute pharyngitis caused by bacterial infection (likely Streptococcus pyogenes). Differential Diagnoses: Viral pharyngitis. Allergic rhinitis exacerbation.",
+  "lab_dic": "Complete Blood Count (CBC):\nWBC: 14,000/μL (elevated, indicative of infection).\nNeutrophils: 75% (elevated, bacterial infection suggested).\nLymphocytes: 20%.\nPlatelets: 220,000/μL (normal).\n\nC-Reactive Protein (CRP):\n30 mg/L (elevated, indicative of inflammation).\n\nRapid Antigen Detection Test (RADT):\nPositive for Streptococcus pyogenes.\n\nThroat Swab Culture:\nAwaiting results (pending).",
+  "interaction_dic": "KLACID + Dexamethasone:\nClarithromycin can increase the serum concentration of dexamethasone, potentially enhancing corticosteroid side effects (e.g., mood changes, glucose elevation).\nMonitoring for any signs of corticosteroid-related side effects is recommended.\n\nKLACID + Allergy History:\nAlternative to penicillin-based antibiotics to avoid allergic reactions."
+}

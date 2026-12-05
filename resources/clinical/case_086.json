@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Ahmed Khaled\n\nAge: 7 years\n\nGender: Male\n\nMedical History:\nNo significant medical history.\nUp-to-date with vaccinations.\nAllergic rhinitis (seasonal allergies).\nNo known drug allergies.\n\nSocial History:\nLives with parents and an older sister.\nAttends school and participates in sports activities.\n\nFamily History:\nMother: Allergies (hay fever).\nFather: No significant health issues.",
+  "complaint_dic": "My son has had a fever, runny nose, and cough for the past three days, and he is feeling very tired.",
+  "diagnosis_dic": "Primary Diagnosis: Upper respiratory tract infection (URI), likely viral in origin. Differential Diagnoses: Bacterial sinusitis. Allergic rhinitis exacerbation.",
+  "lab_dic": "Complete Blood Count (CBC):\nWhite Blood Cell Count (WBC): 9,500/µL (normal; normal range: 4,000–11,000/µL).\nHemoglobin: 13.5 g/dL (normal).\nPlatelets: 250,000/µL (normal).\n\nRapid Antigen Test for Influenza:\nNegative.\n\nStreptococcal Test:\nNegative.",
+  "interaction_dic": "Cefadroxil:\nGenerally safe but may enhance effects of anticoagulants (e.g., warfarin). Monitor for increased bleeding.\n\nChlorpheniramine:\nSedative effects may be increased when used with other CNS depressants (e.g., alcohol, benzodiazepines).\n\nPseudoephedrine:\nMay interact with MAO inhibitors and increase blood pressure. Use with caution in children with hypertension."
+}

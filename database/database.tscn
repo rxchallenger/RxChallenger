@@ -20,7 +20,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(1126, 148), Vector2(42, 148)]
+"values": [Vector2(1126, 60), Vector2(40, 60)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -72,7 +72,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(-1083, 148), Vector2(42, 148)]
+"values": [Vector2(-1083, 60), Vector2(40, 60)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -124,7 +124,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(42, 148), Vector2(-1022, 148)]
+"values": [Vector2(40, 60), Vector2(-1022, 60)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -176,7 +176,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(42, 148), Vector2(-1022, 148)]
+"values": [Vector2(40, 60), Vector2(-1022, 60)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -227,7 +227,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1080, 148)]
+"values": [Vector2(1080, 60)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -277,15 +277,12 @@ _data = {
 
 [node name="Database" type="Control" unique_id=358119029 node_paths=PackedStringArray("ContentVBoxContainer", "ContentScrollContainer")]
 layout_mode = 3
-anchors_preset = 8
+anchors_preset = 13
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 1.0
 offset_left = -540.0
-offset_top = -960.0
 offset_right = 540.0
-offset_bottom = 960.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_v5u7w")
@@ -296,17 +293,14 @@ ContentScrollContainer = NodePath("DatabaseMarginContainer/Panel/ContentScrollCo
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.507
-anchor_top = 0.5
-anchor_right = 0.507
-anchor_bottom = 0.5
-offset_left = 532.43994
-offset_top = -812.0
-offset_right = 1532.44
-offset_bottom = 300.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 540.0
+offset_top = 60.0
+offset_right = 1540.0
+offset_bottom = 1349.0
 grow_horizontal = 2
-grow_vertical = 2
 theme = ExtResource("1_nkv3q")
 
 [node name="Panel" type="Panel" parent="DatabaseMarginContainer" unique_id=1624012002]
@@ -359,9 +353,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -465.5
-offset_top = -403.5
+offset_top = -522.5
 offset_right = 468.5
-offset_bottom = 485.5
+offset_bottom = 620.5
 grow_horizontal = 2
 grow_vertical = 2
 follow_focus = true

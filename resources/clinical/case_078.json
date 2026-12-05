@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Mahmoud Ali\n\nAge: 52 years\n\nGender: Male\n\nMedical History:\nChronic hemorrhoids.\nIntermittent episodes of urinary tract infections (UTIs).\nNo known drug allergies.\n\nSocial History:\nSedentary lifestyle with prolonged sitting at work.\nOccasional smoker and moderate coffee consumption.\n\nFamily History:\nFather: Benign prostatic hyperplasia (BPH).\nMother: History of varicose veins.",
+  "complaint_dic": "I have pain and difficulty urinating, along with swelling and discomfort in the anal area.",
+  "diagnosis_dic": "Primary Diagnosis: Acute urinary tract infection (UTI) and exacerbated hemorrhoids. Differential Diagnosis: Prostatitis (less likely given no fever or perineal pain). Anal fissure.",
+  "lab_dic": "Urinalysis:\nAppearance: Cloudy.\npH: 5.5.\nWBCs: 20-25/high-power field (HPF) (elevated).\nRBCs: 2-4/HPF.\nBacteria: Positive.\n\nCBC:\nWBC: 11,000/μL (mild leukocytosis).\nHemoglobin: 14.2 g/dL.\nCRP: 20 mg/L (elevated, indicating inflammation).\n\nDigital Rectal Examination (DRE):\nExternal hemorrhoids noted, no thrombosis.\nNo prostate enlargement or tenderness.",
+  "interaction_dic": "Diosmin + Ketorolac:\nNo significant interaction; both drugs can be used concurrently.\n\nKetorolac + Povidone Iodine:\nNo interaction; topical antiseptic use does not affect systemic NSAIDs."
+}

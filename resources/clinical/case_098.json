@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Fatima Ahmed\n\nAge: 32 years\n\nGender: Female\n\nMedical History:\nHistory of atopic dermatitis, managed with topical corticosteroids.\nNo known drug allergies.\nNo chronic illnesses or surgeries.\n\nSocial History:\nWorks as a graphic designer.\nLives with her husband and two children.\nNon-smoker, moderate alcohol use.\n\nFamily History:\nFamily history of allergies and eczema.",
+  "complaint_dic": "I have developed a red, itchy rash on my left forearm that has been worsening over the past week.",
+  "diagnosis_dic": "Primary Diagnosis: Contact dermatitis, likely due to an irritant or allergen exposure. Secondary Diagnosis: Superinfection of the dermatitis with bacterial infection, indicated by the presence of crusting and discharge.",
+  "lab_dic": "Physical Examination:\nErythematous, raised, and itchy rash on the left forearm, with some areas exhibiting crusting and oozing.\nNo signs of systemic infection (no fever, lymphadenopathy).\n\nSkin Swab:\nBacterial culture: Positive for Staphylococcus aureus.",
+  "interaction_dic": "FUSIDERM (Fusidic acid):\nGenerally safe to use with most medications; however, caution is advised if the patient is using other topical agents, as they can potentially affect the absorption of fusidic acid.\nMonitor for any signs of local irritation or allergic reaction."
+}

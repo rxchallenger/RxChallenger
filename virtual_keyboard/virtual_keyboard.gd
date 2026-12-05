@@ -11,9 +11,11 @@ extends Control
 @onready var enter_button = %Enter
 @onready var letter_count = %LetterCount
 @onready var timer = $Timer
+@onready var filter_timer = $FilterTimer
 
 var accept_input := true
 var updating_text := false
+var pending_filter_text := ""
 
 func _ready() -> void:
 	connect_button_signals()
@@ -70,7 +72,9 @@ func line_edit_typing(button_name: String) -> void:
 	update_buttons()
 	update_letter_count()
 
-	filter_database(line_edit.text.to_upper())
+	# Use debounced filtering for consistency
+	pending_filter_text = line_edit.text.to_upper()
+	filter_timer.start()
 
 	ScriptGlobal.current_text.emit(line_edit.text)
 
@@ -105,7 +109,9 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 	update_buttons()
 	update_letter_count()
 
-	filter_database(filtered_text)
+	# Debounced filtering - restart timer on each keystroke
+	pending_filter_text = filtered_text
+	filter_timer.start()
 
 	ScriptGlobal.current_text.emit(line_edit.text)
 
@@ -114,6 +120,11 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 		audio_player.play()
 
 	updating_text = false
+
+
+func _on_filter_timer_timeout() -> void:
+	"""Debounced database filtering - only runs after user stops typing for 150ms"""
+	filter_database(pending_filter_text)
 
 func filter_database(search_text: String) -> void:
 

@@ -1,5 +1,9 @@
 extends Control
 
+# AdMob classes (global classes, no preload needed)
+# const OnUserEarnedRewardListener := preload("res://addons/admob/src/api/listeners/OnUserEarnedRewardListener.gd")
+# const RewardedItem := preload("res://addons/admob/src/api/core/RewardedItem.gd")
+
 #region Declaration
 var ScenePath :String
 var home_icon = preload("res://assets/icons/home.webp")
@@ -15,6 +19,9 @@ var current_score :int
 var target_score :int
 var rewarded_ad : RewardedAd
 var rewarded_ad_load_callback := RewardedAdLoadCallback.new()
+var on_user_earned_reward_listener := OnUserEarnedRewardListener.new()
+var rewarded_ad_loading : bool = false
+var rewarded_ad_unit_id : String = ""
 var zoom_min :Vector2 = Vector2(1.00001,1.00001)
 var zoom_max :Vector2 = Vector2(1.3000001,1.3000001)
 var zoom_speed :Vector2 = Vector2(0.15,0.15)
@@ -32,13 +39,15 @@ func _enter_tree() -> void:
 	%CaseMarginContainer/%Label.text = "Case "+self.name+" - "+%CaseMarginContainer/%Speciality.text
 	ScriptGlobal.answer_signal.connect(Solve)
 	ScriptGlobal.current_text.connect(CheckLineEdit)
+
+	# Setup rewarded ad reward listener
+	on_user_earned_reward_listener.on_user_earned_reward = _on_user_earned_reward
 func _process(_delta: float) -> void:
-	%ToolsPanel/%CDLabel.text = "%02d:%02d" % Time_Left()
 	$Camera2D.zoom = lerp($Camera2D.zoom, desired_zoom, 0.15)
 	#%ToolsPanel/%CDTimer.set_wait_time(0.01)
 
-
 func _ready() -> void:
+
 	await get_tree().process_frame
 	ScriptGlobal.current_case = str_to_var(self.name)
 	ScriptGlobal.current_scene = get_tree().current_scene
@@ -63,7 +72,7 @@ func _ready() -> void:
 	_SolvedButton(true,Color(1,1,1,0))
 
 	_on_load_banner_pressed()
-	_on_load_interstitial_pressed()
+	_load_rewarded_ad()
 	rewarded_ad_load_callback.on_ad_failed_to_load = on_rewarded_ad_failed_to_load
 	rewarded_ad_load_callback.on_ad_loaded = on_rewarded_ad_loaded
 
@@ -71,13 +80,15 @@ func _ready() -> void:
 
 func _SignalsConnect()->void:
 	%ToolsPanel/%CDTimer.timeout.connect(_on_cd_timer_timeout)
-	%ToolsPanel/%HistoryButton.button_down.connect(_on_history_button_button_down)
-	%ToolsPanel/%ComplaintButton.button_down.connect(_on_complaint_button_button_down)
-	%ToolsPanel/%DiagnosisButton.button_down.connect(_on_diagnosis_button_button_down)
-	%ToolsPanel/%LabButton.button_down.connect(_on_lab_button_button_down)
-	%ToolsPanel/%InteractionButton.button_down.connect(_on_interaction_button_button_down)
+	%ToolsPanel/%CDLabelTimer.timeout.connect(_on_cd_label_timer_timeout)
+	%ToolsPanel/%HistoryButton.button_down.connect(_on_clinical_button_down.bind("HistoryButton"))
+	%ToolsPanel/%ComplaintButton.button_down.connect(_on_clinical_button_down.bind("ComplaintButton"))
+	%ToolsPanel/%DiagnosisButton.button_down.connect(_on_clinical_button_down.bind("DiagnosisButton"))
+	%ToolsPanel/%LabButton.button_down.connect(_on_clinical_button_down.bind("LabButton"))
+	%ToolsPanel/%InteractionButton.button_down.connect(_on_clinical_button_down.bind("InteractionButton"))
 	%ToolsPanel/%SolvedButton.button_down.connect(_on_solved_button_button_down)
 	%ToolsPanel/%HelpButton.button_down.connect(_on_help_button_button_down)
+	%ToolsPanel/%RewardButton.button_down.connect(_on_show_pressed)
 	pass
 
 func _SolvedButton(boolean:bool,colour:Color) ->void:
@@ -90,6 +101,26 @@ func _HelpButton(boolean:bool,colour:Color) ->void:
 
 
 #region Admob
+func _get_rewarded_ad_unit_id() -> String:
+	if OS.get_name() == "Android":
+		return "ca-app-pub-3213953831362227/8327570866"
+	elif OS.get_name() == "iOS":
+		return "ca-app-pub-3940256099942544/1712485313"
+	return ""
+
+func _load_rewarded_ad() -> void:
+	"""Load rewarded ad with loading state"""
+	if rewarded_ad_loading:
+		return
+
+	rewarded_ad_loading = true
+	%ToolsPanel/%RewardButton.text = "⏳ Loading ad..."
+	%ToolsPanel/%RewardButton.disabled = true
+
+	var unit_id = _get_rewarded_ad_unit_id()
+	rewarded_ad_unit_id = unit_id
+	RewardedAdLoader.new().load(unit_id, AdRequest.new(), rewarded_ad_load_callback)
+
 func _on_load_banner_pressed() -> void:
 	var unit_id : String
 	if OS.get_name() == "Android":
@@ -101,6 +132,7 @@ func _on_load_banner_pressed() -> void:
 		#Google's = "ca-app-pub-3940256099942544/2934735716"
 	var ad_view := AdView.new(unit_id, AdSize.LEADERBOARD, AdPosition.Values.TOP)
 	ad_view.load_ad(AdRequest.new())
+
 func _on_load_interstitial_pressed() -> void:
 	var unit_id : String
 	if OS.get_name() == "Android":
@@ -112,14 +144,36 @@ func _on_load_interstitial_pressed() -> void:
 		#Google's = "ca-app-pub-3940256099942544/1712485313"
 
 	RewardedAdLoader.new().load(unit_id, AdRequest.new(), rewarded_ad_load_callback)
+
 func on_rewarded_ad_failed_to_load(adError : LoadAdError) -> void:
-	print(adError.message)
+	print("Rewarded ad failed to load: ", adError.message)
+	rewarded_ad_loading = false
+	%ToolsPanel/%RewardButton.text = "❌ Ad failed - Tap to retry"
+	%ToolsPanel/%RewardButton.disabled = false
+
 @warning_ignore("shadowed_variable")
 func on_rewarded_ad_loaded(rewarded_ad : RewardedAd) -> void:
 	self.rewarded_ad = rewarded_ad
+	rewarded_ad_loading = false
+	# Don't enable button yet - wait for countdown timer to finish
+	# Button will be enabled in _on_cd_timer_timeout()
+	if %ToolsPanel/%CDTimer.time_left > 0:
+		%ToolsPanel/%RewardButton.text = "⏳ Loading ad..."
+		%ToolsPanel/%RewardButton.disabled = true
+	else:
+		%ToolsPanel/%RewardButton.text = "🎁 Watch Ad & Reveal 1 Drug"
+		%ToolsPanel/%RewardButton.disabled = false
+
 func _on_show_pressed():
 	if rewarded_ad:
-		rewarded_ad.show()
+		rewarded_ad.show(on_user_earned_reward_listener)
+		# Pre-load next ad after showing
+		_load_rewarded_ad()
+
+func _on_user_earned_reward(rewarded_item : RewardedItem) -> void:
+	print("User earned reward: ", rewarded_item.amount, rewarded_item.type)
+	# Reveal one unsolved drug
+	_on_help_button_button_down()
 #endregion
 
 
@@ -128,9 +182,16 @@ func Time_Left() -> Array:
 	var minute = floor(time_left / 60)
 	var second = int(time_left) % 60
 	return [minute, second]
+
+func _on_cd_label_timer_timeout() -> void:
+	"""Update countdown label once per second instead of every frame"""
+	%ToolsPanel/%CDLabel.text = "%02d:%02d" % Time_Left()
+
 func _on_cd_timer_timeout() -> void:
-	_on_load_interstitial_pressed()
+	_load_rewarded_ad()
 	_HelpButton(false,Color(1,1,1,1))
+	%ToolsPanel/%RewardButton.text = "🎁 Watch Ad & Reveal 1 Drug"
+	%ToolsPanel/%RewardButton.disabled = false
 func Score_Logic() -> void:
 	for DrugButtons_Node in DrugButtons_Nodes:
 		target_score +=1
@@ -195,37 +256,38 @@ func Show_Tip_Pannel(Trade :String, node :Node):
 	elif node is TextureButton:
 		%TipPanel/%TradeMarginContainer.hide()
 		%TipPanel/%AlternativesMarginContainer.hide()
-	for DrugTexture in DrugsGlobal.get_children():
-		if Trade == DrugTexture.name:
-			var trade_name :String = Trade
-			#var picture :Texture2D = DrugTexture.get_texture()
-			var alternatives :String = DrugsGlobal.alternatives_dictionary.get(Trade)
-			var generic_name :String = DrugsGlobal.generic_dictionary.get(Trade)
-			var data :String = DrugsGlobal.drugdata_dictionary.get(generic_name)
-			%TipPanel/%TradeLabel.text = trade_name
-			#%TipPanel/%TradePicture.set_texture(picture)
-			%TipPanel/%AlternativesText.text = alternatives
-			%TipPanel/%DrugDataLabel.text = generic_name
-			%TipPanel/%DrugDataText.text = data
 
-			if OS.has_feature("web"):
-				print("Running on the web!")
-				var base_url :String = "https://raw.githubusercontent.com/rxchallenger/RxChallenger/main/assets/drugs/"
-				var image_url :String
-				var url_drug = Trade.to_lower()
-				image_url = base_url + url_drug + ".webp"
-				var ImageWeb_instance = ImageWeb_scene.instantiate()
-				add_child(ImageWeb_instance)
-				ImageWeb_instance.url = image_url
-				print("ImageWeb_instance.url: ", ImageWeb_instance.url)
-				ImageWeb_instance.image_loaded.connect(func(texture):
-					%TipPanel/%TradePicture.texture = texture)
-				ImageWeb_instance.download_image()
-			else:
-				print("Running on a desktop or mobile device.")
+	# Load drug data from JSON via DrugsGlobal (which now loads from JSON)
+	var trade_name :String = Trade
+	var alternatives :String = DrugsGlobal.alternatives_dictionary.get(Trade)
+	var generic_name :String = DrugsGlobal.generic_dictionary.get(Trade)
+	var data :String = DrugsGlobal.drugdata_dictionary.get(generic_name)
+	%TipPanel/%TradeLabel.text = trade_name
+	%TipPanel/%AlternativesText.text = alternatives
+	%TipPanel/%DrugDataLabel.text = generic_name
+	%TipPanel/%DrugDataText.text = data
+
+	if OS.has_feature("web"):
+		print("Running on the web!")
+		var base_url :String = "https://raw.githubusercontent.com/rxchallenger/RxChallenger/main/assets/drugs/"
+		var image_url :String
+		var url_drug = Trade.to_lower()
+		image_url = base_url + url_drug + ".webp"
+		var ImageWeb_instance = ImageWeb_scene.instantiate()
+		add_child(ImageWeb_instance)
+		ImageWeb_instance.url = image_url
+		print("ImageWeb_instance.url: ", ImageWeb_instance.url)
+		ImageWeb_instance.image_loaded.connect(func(texture):
+			%TipPanel/%TradePicture.texture = texture)
+		ImageWeb_instance.download_image()
+	else:
+		print("Running on a desktop or mobile device.")
+		# Load texture from DrugsGlobal children (for images)
+		for DrugTexture in DrugsGlobal.get_children():
+			if Trade == DrugTexture.name:
 				var picture :Texture2D = DrugTexture.get_texture()
 				%TipPanel/%TradePicture.set_texture(picture)
-
+				break
 
 	TipPanel.get_node("AnimationPlayer").play("Load")
 
@@ -315,16 +377,19 @@ func GoNextButton_Logic() -> void:
 		%CaseMarginContainer/%NextButton.set_texture_hover(home_icon)
 		%CaseMarginContainer/%NextButton.set_texture_focused(home_icon)
 		%CaseMarginContainer/%NextButton.set_texture_pressed(home_icon)
+func navigate_to_scene(target_path: String, anim_name: String = "Out", audio_name: String = "LoadingInAudio") -> void:
+	"""Unified scene navigation with consistent animation and audio"""
+	ScenePath = target_path
+	%AnimationPlayer.play(anim_name)
+	ScriptGlobal.get_node(audio_name).play()
+
+
 func _on_next_button_button_down() -> void:
 	if ResourceLoader.exists("res://case_select/cases/" + var_to_str(ScriptGlobal.current_case+1)+".tscn")\
 	and ScriptGlobal.total_cases > ScriptGlobal.current_case:
-		ScenePath = "res://case_select/cases/" + var_to_str(ScriptGlobal.current_case+1)+".tscn"
-		%AnimationPlayer.play("Out")
-		ScriptGlobal.get_node("LoadingInAudio").play()
+		navigate_to_scene("res://case_select/cases/" + var_to_str(ScriptGlobal.current_case+1)+".tscn", "Out", "LoadingInAudio")
 	else:
-		ScenePath = "res://case_select/case_select.tscn"
-		%AnimationPlayer.play("Out")
-		ScriptGlobal.get_node("LoadingInAudio").play()
+		navigate_to_scene("res://case_select/case_select.tscn", "Out", "LoadingInAudio")
 func AutoLoadNextLevel() -> void:
 	await get_tree().create_timer(3.0).timeout
 	_on_next_button_button_down()
@@ -360,13 +425,9 @@ func _on_camera_timer_timeout() -> void:
 
 func _notification(what) -> void:
 	if what == self.NOTIFICATION_WM_GO_BACK_REQUEST:
-		ScenePath = "res://case_select/case_select.tscn"
-		%AnimationPlayer.play("Out")
-		ScriptGlobal.get_node("LoadingOutAudio").play()
+		navigate_to_scene("res://case_select/case_select.tscn", "Out", "LoadingOutAudio")
 func _on_back_button_button_down() -> void:
-	ScenePath = "res://case_select/case_select.tscn"
-	%AnimationPlayer.play("Out")
-	ScriptGlobal.get_node("LoadingOutAudio").play()
+	navigate_to_scene("res://case_select/case_select.tscn", "Out", "LoadingOutAudio")
 
 func Tween_Anim() -> void:
 	var tween :Tween = create_tween().set_loops()
@@ -374,7 +435,7 @@ func Tween_Anim() -> void:
 	tween.tween_property(%CaseMarginContainer/%BackButton, "position:x", position.x-10, 0.5 ).as_relative()
 	tween.tween_property(%CaseMarginContainer/%NextButton, "position:x", position.x+10, 0.5 ).as_relative()
 	tween.tween_property(%CaseMarginContainer/%NextButton, "position:x", position.x-10, 0.5 ).as_relative()
-	for button_nodes in $ToolsPanel/VBoxContainer/HBoxContainer.get_children():
+	for button_nodes in $ToolsPanel/Panel/VBoxContainer/HBoxContainer.get_children():
 		tween.tween_property(button_nodes, "position:x", position.x+10, 0.5 ).as_relative()
 		tween.tween_property(button_nodes, "position:x", position.x-10, 0.5 ).as_relative()
 		tween.tween_property(button_nodes, "position:x", position.x+10, 0.5 ).as_relative()
@@ -387,41 +448,33 @@ func _on_tree_exiting() -> void:
 	ScriptGlobal.previous_scene = get_tree().current_scene.name
 	print("Previous Scene :",ScriptGlobal.previous_scene)
 
-func _on_history_button_button_down() -> void:
+# Clinical data mapping for unified button handler
+var clinical_data_map : Dictionary = {
+	"HistoryButton": {"title": "Patient History", "dict_key": "history_dic", "button_path": "%ToolsPanel/%HistoryButton"},
+	"ComplaintButton": {"title": "Chief Complaint", "dict_key": "complaint_dic", "button_path": "%ToolsPanel/%ComplaintButton"},
+	"DiagnosisButton": {"title": "Diagnosis", "dict_key": "diagnosis_dic", "button_path": "%ToolsPanel/%DiagnosisButton"},
+	"LabButton": {"title": "Laboratory Values", "dict_key": "lab_dic", "button_path": "%ToolsPanel/%LabButton"},
+	"InteractionButton": {"title": "Drug Interactions", "dict_key": "interaction_dic", "button_path": "%ToolsPanel/%InteractionButton"},
+}
+
+func _on_clinical_button_down(button_name: String) -> void:
+	"""Unified handler for all clinical panel buttons"""
+	var data = clinical_data_map.get(button_name)
+	if not data:
+		return
+
 	%Clinical.show()
 	$Clinical/%Button.grab_focus()
 	ScriptGlobal.get_node("ClickAudio").play()
-	%Clinical/%Label.text = "Patient History"
-	%Clinical/%RichTextLabel.text = %Clinical.history_dic.get(ScriptGlobal.current_case)
-	%Clinical/%TextureRect.texture = %ToolsPanel/%HistoryButton.texture_normal
-func _on_complaint_button_button_down() -> void:
-	%Clinical.show()
-	$Clinical/%Button.grab_focus()
-	ScriptGlobal.get_node("ClickAudio").play()
-	%Clinical/%Label.text = "Chief Complaint"
-	%Clinical/%RichTextLabel.text = %Clinical.complaint_dic.get(ScriptGlobal.current_case)
-	%Clinical/%TextureRect.texture = %ToolsPanel/%ComplaintButton.texture_normal
-func _on_diagnosis_button_button_down() -> void:
-	%Clinical.show()
-	$Clinical/%Button.grab_focus()
-	ScriptGlobal.get_node("ClickAudio").play()
-	%Clinical/%Label.text = "Diagnosis"
-	%Clinical/%RichTextLabel.text = %Clinical.diagnosis_dic.get(ScriptGlobal.current_case)
-	%Clinical/%TextureRect.texture = %ToolsPanel/%DiagnosisButton.texture_normal
-func _on_lab_button_button_down() -> void:
-	%Clinical.show()
-	$Clinical/%Button.grab_focus()
-	ScriptGlobal.get_node("ClickAudio").play()
-	%Clinical/%Label.text = "Laboratory Values"
-	%Clinical/%RichTextLabel.text = %Clinical.lab_dic.get(ScriptGlobal.current_case)
-	%Clinical/%TextureRect.texture = %ToolsPanel/%LabButton.texture_normal
-func _on_interaction_button_button_down() -> void:
-	%Clinical.show()
-	$Clinical/%Button.grab_focus()
-	ScriptGlobal.get_node("ClickAudio").play()
-	%Clinical/%Label.text = "Drug Interactions"
-	%Clinical/%RichTextLabel.text = %Clinical.interaction_dic.get(ScriptGlobal.current_case)
-	%Clinical/%TextureRect.texture = %ToolsPanel/%InteractionButton.texture_normal
+	%Clinical/%Label.text = data.title
+
+	# Load clinical data from JSON resource
+	var clinical_node = %Clinical
+	var clinical_data = clinical_node._load_clinical_data(str(ScriptGlobal.current_case))
+	var clinical_text = clinical_data.get(data.dict_key, "")
+	%Clinical/%RichTextLabel.text = clinical_text
+
+	%Clinical/%TextureRect.texture = get_node(data.button_path).texture_normal
 
 
 #region Help
@@ -433,7 +486,8 @@ func _on_help_button_button_down() -> void:
 			Solve(DrugButtons_Nodes[x].text)
 			%ToolsPanel/%CDTimer.start()
 			_HelpButton(true,Color(1,1,1,0))
-			_on_show_pressed()
+			# Load ad on demand when user taps help
+			_load_rewarded_ad()
 			if OS.get_name() == "Android" or OS.get_name() == "iOS":
 				DisplayServer.virtual_keyboard_hide()
 			break

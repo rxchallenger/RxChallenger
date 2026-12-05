@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Hany Mahmoud\n\nAge: 42 years\n\nGender: Male\n\nOccupation: Accountant\n\nMedical History:\nChronic obstructive pulmonary disease (COPD) diagnosed 5 years ago.\nHistory of seasonal allergies.\nRecurrent upper respiratory tract infections.\nPrevious episodes of acute bronchitis requiring corticosteroid treatment.\n\nLifestyle:\nSmokes one pack of cigarettes daily for 20 years.\nSedentary lifestyle with occasional outdoor walks.\nReports a low intake of fruits and vegetables.",
+  "complaint_dic": "I’ve had a fever, persistent cough, and difficulty breathing for the past three days.",
+  "diagnosis_dic": "Primary Diagnosis: Acute Exacerbation of Chronic Obstructive Pulmonary Disease (AECOPD). Differential Diagnosis: Acute bronchitis (less likely due to existing COPD). Pneumonia (ruled out with chest X-ray findings showing no infiltrates).",
+  "lab_dic": "Complete Blood Count (CBC):\nWBC: 12,500/μL (elevated; normal range: 4,500–11,000/μL).\nNeutrophils: 72% (elevated; normal range: 40–60%).\nHemoglobin: 13.5 g/dL (normal range: 13.0–17.0 g/dL).\nC-Reactive Protein (CRP): 35 mg/L (elevated; normal <5 mg/L).\n\nArterial Blood Gas (ABG):\npH: 7.33 (acidotic; normal range: 7.35–7.45).\nPaO2: 62 mmHg (low; normal range: 75–100 mmHg).\nPaCO2: 50 mmHg (high; normal range: 35–45 mmHg).",
+  "interaction_dic": "Prednisolone + Paracetamol:\nNo direct interaction. However, long-term use of prednisolone may mask the symptoms of infections,\nand liver function should be monitored if high doses of paracetamol are used concurrently."
+}
