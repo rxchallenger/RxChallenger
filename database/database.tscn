@@ -277,12 +277,9 @@ _data = {
 
 [node name="Database" type="Control" unique_id=358119029 node_paths=PackedStringArray("ContentVBoxContainer", "ContentScrollContainer")]
 layout_mode = 3
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -540.0
-offset_right = 540.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_v5u7w")
@@ -293,12 +290,11 @@ ContentScrollContainer = NodePath("DatabaseMarginContainer/Panel/ContentScrollCo
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 540.0
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 40.0
 offset_top = 60.0
-offset_right = 1540.0
+offset_right = -40.0
 offset_bottom = 1349.0
 grow_horizontal = 2
 theme = ExtResource("1_nkv3q")
@@ -308,10 +304,13 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="DatabaseIcon" type="TextureRect" parent="DatabaseMarginContainer/Panel" unique_id=1932289045]
-layout_mode = 0
-offset_left = 286.0
-offset_right = 386.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.286
+anchor_right = 0.386
+offset_right = 0.0
 offset_bottom = 92.0
+grow_horizontal = 2
 texture = ExtResource("3_ge66g")
 expand_mode = 1
 stretch_mode = 4
@@ -347,14 +346,12 @@ text = "Database"
 
 [node name="ContentScrollContainer" type="ScrollContainer" parent="DatabaseMarginContainer/Panel" unique_id=1753452918]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = -1
+anchor_left = 0.0345
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 0.9685
 anchor_bottom = 0.5
-offset_left = -465.5
 offset_top = -522.5
-offset_right = 468.5
 offset_bottom = 620.5
 grow_horizontal = 2
 grow_vertical = 2

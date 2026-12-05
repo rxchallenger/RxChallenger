@@ -7,6 +7,11 @@ extends Control
 #region Declaration
 var ScenePath :String
 var home_icon = preload("res://assets/icons/home.webp")
+
+## Width of the ContentControl at the 1080x2400 design resolution. The case
+## board is 1000 design pixels wide and the ContentControl starts 8 pixels
+## inside it, so the drug rows are laid out over 992 pixels.
+const BOARD_DESIGN_WIDTH :float = 992.0
 @onready var DrugButtons_Nodes :Array[Node] = get_tree().get_nodes_in_group("DrugButtons")
 @onready var DrugLetterButtons_Nodes :Array[Node] = get_tree().get_nodes_in_group("DrugLetterButtons")
 @onready var AltTexture_Nodes :Array[Node] = get_tree().get_nodes_in_group("AltTextures")
@@ -52,6 +57,7 @@ func _ready() -> void:
 	ScriptGlobal.current_case = str_to_var(self.name)
 	ScriptGlobal.current_scene = get_tree().current_scene
 	print("Current Scene:",ScriptGlobal.current_scene)
+	_apply_responsive_drug_rows()
 	Score_Logic()
 	DrugButton_Nodes_Logic()
 	DrugLetterButtons_Nodes_Logic()
@@ -196,6 +202,69 @@ func Score_Logic() -> void:
 	for DrugButtons_Node in DrugButtons_Nodes:
 		target_score +=1
 	%CaseMarginContainer/%Score.text = var_to_str(current_score)+"/"+var_to_str(target_score)
+## Re-anchors the drug rows (letter count badge, alternative/hide icons and the
+## drug button) so they keep their position relative to the case board on any
+## screen width.
+##
+## The rows are authored with absolute offsets against a 992 pixel wide
+## ContentControl, while the board itself is now proportional to the screen.
+## Without this the rows would stay glued to the left edge of a wide viewport
+## and the score badge would stay in the middle of the board.
+##
+## Each row is re-anchored as a unit: the row follows the board width, while
+## the spacing and the size of the badges, icons and buttons stay exactly as
+## designed (no stretched icons, no resized text).
+func _apply_responsive_drug_rows() -> void:
+	var content := get_node_or_null("CaseMarginContainer/Panel/ContentControl")
+	if content == null:
+		return
+	var rows :Dictionary = {}
+	for child in content.get_children():
+		var control := child as Control
+		if control == null:
+			continue
+		if control.name == "Score":
+			# Pinned to the right edge of the board, keeping its designed inset.
+			var gap_from_left :float = BOARD_DESIGN_WIDTH - control.offset_left
+			var gap_from_right :float = BOARD_DESIGN_WIDTH - control.offset_right
+			control.anchor_left = 1.0
+			control.anchor_right = 1.0
+			control.offset_left = -gap_from_left
+			control.offset_right = -gap_from_right
+			continue
+		var index :int = _row_index_of(control.name)
+		if index < 0:
+			continue
+		if not rows.has(index):
+			rows[index] = []
+		rows[index].append(control)
+	for index in rows:
+		var row :Array = rows[index]
+		var row_left :float = row[0].offset_left
+		for element in row:
+			row_left = minf(row_left, (element as Control).offset_left)
+		for element in row:
+			var row_element := element as Control
+			var design_left :float = row_element.offset_left
+			var design_right :float = row_element.offset_right
+			row_element.anchor_left = row_left / BOARD_DESIGN_WIDTH
+			row_element.anchor_right = row_left / BOARD_DESIGN_WIDTH
+			row_element.offset_left = design_left - row_left
+			row_element.offset_right = design_right - row_left
+
+## Returns the row number of a drug row node ("Drug3" -> 3) or -1 when the
+## name does not end in a number.
+func _row_index_of(node_name :String) -> int:
+	var digits := ""
+	for i in range(node_name.length() - 1, -1, -1):
+		var character := node_name[i]
+		if not character.is_valid_int():
+			break
+		digits = character + digits
+	if digits.is_empty():
+		return -1
+	return digits.to_int()
+
 func DrugButton_Nodes_Logic() -> void:
 
 	for DrugButtons_Node in DrugButtons_Nodes:

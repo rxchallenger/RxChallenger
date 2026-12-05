@@ -117,13 +117,13 @@ Case_1_Button = NodePath("CaseMarginContainer/Panel/ContentMarginContainer/Conte
 [node name="CaseMarginContainer" type="MarginContainer" parent="." unique_id=1202325618]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.507
+anchor_left = 0.037037
 anchor_top = 0.5
-anchor_right = 0.507
+anchor_right = 0.948148
 anchor_bottom = 0.5
-offset_left = -507.56018
+offset_left = 0.0
 offset_top = -1140.0
-offset_right = 476.43982
+offset_right = 0.0
 offset_bottom = 903.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -136,9 +136,11 @@ mouse_filter = 1
 
 [node name="CaseIcon" type="TextureRect" parent="CaseMarginContainer/Panel" unique_id=1504890308]
 layout_mode = 0
-offset_left = 272.0
+anchor_left = 0.235772
+anchor_right = 0.235772
+offset_left = 0.0
 offset_top = 6.0
-offset_right = 361.0
+offset_right = 89.0
 offset_bottom = 95.0
 texture = ExtResource("5_ytnog")
 expand_mode = 1
@@ -174,14 +176,14 @@ text = "Case Select"
 
 [node name="ContentMarginContainer" type="MarginContainer" parent="CaseMarginContainer/Panel" unique_id=241966512]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = -1
+anchor_left = 0.036585
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 0.983740
 anchor_bottom = 0.5
-offset_left = -464.0
+offset_left = 0.0
 offset_top = -899.0
-offset_right = 468.0
+offset_right = 0.0
 offset_bottom = 976.5
 grow_horizontal = 2
 grow_vertical = 2

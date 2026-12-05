@@ -1,11 +1,15 @@
 extends Control
 
+## The app is designed as a portrait 1080x2400 board.
+const DESIGN_SIZE :Vector2i = Vector2i(1080, 2400)
+
+## Clear colour used for the letterbox margins that appear on landscape
+## windows. It matches the average edge tone of parallax/bg.jpg so the frame
+## blends with the artwork instead of flashing pure white.
+const LETTERBOX_COLOR :Color = Color(0.934, 0.9375, 0.9125, 1.0)
+
 var previous_scene : String
 var current_scene :Node
-
-var screen_size :Vector2i = DisplayServer.window_get_size()
-var screen_size_x :float = DisplayServer.window_get_size().x
-var screen_size_y :float = DisplayServer.window_get_size().y
 
 const SAVE_FILE :String = "user://save_file.save"
 var total_cases :int = 160
@@ -22,6 +26,32 @@ signal answer_signal
 signal current_text
 
 var ByteBrew
+
+## Chooses how the 1080x2400 design board is mapped onto the live window.
+##
+## Portrait window: EXPAND. The logical height stays at the design 2400 and
+## the width grows with the device aspect (1080 on 20:9, 1350 on 16:9, 1500 on
+## 4:3). The content column is anchored proportionally, so every element keeps
+## the share of the screen the design gave it.
+##
+## Landscape window (desktop, or a platform that ignores the portrait lock):
+## KEEP. Expanding here would squeeze the whole portrait UI into a thin
+## strip in the middle of a wide screen, so the design board is kept at full
+## scale and letterboxed instead.
+##
+## The decision is driven purely by the live window aspect, never by a device
+## list, so it also reacts to a resized desktop window.
+func _apply_content_scale_policy() -> void:
+	var window := get_window()
+	if window == null:
+		return
+	var window_size := window.size
+	if window_size.x <= 0 or window_size.y <= 0:
+		return
+	var portrait := window_size.y >= window_size.x
+	var aspect := Window.CONTENT_SCALE_ASPECT_EXPAND if portrait else Window.CONTENT_SCALE_ASPECT_KEEP
+	if window.content_scale_aspect != aspect:
+		window.content_scale_aspect = aspect
 
 func save_data() -> void:
 	var file :FileAccess = FileAccess.open(SAVE_FILE, FileAccess.WRITE)
@@ -133,7 +163,7 @@ func initialize_data() -> void:
 		var sw_result = await SilentWolf.Players.save_player_data(SilentWolf.Auth.logged_in_player, player_data).sw_save_player_data_complete
 		print("Cloud Save success" if sw_result and sw_result.success else "Cloud Save failed")
 func _ready() -> void:
-	RenderingServer.set_default_clear_color(Color(255,255,255,255))
+	RenderingServer.set_default_clear_color(LETTERBOX_COLOR)
 	load_data()
 	SilentWolf.configure({
 	"api_key": "kGNDcndCm8yzUmmUrSgG6wxCzhS83xi3ibIMfyw7",
@@ -141,10 +171,13 @@ func _ready() -> void:
 	"log_level": 0})
 	SilentWolf.auth_config.redirect_to_scene = "res://main_menu/main_menu.tscn"
 	SilentWolf.scores_config.open_scene_on_close = "res://main_menu/main_menu.tscn"
+	_apply_content_scale_policy()
+	var window := get_window()
+	if window != null:
+		window.size_changed.connect(_apply_content_scale_policy)
 	await SilentWolf.Auth.auto_login_player()
 	await cloud_load()
 	MobileAds.initialize()
-	DisplayServer.window_set_size(Vector2(576,1024))
 	if Engine.has_singleton("ByteBrew"):
 		ByteBrew = Engine.get_singleton("ByteBrew")
 		if OS.get_name() == "Android":

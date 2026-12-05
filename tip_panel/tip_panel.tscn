@@ -97,13 +97,11 @@ _data = {
 
 [node name="TipPanel" type="Control" unique_id=132723113]
 layout_mode = 3
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -540.0
-offset_right = 540.0
-offset_bottom = 1920.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 1
 theme = ExtResource("1_jmj7x")
 script = ExtResource("2_a7khj")
@@ -111,21 +109,23 @@ script = ExtResource("2_a7khj")
 [node name="Control" type="Control" parent="." unique_id=1003771022]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 540.0
-offset_right = 1620.0005
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 0.0
+offset_right = 0.0
 offset_bottom = 1920.0
 grow_horizontal = 2
 mouse_filter = 1
 
 [node name="TradeMarginContainer" type="MarginContainer" parent="Control" unique_id=722846868]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 21.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.019444
+anchor_right = 0.969444
+offset_left = 0.0
 offset_top = 133.0
-offset_right = 1047.0
+offset_right = 0.0
 offset_bottom = 636.0
 
 [node name="TradePanel" type="Panel" parent="Control/TradeMarginContainer" unique_id=1189885614]
@@ -161,9 +161,12 @@ stretch_mode = 4
 [node name="AlternativesMarginContainer" type="MarginContainer" parent="Control" unique_id=1991791722]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 21.0
+anchors_preset = -1
+anchor_left = 0.019444
+anchor_right = 0.969444
+offset_left = 0.0
 offset_top = 651.0
-offset_right = 1047.0
+offset_right = 0.0
 offset_bottom = 1115.0
 
 [node name="AlternativesPanel" type="Panel" parent="Control/AlternativesMarginContainer" unique_id=436103926]
@@ -197,9 +200,12 @@ stretch_mode = 4
 
 [node name="DrugDataMarginContainer" type="MarginContainer" parent="Control" unique_id=989400996]
 layout_mode = 1
-offset_left = 33.0
+anchors_preset = -1
+anchor_left = 0.030556
+anchor_right = 0.980556
+offset_left = 0.0
 offset_top = 1136.0
-offset_right = 1059.0
+offset_right = 0.0
 offset_bottom = 1897.0
 
 [node name="DrugDataPanel" type="Panel" parent="Control/DrugDataMarginContainer" unique_id=1301493317]
@@ -234,10 +240,13 @@ stretch_mode = 4
 
 [node name="DoneButton" type="Button" parent="Control" unique_id=838901831]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 382.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.494444
+anchor_right = 0.494444
+offset_left = -152.0
 offset_top = 1726.0
-offset_right = 686.0
+offset_right = 152.0
 offset_bottom = 1853.0
 text = "Done"
 icon = ExtResource("6_yaedv")

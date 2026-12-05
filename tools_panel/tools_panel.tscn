@@ -12,22 +12,21 @@
 
 [node name="ToolsPanel" type="Control" unique_id=512444228]
 layout_mode = 3
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -540.0
-offset_right = -540.0
-offset_bottom = -2400.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
 [node name="Panel" type="Panel" parent="." unique_id=1044453471]
-layout_mode = 0
-offset_left = 39.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.036111
+anchor_right = 0.957407
+offset_left = 0.0
 offset_top = 1012.0
-offset_right = 1034.0
+offset_right = 0.0
 offset_bottom = 1269.0
 theme = ExtResource("1_lojbb")
 
@@ -42,14 +41,14 @@ text = "Tools Panel"
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1702034960]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.48100004
-anchor_top = -3.9340003
-anchor_right = 0.48100004
-anchor_bottom = 5.289
-offset_left = -453.59503
-offset_top = 1105.0381
-offset_right = 496.40497
-offset_bottom = -1017.27295
+anchor_left = 0.025126
+anchor_top = 0.0
+anchor_right = 0.979899
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 94.0
+offset_right = 0.0
+offset_bottom = 342.0
 mouse_filter = 2
 theme_override_constants/separation = 40
 
