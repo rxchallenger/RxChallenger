@@ -16,6 +16,7 @@ func _enter_tree() -> void:
 	%AnimationPlayer.play("Load")
 
 func _ready() -> void:
+	ResponsiveSlide.make_responsive(%AnimationPlayer)
 	#SaveLoad()
 	ScriptGlobal.current_scene = get_tree().current_scene
 	print("Current Scene:",ScriptGlobal.current_scene)

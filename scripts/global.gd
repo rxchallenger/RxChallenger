@@ -53,6 +53,14 @@ func _apply_content_scale_policy() -> void:
 	if window.content_scale_aspect != aspect:
 		window.content_scale_aspect = aspect
 
+## Reacts to a window resize: the content scale policy depends on the live
+## window aspect, and the slide animations are authored against the design
+## width, so they have to follow the new viewport width.
+func _on_window_size_changed() -> void:
+	_apply_content_scale_policy()
+	ResponsiveSlide.update_all.call_deferred()
+
+
 func save_data() -> void:
 	var file :FileAccess = FileAccess.open(SAVE_FILE, FileAccess.WRITE)
 	file.store_var(total_cases)
@@ -174,7 +182,7 @@ func _ready() -> void:
 	_apply_content_scale_policy()
 	var window := get_window()
 	if window != null:
-		window.size_changed.connect(_apply_content_scale_policy)
+		window.size_changed.connect(_on_window_size_changed)
 	await SilentWolf.Auth.auto_login_player()
 	await cloud_load()
 	MobileAds.initialize()

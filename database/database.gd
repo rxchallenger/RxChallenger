@@ -23,6 +23,7 @@ func _enter_tree() -> void:
 	hide()
 
 func _ready() -> void:
+	ResponsiveSlide.make_responsive(%AnimationPlayer)
 	Loading_Drugs()
 
 

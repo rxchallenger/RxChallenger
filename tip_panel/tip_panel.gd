@@ -3,6 +3,7 @@ extends Control
 var parent :Node
 
 func _ready() -> void:
+	ResponsiveSlide.make_responsive(%AnimationPlayer)
 	hide()
 
 func _on_done_button_button_down() -> void:
