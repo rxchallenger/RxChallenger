@@ -126,12 +126,6 @@ Clinical_Node = NodePath("Clinical")
 [node name="CaseMarginContainer" parent="." unique_id=937033320 instance=ExtResource("2_dw7rp")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -1380.0
-offset_bottom = -433.0
-grow_vertical = 2
 
 [node name="Speciality" parent="CaseMarginContainer/Panel" parent_id_path=PackedInt32Array(937033320, 35377892) index="0" unique_id=2140577637]
 offset_left = 0.0
@@ -479,11 +473,6 @@ libraries/ = SubResource("AnimationLibrary_c1sl5")
 [node name="VirtualKeyboard" parent="." unique_id=229761956 instance=ExtResource("12_sfxj0")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.499
-offset_left = -538.92004
-offset_right = -540.0
-offset_bottom = -2400.0
 
 [node name="TipPanel" parent="." unique_id=132723113 instance=ExtResource("13_ddmdi")]
 unique_name_in_owner = true

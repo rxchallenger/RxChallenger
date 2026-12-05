@@ -125,17 +125,6 @@ Clinical_Node = NodePath("Clinical")
 [node name="CaseMarginContainer" parent="." unique_id=192960640 instance=ExtResource("2_2rhrk")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -500.0
-offset_top = -1140.0
-offset_right = 500.0
-offset_bottom = -193.0
-grow_horizontal = 1
-grow_vertical = 1
 
 [node name="Speciality" parent="CaseMarginContainer/Panel" parent_id_path=PackedInt32Array(192960640, 35377892) index="0" unique_id=2140577637]
 offset_left = 0.0
@@ -355,16 +344,6 @@ theme_override_styles/focus = ExtResource("10_cwcli")
 [node name="ToolsPanel" parent="." unique_id=432183296 instance=ExtResource("11_diq5r")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -540.0
-offset_right = -540.0
-offset_bottom = -2400.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=36291233]
 unique_name_in_owner = true
@@ -373,22 +352,10 @@ libraries/ = SubResource("AnimationLibrary_c1sl5")
 [node name="VirtualKeyboard" parent="." unique_id=981225310 instance=ExtResource("12_k6v4h")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.499
-offset_left = -538.92
 
 [node name="TipPanel" parent="." unique_id=1302049963 instance=ExtResource("13_25k5n")]
 unique_name_in_owner = true
 layout_mode = 1
-
-[node name="Control" parent="TipPanel" index="0" unique_id=1003771022]
-offset_right = 1120.0
-
-[node name="TradeMarginContainer" parent="TipPanel/Control" index="0" unique_id=722846868]
-offset_top = 146.0
-
-[node name="TradePicture" parent="TipPanel/Control/TradeMarginContainer/TradePanel" parent_id_path=PackedInt32Array(1302049963, 1189885614) index="1" unique_id=570127443]
-offset_bottom = 474.0
 
 [node name="Clinical" parent="." unique_id=898691279 instance=ExtResource("14_ujv5c")]
 unique_name_in_owner = true

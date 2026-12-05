@@ -125,9 +125,6 @@ Clinical_Node = NodePath("Clinical")
 [node name="CaseMarginContainer" parent="." unique_id=16160603 instance=ExtResource("2_xl030")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 5
-offset_top = 60.0
-offset_bottom = 1007.0
 
 [node name="Speciality" parent="CaseMarginContainer/Panel" parent_id_path=PackedInt32Array(16160603, 35377892) index="0" unique_id=2140577637]
 offset_left = 0.0
@@ -299,15 +296,6 @@ layout_mode = 1
 [node name="TipPanel" parent="." unique_id=1310047311 instance=ExtResource("13_luhib")]
 unique_name_in_owner = true
 layout_mode = 1
-
-[node name="Control" parent="TipPanel" index="0" unique_id=1003771022]
-offset_right = 1120.0
-
-[node name="TradeMarginContainer" parent="TipPanel/Control" index="0" unique_id=722846868]
-offset_top = 146.0
-
-[node name="TradePicture" parent="TipPanel/Control/TradeMarginContainer/TradePanel" parent_id_path=PackedInt32Array(1310047311, 1189885614) index="1" unique_id=570127443]
-offset_bottom = 474.0
 
 [node name="Clinical" parent="." unique_id=1964779946 instance=ExtResource("14_w02wi")]
 unique_name_in_owner = true
