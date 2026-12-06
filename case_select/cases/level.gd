@@ -27,6 +27,8 @@ var rewarded_ad_load_callback := RewardedAdLoadCallback.new()
 var on_user_earned_reward_listener := OnUserEarnedRewardListener.new()
 var rewarded_ad_loading : bool = false
 var rewarded_ad_unit_id : String = ""
+## True when the last load attempt failed, so the button can offer a retry.
+var rewarded_ad_failed : bool = false
 ## The banner of this case.  The native view has to be destroyed by hand,
 ## otherwise every visited case leaves an ad view behind on the device.
 var banner_ad_view :AdView = null
@@ -39,6 +41,9 @@ var zoom_max :Vector2 = Vector2(1.3000001,1.3000001)
 var zoom_speed :Vector2 = Vector2(0.15,0.15)
 var desired_zoom : Vector2 = Vector2(1.00001,1.00001)
 var events = {}
+## The attention wiggle on the navigation buttons. Only one may exist at a
+## time, otherwise several of them fight over the same property.
+var wiggle_tween :Tween = null
 #endregion
 
 #region Image Download
@@ -49,6 +54,11 @@ var image_web_instance :ImageWeb = null
 
 
 func _enter_tree() -> void:
+	# The slide of the case board is authored against the 1080 px design
+	# width, so it has to be rescaled to the live viewport before it is
+	# played. Otherwise the board starts the slide already partly on screen
+	# and leaves a strip of itself behind when it leaves.
+	ResponsiveSlide.make_responsive(%AnimationPlayer)
 	%AnimationPlayer.play("Load")
 	%CaseMarginContainer/%Label.text = "Case "+self.name+" - "+%CaseMarginContainer/%Speciality.text
 	ScriptGlobal.answer_signal.connect(Solve)
@@ -133,12 +143,18 @@ func _load_rewarded_ad() -> void:
 	if rewarded_ad_loading:
 		return
 
-	rewarded_ad_loading = true
-	%ToolsPanel/%RewardButton.text = "⏳ Loading ad..."
-	%ToolsPanel/%RewardButton.disabled = true
-
-	var unit_id = _get_rewarded_ad_unit_id()
+	var unit_id :String = _get_rewarded_ad_unit_id()
 	rewarded_ad_unit_id = unit_id
+	if unit_id.is_empty():
+		# There is no rewarded ad unit on this platform, so no ad can ever be
+		# loaded. The button says so instead of pretending an ad is coming.
+		rewarded_ad_failed = false
+		_update_reward_button()
+		return
+
+	rewarded_ad_loading = true
+	rewarded_ad_failed = false
+	_update_reward_button()
 	RewardedAdLoader.new().load(unit_id, AdRequest.new(), rewarded_ad_load_callback)
 
 func _on_load_banner_pressed() -> void:
@@ -171,27 +187,62 @@ func _on_load_interstitial_pressed() -> void:
 
 func on_rewarded_ad_failed_to_load(adError : LoadAdError) -> void:
 	rewarded_ad_loading = false
-	%ToolsPanel/%RewardButton.text = "❌ Ad failed - Tap to retry"
-	%ToolsPanel/%RewardButton.disabled = false
+	rewarded_ad_failed = true
+	_update_reward_button()
 
 @warning_ignore("shadowed_variable")
 func on_rewarded_ad_loaded(rewarded_ad : RewardedAd) -> void:
 	self.rewarded_ad = rewarded_ad
 	rewarded_ad_loading = false
-	# Don't enable button yet - wait for countdown timer to finish
-	# Button will be enabled in _on_cd_timer_timeout()
+	rewarded_ad_failed = false
+	_update_reward_button()
+
+## Writes the state of the rewarded ad on the button.
+##
+## The button used to be enabled by the countdown alone, so it showed "Watch Ad
+## & Reveal 1 Drug" even when no ad had ever been loaded. Tapping it then did
+## nothing at all, because there was no ad to show. The label and the enabled
+## state now follow the real state of the ad: the countdown still keeps the
+## hint out of reach until it ends, and the reward itself is still granted
+## only by the on_user_earned_reward callback.
+func _update_reward_button() -> void:
+	var button :Button = %ToolsPanel/%RewardButton
+	if rewarded_ad_unit_id.is_empty():
+		button.text = "Ad not available on this platform"
+		button.disabled = true
+		return
 	if %ToolsPanel/%CDTimer.time_left > 0:
-		%ToolsPanel/%RewardButton.text = "⏳ Loading ad..."
-		%ToolsPanel/%RewardButton.disabled = true
-	else:
-		%ToolsPanel/%RewardButton.text = "🎁 Watch Ad & Reveal 1 Drug"
-		%ToolsPanel/%RewardButton.disabled = false
+		# The hint is only offered once the countdown is over.
+		button.text = "💊 Reveal available after countdown"
+		button.disabled = true
+		return
+	if rewarded_ad_loading:
+		button.text = "⏳ Loading ad..."
+		button.disabled = true
+		return
+	if rewarded_ad_failed:
+		button.text = "❌ Ad failed - Tap to retry"
+		button.disabled = false
+		return
+	if rewarded_ad != null:
+		button.text = "🎁 Watch Ad & Reveal 1 Drug"
+		button.disabled = false
+		return
+	button.text = "❌ Ad failed - Tap to retry"
+	button.disabled = false
 
 func _on_show_pressed():
-	if rewarded_ad:
+	if rewarded_ad != null:
 		rewarded_ad.show(on_user_earned_reward_listener)
 		# Pre-load next ad after showing
 		_load_rewarded_ad()
+		return
+	# No ad is ready to be shown. A tap retries the load instead of doing
+	# nothing, so the button always reacts to the player.
+	if rewarded_ad_unit_id.is_empty():
+		_update_reward_button()
+		return
+	_load_rewarded_ad()
 
 func _on_user_earned_reward(_rewarded_item : RewardedItem) -> void:
 	# Reveal one unsolved drug
@@ -212,8 +263,7 @@ func _on_cd_label_timer_timeout() -> void:
 func _on_cd_timer_timeout() -> void:
 	_load_rewarded_ad()
 	_HelpButton(false,Color(1,1,1,1))
-	%ToolsPanel/%RewardButton.text = "🎁 Watch Ad & Reveal 1 Drug"
-	%ToolsPanel/%RewardButton.disabled = false
+	_update_reward_button()
 func Score_Logic() -> void:
 	for DrugButtons_Node in DrugButtons_Nodes:
 		target_score +=1
@@ -561,17 +611,34 @@ func _notification(what) -> void:
 func _on_back_button_button_down() -> void:
 	navigate_to_scene("res://case_select/case_select.tscn", "Out", "LoadingOutAudio")
 
+## Draws attention to the navigation buttons without moving them.
+##
+## The wiggle used to write `position:x` on the buttons. The arrow buttons live
+## in the header's HBoxContainer and the tools buttons in their own container,
+## so every write fought the container's layout and pulled the buttons out of
+## their slots while the player was trying to tap them. Scaling is a
+## visual-only transform: the container keeps owning position and size, so the
+## buttons stay exactly where they belong and still get the attention pulse.
+##
+## The old tween also ran its steps one after another, so the arrows only
+## pulsed during the first second of a cycle that lasted several seconds. The
+## steps now run in parallel, which keeps every button pulsing together.
 func Tween_Anim() -> void:
-	var tween :Tween = create_tween().set_loops()
-	tween.tween_property(%CaseMarginContainer/%BackButton, "position:x", position.x+10, 0.5 ).as_relative()
-	tween.tween_property(%CaseMarginContainer/%BackButton, "position:x", position.x-10, 0.5 ).as_relative()
-	tween.tween_property(%CaseMarginContainer/%NextButton, "position:x", position.x+10, 0.5 ).as_relative()
-	tween.tween_property(%CaseMarginContainer/%NextButton, "position:x", position.x-10, 0.5 ).as_relative()
-	for button_nodes in $ToolsPanel/Panel/VBoxContainer/HBoxContainer.get_children():
-		tween.tween_property(button_nodes, "position:x", position.x+10, 0.5 ).as_relative()
-		tween.tween_property(button_nodes, "position:x", position.x-10, 0.5 ).as_relative()
-		tween.tween_property(button_nodes, "position:x", position.x+10, 0.5 ).as_relative()
-		tween.tween_property(button_nodes, "position:x", position.x-10, 0.5 ).as_relative()
+	if wiggle_tween != null and wiggle_tween.is_valid():
+		wiggle_tween.kill()
+	var pulsing :Array[Control] = []
+	pulsing.append(%CaseMarginContainer/%BackButton)
+	pulsing.append(%CaseMarginContainer/%NextButton)
+	for button_node in $ToolsPanel/Panel/VBoxContainer/HBoxContainer.get_children():
+		if button_node is Control:
+			pulsing.append(button_node)
+	wiggle_tween = create_tween().set_loops()
+	wiggle_tween.set_parallel(true)
+	for control in pulsing:
+		control.pivot_offset = control.size * 0.5
+		wiggle_tween.tween_property(control, "scale", Vector2(1.08, 1.08), 0.25)
+	for control in pulsing:
+		wiggle_tween.chain().tween_property(control, "scale", Vector2.ONE, 0.25)
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	match anim_name:
 		"Out": get_tree().change_scene_to_file(ScenePath)

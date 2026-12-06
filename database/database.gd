@@ -14,6 +14,9 @@ var value_down :float = 0.0
 var value_up :float = 0.0
 
 var parent :Node
+## The attention wiggle on the back button. Only one may exist at a time,
+## otherwise several of them fight over the same property.
+var wiggle_tween :Tween = null
 
 #region Image Download
 const  ImageWeb_scene = preload("res://image_web/image_web.tscn")
@@ -129,10 +132,22 @@ func Showing_MainMenu() -> void:
 	MainMenu.show()
 	MainMenu_Anim.play("Load")
 
+## Draws attention to the back button without moving it.
+##
+## The wiggle used to write `position:x` on the button. The button lives in the
+## header's HSplitContainer, so every write fought the container's layout, and
+## because the target was an absolute value computed from the current position,
+## each new open of the database added another permanent 5 px offset (the
+## button drifted away from its slot on every visit). Scaling is a visual-only
+## transform: the container keeps owning the position and the size, so the
+## button stays exactly where it belongs and still gets the attention pulse.
 func Tween_Anim() -> void:
-	var tween :Tween = create_tween().set_loops()
-	tween.tween_property(%BackButton, "position:x", %BackButton.position.x+5, 0.5 )
-	tween.tween_property(%BackButton, "position:x", %BackButton.position.x-5, 0.5 )
+	if wiggle_tween != null and wiggle_tween.is_valid():
+		wiggle_tween.kill()
+	%BackButton.pivot_offset = %BackButton.size * 0.5
+	wiggle_tween = create_tween().set_loops()
+	wiggle_tween.tween_property(%BackButton, "scale", Vector2(1.08, 1.08), 0.25)
+	wiggle_tween.tween_property(%BackButton, "scale", Vector2.ONE, 0.25)
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "Out" and get_parent().has_node("/root/MainMenu") and is_visible_in_tree():
 		Showing_MainMenu()

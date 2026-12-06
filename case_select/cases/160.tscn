@@ -173,10 +173,6 @@ layout_mode = 1
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="Control" parent="TipPanel" index="0" unique_id=1003771022]
-offset_left = 1080.0
-offset_right = 1080.0
-
 [node name="Clinical" parent="." unique_id=655265662 instance=ExtResource("14_f8sn8")]
 unique_name_in_owner = true
 layout_mode = 1

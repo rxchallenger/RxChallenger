@@ -138,6 +138,7 @@ offset_right = 0.0
 offset_bottom = -783.367
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Drug1" type="Button" parent="Panel/ContentControl" unique_id=1110682478 groups=["DrugButtons"]]
 layout_mode = 0

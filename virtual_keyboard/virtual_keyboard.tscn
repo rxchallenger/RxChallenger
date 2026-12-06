@@ -93,8 +93,8 @@ text = "Char: 0"
 [node name="KeyboardPanel" type="Panel" parent="." unique_id=1269089906]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.038889
-anchor_right = 0.964815
+anchor_left = 0.037037
+anchor_right = 0.962963
 offset_left = 0.0
 offset_top = 1537.0
 offset_right = 0.0

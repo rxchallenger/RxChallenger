@@ -55,9 +55,15 @@ static func update_all() -> void:
 
 ## Rescales the slide tracks of a single animation player.
 static func scale_player(player: AnimationPlayer, design_width: float = DESIGN_WIDTH) -> void:
-	if not player.is_inside_tree():
-		return
-	var viewport := player.get_viewport()
+	var viewport: Viewport = player.get_viewport()
+	if viewport == null:
+		# The player is on its way into the tree and has no viewport yet, which
+		# is the case when a scene registers its slides from _enter_tree().
+		# The scene is going to live in the root window, so that is the size
+		# the slide has to cover.
+		var loop :MainLoop = Engine.get_main_loop()
+		if loop is SceneTree:
+			viewport = (loop as SceneTree).root
 	if viewport == null:
 		return
 	var viewport_width: float = viewport.get_visible_rect().size.x
