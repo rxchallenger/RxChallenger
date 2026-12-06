@@ -17,6 +17,10 @@ var parent :Node
 
 #region Image Download
 const  ImageWeb_scene = preload("res://image_web/image_web.tscn")
+## Download helper of the web build, created once and reused.
+var image_web_instance :ImageWeb = null
+## Uppercase trade names of the drug database, built on first use.
+var drug_pictures :Dictionary = {}
 #endregion
 
 func _enter_tree() -> void:
@@ -51,11 +55,14 @@ func drug_button_up(drug_pressed) -> void:
 			ScriptGlobal.get_node("ClickAudio").play()
 
 func DrugInfo(drug_name) -> void:
-	# Load drug data from JSON via DrugsGlobal (which now loads from JSON)
+	# Load drug data from JSON via DrugsGlobal (which now loads from JSON).
+	# A name that is not in the database returns null from the dictionaries,
+	# so every value is converted to a string before it is handed to a text
+	# label.
 	var trade_name :String = drug_name
-	var alternatives :String = DrugsGlobal.alternatives_dictionary.get(drug_name)
-	var generic_name :String = DrugsGlobal.generic_dictionary.get(drug_name)
-	var data :String = DrugsGlobal.drugdata_dictionary.get(generic_name)
+	var alternatives :String = str(DrugsGlobal.alternatives_dictionary.get(drug_name, ""))
+	var generic_name :String = str(DrugsGlobal.generic_dictionary.get(drug_name, ""))
+	var data :String = str(DrugsGlobal.drugdata_dictionary.get(generic_name, ""))
 	%TipPanel/%TradeLabel.text = trade_name
 	#%TipPanel/%TradePicture.set_texture(picture)
 	%TipPanel/%AlternativesText.text = alternatives
@@ -63,26 +70,43 @@ func DrugInfo(drug_name) -> void:
 	%TipPanel/%DrugDataText.text = data
 
 	if OS.has_feature("web"):
-		print("Running on the web!")
-		var base_url :String = "https://raw.githubusercontent.com/rxchallenger/RxChallenger/main/assets/drugs/"
-		var image_url :String
-		var url_drug = drug_name.to_lower()
-		image_url = base_url + url_drug + ".webp"
-		var ImageWeb_instance = ImageWeb_scene.instantiate()
-		add_child(ImageWeb_instance)
-		ImageWeb_instance.url = image_url
-		print("ImageWeb_instance.url: ", ImageWeb_instance.url)
-		ImageWeb_instance.image_loaded.connect(func(texture):
-			%TipPanel/%TradePicture.texture = texture)
-		ImageWeb_instance.download_image()
+		_download_web_drug_picture(trade_name)
 	else:
-		print("Running on a desktop or mobile device.")
 		# Load texture from DrugsGlobal children (for images)
-		for DrugTexture in DrugsGlobal.get_children():
-			if drug_name == DrugTexture.name:
-				var picture :Texture2D = DrugTexture.get_texture()
-				%TipPanel/%TradePicture.set_texture(picture)
-				break
+		var picture :Texture2D = _get_drug_picture(trade_name)
+		if picture != null:
+			%TipPanel/%TradePicture.set_texture(picture)
+
+
+## Returns the picture of a trade name, or null when the drug has no picture.
+## The pictures of the database are collected once and then reused, instead of
+## walking through the ~780 children of DrugsGlobal on every tap.
+func _get_drug_picture(trade_name :String) -> Texture2D:
+	if drug_pictures.is_empty():
+		for drug_texture in DrugsGlobal.get_children():
+			var texture_rect := drug_texture as TextureRect
+			if texture_rect == null:
+				continue
+			drug_pictures[drug_texture.name] = texture_rect.get_texture()
+	return drug_pictures.get(trade_name, null)
+
+
+## Downloads the picture of a drug on the web build.  One download helper is
+## kept for the whole session and reused, so browsing many drugs does not
+## pile up request nodes.
+func _download_web_drug_picture(trade_name :String) -> void:
+	var base_url :String = "https://raw.githubusercontent.com/rxchallenger/RxChallenger/main/assets/drugs/"
+	var image_url :String = base_url + trade_name.to_lower() + ".webp"
+	if image_web_instance == null:
+		image_web_instance = ImageWeb_scene.instantiate()
+		add_child(image_web_instance)
+		image_web_instance.image_loaded.connect(_on_web_drug_picture_loaded)
+	image_web_instance.url = image_url
+	image_web_instance.download_image()
+
+
+func _on_web_drug_picture_loaded(texture :Texture2D) -> void:
+	%TipPanel/%TradePicture.texture = texture
 
 func _input(event) -> void:
 	if event is InputEventKey and Input.is_action_just_pressed("ui_cancel") and not event.echo:

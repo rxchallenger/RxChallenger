@@ -12,6 +12,12 @@ var previous_scene : String
 var current_scene :Node
 
 const SAVE_FILE :String = "user://save_file.save"
+
+## Number of seconds a backend call is allowed to take before the app gives
+## up on it.  The SilentWolf plugin does not emit its completion signals when
+## a request fails, so every wait on them needs a deadline.
+const BACKEND_TIMEOUT :float = 10.0
+
 var total_cases :int = 160
 var unlocked_cases :int
 var current_case :int
@@ -63,6 +69,9 @@ func _on_window_size_changed() -> void:
 
 func save_data() -> void:
 	var file :FileAccess = FileAccess.open(SAVE_FILE, FileAccess.WRITE)
+	if file == null:
+		push_warning("Could not write the save file: " + error_string(FileAccess.get_open_error()))
+		return
 	file.store_var(total_cases)
 	file.store_var(unlocked_cases)
 	file.store_var(current_case)
@@ -84,17 +93,43 @@ func load_data() -> void:
 		FileAccess.READ
 	)
 
-	total_cases = file.get_var()
+	if file == null:
+		push_warning("Could not read the save file: " + error_string(FileAccess.get_open_error()))
+		initialize_data()
+		return
 
-	unlocked_cases = file.get_var()
+	var saved_total_cases = file.get_var()
 
-	current_case = file.get_var()
+	var saved_unlocked_cases = file.get_var()
 
-	score = file.get_var()
+	var saved_current_case = file.get_var()
 
-	bus_mute_state = file.get_var()
+	var saved_score = file.get_var()
+
+	var saved_mute_state = file.get_var()
 
 	file.close()
+
+	# A truncated or damaged file used to feed nulls straight into the
+	# progress values, which broke the case selection with type errors.
+	if typeof(saved_total_cases) != TYPE_INT \
+	or typeof(saved_unlocked_cases) != TYPE_INT \
+	or typeof(saved_current_case) != TYPE_INT \
+	or typeof(saved_score) != TYPE_INT \
+	or typeof(saved_mute_state) != TYPE_BOOL:
+		push_warning("The save file is damaged, starting from a fresh progress.")
+		initialize_data()
+		return
+
+	total_cases = maxi(saved_total_cases, 1)
+
+	unlocked_cases = clampi(saved_unlocked_cases, 1, total_cases)
+
+	current_case = clampi(saved_current_case, 1, total_cases)
+
+	score = saved_score
+
+	bus_mute_state = saved_mute_state
 
 
 	AudioServer.set_bus_mute(
@@ -102,15 +137,21 @@ func load_data() -> void:
 		bus_mute_state
 	)
 func cloud_save() -> void:
-	if SilentWolf.Auth.logged_in_player:
-		player_data = {
+	if not SilentWolf.Auth.logged_in_player:
+		return
+	player_data = {
 		"total_cases" = total_cases,
 		"unlocked_cases" = unlocked_cases,
 		"current_case" = current_case,
 		"score" = score
-		}
-		var sw_result = await SilentWolf.Players.save_player_data(SilentWolf.Auth.logged_in_player, player_data).sw_save_player_data_complete
-		print("Cloud Save success" if sw_result and sw_result.success else "Cloud Save failed")
+	}
+	var sw_result = await SignalTimeout.wait(
+		SilentWolf.Players.sw_save_player_data_complete,
+		BACKEND_TIMEOUT,
+		func(): SilentWolf.Players.save_player_data(SilentWolf.Auth.logged_in_player, player_data)
+	)
+	if sw_result == null:
+		push_warning("The cloud save did not answer in time.")
 func cloud_load() -> void:
 
 	if not SilentWolf.Auth.logged_in_player:
@@ -118,44 +159,46 @@ func cloud_load() -> void:
 		return
 
 
-	var sw_result = await SilentWolf.Players.get_player_data(
-		SilentWolf.Auth.logged_in_player
-	).sw_get_player_data_complete
+	var sw_result = await SignalTimeout.wait(
+		SilentWolf.Players.sw_get_player_data_complete,
+		BACKEND_TIMEOUT,
+		func(): SilentWolf.Players.get_player_data(SilentWolf.Auth.logged_in_player)
+	)
 
 
-	if (
-		sw_result
-		and sw_result.success
-		and sw_result.player_data
-	):
+	if sw_result == null or not sw_result.get("success", false):
 
-		total_cases = sw_result.player_data.get(
-			"total_cases",
-			total_cases
-		)
-
-		unlocked_cases = sw_result.player_data.get(
-			"unlocked_cases",
-			unlocked_cases
-		)
-
-		current_case = sw_result.player_data.get(
-			"current_case",
-			current_case
-		)
-
-		score = sw_result.player_data.get(
-			"score",
-			score
-		)
-
-		save_data()
-
-	else:
-
-		print(
+		push_warning(
 			"Cloud load unavailable"
 		)
+
+		return
+
+	var cloud_data = sw_result.get("player_data", null)
+
+	if not cloud_data is Dictionary:
+
+		return
+
+
+	total_cases = _read_progress_value(cloud_data, "total_cases", total_cases)
+
+	unlocked_cases = _read_progress_value(cloud_data, "unlocked_cases", unlocked_cases)
+
+	current_case = _read_progress_value(cloud_data, "current_case", current_case)
+
+	score = _read_progress_value(cloud_data, "score", score)
+
+	save_data()
+
+## Reads one progress value from the cloud payload.  Values that are not
+## whole numbers are ignored, so a damaged backend answer cannot replace the
+## progress with something that breaks the case selection.
+func _read_progress_value(source :Dictionary, key :String, fallback :int) -> int:
+	var value = source.get(key, fallback)
+	if typeof(value) != TYPE_INT:
+		return fallback
+	return value
 func initialize_data() -> void:
 	total_cases = 160
 	unlocked_cases = 1
@@ -168,8 +211,13 @@ func initialize_data() -> void:
 		"score" = 0
 	}
 	if SilentWolf.Auth.logged_in_player:
-		var sw_result = await SilentWolf.Players.save_player_data(SilentWolf.Auth.logged_in_player, player_data).sw_save_player_data_complete
-		print("Cloud Save success" if sw_result and sw_result.success else "Cloud Save failed")
+		var sw_result = await SignalTimeout.wait(
+			SilentWolf.Players.sw_save_player_data_complete,
+			BACKEND_TIMEOUT,
+			func(): SilentWolf.Players.save_player_data(SilentWolf.Auth.logged_in_player, player_data)
+		)
+		if sw_result == null:
+			push_warning("The cloud save did not answer in time.")
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(LETTERBOX_COLOR)
 	load_data()
@@ -183,8 +231,9 @@ func _ready() -> void:
 	var window := get_window()
 	if window != null:
 		window.size_changed.connect(_on_window_size_changed)
-	await SilentWolf.Auth.auto_login_player()
-	await cloud_load()
+	# Ads and analytics are started before the network calls: the session
+	# check can take a moment and the ads have to be ready as early as
+	# possible.
 	MobileAds.initialize()
 	if Engine.has_singleton("ByteBrew"):
 		ByteBrew = Engine.get_singleton("ByteBrew")
@@ -193,3 +242,10 @@ func _ready() -> void:
 			ByteBrew.StartPushNotifications()
 		elif OS.get_name() == "iOS":
 			pass
+	# The session check is awaited on its own signal: auto_login_player()
+	# only starts the request, it does not wait for it.  Without this the
+	# cloud progress was loaded before the session existed and was therefore
+	# always discarded.
+	SilentWolf.Auth.auto_login_player()
+	await SignalTimeout.wait(SilentWolf.Auth.sw_session_check_complete, BACKEND_TIMEOUT)
+	await cloud_load()

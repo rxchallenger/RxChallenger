@@ -31,7 +31,6 @@ func reset_ui() -> void:
 func download_image() -> void:
 	image_status.show_status("Downloading image...")
 	image_download_api.download(url)
-	print("image_download_api: " ,url)
 
 
 func _on_image_download_api_res_received(
@@ -41,46 +40,32 @@ func _on_image_download_api_res_received(
 	image_load_method:String
 ) -> void:
 
-	print("Result:",result)
-
-	print("Response:",response_code)
-
-	print("Body:",body.size())
-
-	print("Method:",image_load_method)
-
 	if result != HTTPRequest.RESULT_SUCCESS:
-
-		print("Request failed")
 
 		return
 
 
 	if response_code != 200:
 
-		print("HTTP failed")
+		return
+
+
+	# An unknown content type cannot be decoded.  Without this check the
+	# handler went on with an empty image and reported it as a success.
+	if image_load_method == "":
 
 		return
 
 
 	var image := Image.new()
 
-	var error:Error
-
-
-	if image_load_method != "":
-
-		error = image.call(
-			image_load_method,
-			body
-		)
-
-		print("Image Error:",error)
+	var error:Error = image.call(
+		image_load_method,
+		body
+	)
 
 
 	if error != OK:
-
-		print("Decoder failed")
 
 		return
 
@@ -88,6 +73,8 @@ func _on_image_download_api_res_received(
 	image_tr.texture = ImageTexture.create_from_image(
 		image
 	)
+
+	image_tr.visible = true
 
 	image_loaded.emit(
 		image_tr.texture

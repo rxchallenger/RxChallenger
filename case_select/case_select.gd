@@ -19,7 +19,6 @@ func _ready() -> void:
 	ResponsiveSlide.make_responsive(%AnimationPlayer)
 	#SaveLoad()
 	ScriptGlobal.current_scene = get_tree().current_scene
-	print("Current Scene:",ScriptGlobal.current_scene)
 	Loading_Cases()
 	Case_1_Button.grab_focus()
 
@@ -110,5 +109,12 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		"Out": get_tree().change_scene_to_file(ScenePath)
 		"Load": Tween_Anim()
 func _on_tree_exiting() -> void:
-	ScriptGlobal.previous_scene = get_tree().current_scene.name
-	print("Previous Scene :",ScriptGlobal.previous_scene)
+	# The current scene is already gone when the tree is torn down, so it is
+	# checked before it is read.
+	var tree := get_tree()
+	if tree == null:
+		return
+	var scene := tree.current_scene
+	if scene == null:
+		return
+	ScriptGlobal.previous_scene = scene.name

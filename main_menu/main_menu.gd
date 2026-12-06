@@ -9,7 +9,6 @@ func _ready() -> void:
 	ScriptGlobal.current_scene = get_tree().current_scene
 	BgGlobal.show()
 	$MenuGridContainer/CaseSelectButton.grab_focus()
-	print("Current Scene:",ScriptGlobal.current_scene)
 	await get_tree().process_frame
 	UpdateLogginState()
 	Check_OS()
@@ -152,5 +151,12 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		DatabaseGlobal.get_node("VirtualKeyboard/SolvingPanel/VBoxContainer/LineEdit").grab_focus()
 		DatabaseGlobal.get_node("VirtualKeyboard/SolvingPanel/VBoxContainer/LineEdit").clear()
 func _on_tree_exiting() -> void:
-	ScriptGlobal.previous_scene = get_tree().current_scene.name
-	print("Previous Scene :",ScriptGlobal.previous_scene)
+	# The current scene is already gone when the tree is torn down, so it is
+	# checked before it is read.
+	var tree := get_tree()
+	if tree == null:
+		return
+	var scene := tree.current_scene
+	if scene == null:
+		return
+	ScriptGlobal.previous_scene = scene.name
