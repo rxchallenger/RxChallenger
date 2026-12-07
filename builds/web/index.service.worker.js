@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796637093|74280432';
+const CACHE_VERSION = '1796679651|1128968759';
 /** @type {string} */
 const CACHE_PREFIX = 'Rx Challenger-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
