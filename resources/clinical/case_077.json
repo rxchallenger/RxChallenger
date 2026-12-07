@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Hala Mostafa\n\nAge: 6 years\n\nGender: Female\n\nMedical History:\nHistory of frequent upper respiratory tract infections.\nNo known drug allergies.\n\nSocial History:\nLives in a crowded urban area with poor ventilation.\nAttends school and often exposed to classmates with similar symptoms.\n\nFamily History:\nMother: Allergic rhinitis.\nFather: Seasonal bronchitis.",
+  "complaint_dic": "She has had diarrhea, fever, and a productive cough for three days.",
+  "diagnosis_dic": "Primary Diagnosis: Acute gastroenteritis with a secondary bacterial respiratory tract infection. Differential Diagnosis: Viral gastroenteritis (less likely due to elevated neutrophils and persistent symptoms). Acute bacterial bronchitis.",
+  "lab_dic": "Complete Blood Count (CBC):\nWBC: 14,000/μL (elevated, suggesting bacterial infection).\nNeutrophils: 80%.\nLymphocytes: 15%.\nC-Reactive Protein (CRP): 50 mg/L (elevated, supporting bacterial infection).\n\nStool Analysis:\nPresence of pus cells and undigested food particles.\nNo parasites detected.\n\nChest X-Ray:\nMild bronchial thickening consistent with lower respiratory tract infection.\n\nElectrolytes:\nSlightly decreased potassium levels (3.3 mEq/L) due to diarrhea.",
+  "interaction_dic": "Nifuroxazide + Ampicillin/Dicloxacillin:\nNo significant interaction; both can be used together safely.\n\nCarbocysteine + Antibiotics:\nNo significant interaction; carbocysteine may enhance mucus clearance, supporting antibiotic efficacy."
+}

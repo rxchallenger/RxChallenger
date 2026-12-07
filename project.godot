@@ -40,10 +40,9 @@ settings/gdscript/always_track_local_variables=true
 [display]
 
 window/size/viewport_width=1080
-window/size/viewport_height=1920
+window/size/viewport_height=2400
 window/size/mode=2
 window/size/extend_to_title=true
-window/energy_saving/keep_screen_on=false
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=1

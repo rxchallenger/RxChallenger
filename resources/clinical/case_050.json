@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Sara Ali\n\nAge: 45 years\n\nGender: Female\n\nMedical History:\nNo significant past medical history.\nMild hypertension, well-controlled with lifestyle modifications.\nNo known drug allergies.\n\nFamily History:\nMother had cataracts diagnosed at age 70.\nFather has a history of age-related macular degeneration.\n\nLifestyle:\nWorks as an office manager, spends long hours in front of a computer.\nReports occasional eye strain and dry eyes, especially in the evenings.\nNon-smoker.",
+  "complaint_dic": "Primary Complaint: My eyes feel dry and tired, especially after a long day at work. Associated Symptoms: Occasional blurred vision after prolonged screen use. No redness, discharge, or visual field changes reported. Not experiencing any flashes of light or floaters.",
+  "diagnosis_dic": "Primary Diagnosis: Computer Vision Syndrome (Digital Eye Strain) due to prolonged screen exposure. Secondary Diagnosis: Dry Eye Syndrome likely exacerbated by environmental factors and screen time.",
+  "lab_dic": "Ocular Surface Disease Index (OSDI): Mildly elevated score indicating dry eye symptoms.\nSchirmer's Test: 10 mm in 5 minutes (indicating mild dry eye).\nTear Breakup Time: 5 seconds (indicating instability in tear film).",
+  "interaction_dic": "OCUGUARD (Ophthalmic Multivitamins):\nNo significant drug-drug interactions expected.\nContains vitamins (A, C, E, and B-complex) and minerals (zinc, selenium) to support overall eye health."
+}

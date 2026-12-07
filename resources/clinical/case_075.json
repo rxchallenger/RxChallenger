@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Salma Ahmed\n\nAge: 30 years\n\nGender: Female\n\nMedical History:\nHistory of mild seasonal allergies.\nNo chronic illnesses.\n\nSocial History:\nOffice worker with a sedentary lifestyle.\nOccasional overuse of over-the-counter pain relievers for headaches.\n\nFamily History:\nFather: Hypertension.\nMother: Rheumatoid arthritis.",
+  "complaint_dic": "I have a fever, sore throat, and pain in my jaw.",
+  "diagnosis_dic": "Primary Diagnosis: Acute bacterial tonsillitis. Differential Diagnosis: Viral pharyngitis (ruled out by presence of pus and bacterial culture results). Dental abscess (ruled out by absence of localized tooth pain or visible dental issues).",
+  "lab_dic": "Complete Blood Count (CBC):\n\nWBC: 14,000/μL (elevated, indicating infection).\nNeutrophils: 80% (elevated).\nLymphocytes: 15%.\nC-Reactive Protein (CRP): 25 mg/L (elevated, supporting bacterial infection).\n\nThroat Swab Culture: Positive for Streptococcus pyogenes.\n\nLiver and Kidney Function Tests: Normal.",
+  "interaction_dic": "Amoxicillin + Ibuprofen:\nNo major interactions, but both can cause gastrointestinal irritation, so the patient should take them with food to minimize this risk."
+}

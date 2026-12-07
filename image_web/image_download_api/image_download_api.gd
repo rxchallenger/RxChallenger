@@ -15,6 +15,9 @@ var valid_types: Dictionary = {
 
 
 func _ready() -> void:
+	# A request without a deadline can stay open forever and keeps the
+	# download helper alive with it.
+	timeout = 15.0
 	request_completed.connect(_on_request_completed)
 
 
@@ -32,24 +35,9 @@ func _on_request_completed(
 	body: PackedByteArray
 ) -> void:
 
-	print("==========")
-
-	print("RESULT:", result)
-
-	print("RESPONSE:", response_code)
-
-	print("BODY SIZE:", body.size())
-
-	print("HEADERS:")
-
-	for h in headers:
-		print(h)
-
 	var content_type := ""
 
 	for val in headers:
-
-		print("HEADER:", val)
 
 		var lower := val.to_lower()
 
@@ -63,22 +51,16 @@ func _on_request_completed(
 
 			break
 
-
-	print("CONTENT TYPE:", content_type)
-
 	image_load_method = valid_types.get(
 		content_type,
 		""
 	)
 
-	print("METHOD:", image_load_method)
-
+	# The signal used to be emitted twice, which ran the whole download
+	# handler two times for every picture.
 	res_received.emit(
 		result,
 		response_code,
 		body,
 		image_load_method
 	)
-
-	# Emit signal with all details
-	res_received.emit(result, response_code, body, image_load_method)

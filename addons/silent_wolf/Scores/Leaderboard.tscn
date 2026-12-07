@@ -96,7 +96,7 @@ offset_right = 1072.0
 offset_bottom = 439.0
 theme = ExtResource("4_r0dan")
 bbcode_enabled = true
-text = "Scores resets yearly !
+text = "Scores reset yearly !
 Special thanks for aboodu !"
 
 [connection signal="pressed" from="Board/CloseButtonContainer/CloseButton" to="." method="_on_CloseButton_pressed"]

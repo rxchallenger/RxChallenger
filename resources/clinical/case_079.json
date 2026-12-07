@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Fatma Elsayed\n\nAge: 42 years\n\nGender: Female\n\nMedical History:\nRecurrent abdominal pain episodes in the last 3 months.\nHistory of chronic back pain.\nNo known allergies.\n\nSocial History:\nWorks as a bank teller, involving long hours of sitting.\nRarely exercises and has irregular meals.\nOccasional smoker.\n\nFamily History:\nFather: Peptic ulcer disease.\nMother: Type 2 diabetes and hypertension.",
+  "complaint_dic": "Severe abdominal pain radiating to my back, accompanied by nausea and loss of appetite.",
+  "diagnosis_dic": "Primary Diagnosis: Acute cholecystitis. Differential Diagnoses: Acute pancreatitis (considered based on radiating pain but ruled out due to no significant elevation of pancreatic enzymes). Peptic ulcer disease.",
+  "lab_dic": "Complete Blood Count (CBC):\nWBC: 13,000/μL (elevated, indicating infection).\nHemoglobin: 12.4 g/dL (normal).\n\nLiver Function Tests (LFTs):\nALT: 52 U/L (slightly elevated).\nAST: 48 U/L (slightly elevated).\nAlkaline phosphatase (ALP): 210 U/L (elevated).\nBilirubin (Total): 1.6 mg/dL (elevated).\n\nC-Reactive Protein (CRP):\n45 mg/L (elevated, indicating inflammation).\n\nAbdominal Ultrasound:\nGallbladder wall thickening and presence of gallstones.",
+  "interaction_dic": "Ceftriaxone + Dexamethasone:\nNo significant interaction; both drugs are safe for concurrent use.\n\nTenoxicam + Dexamethasone:\nIncreased risk of gastrointestinal (GI) irritation and ulcers; consider adding a proton pump inhibitor (PPI).\n\nCeftriaxone + Hyoscine:\nNo significant interaction."
+}

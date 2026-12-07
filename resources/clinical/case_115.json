@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Khaled Hassan\n\nAge: 38 years\n\nGender: Male\n\nMedical History:\nComplaints of abdominal discomfort and bloating for several months.\nHistory of occasional fatigue and low energy levels.\nNo known chronic illnesses.\n\nLifestyle Factors:\nWorks as a construction worker with limited access to clean water during work hours.\nOften eats undercooked or street-prepared food.\n\nFamily History:\nNo significant history of gastrointestinal diseases.",
+  "complaint_dic": "Persistent abdominal bloating and irregular bowel movements, with complaints of occasional itching around the anal area, especially at night.",
+  "diagnosis_dic": "Primary Diagnosis: Intestinal helminthiasis (parasitic worm infection). Differential Diagnosis: Vitamin and mineral deficiencies secondary to malabsorption caused by parasitic infection. Functional gastrointestinal disorder (ruled out by lab tests and clinical symptoms).",
+  "lab_dic": "Complete Blood Count (CBC):\nHemoglobin: 12.0 g/dL (low-normal range).\nEosinophils: 10% (elevated; normal: <5%).\n\nStool Examination:\nPresence of helminth ova (Ascaris lumbricoides detected).\nSerum Vitamin D: 18 ng/mL (insufficient; normal: ≥20 ng/mL).",
+  "interaction_dic": "Flubendazole + Multivitamins:\nNo direct interactions.\nMultivitamins can aid in replenishing deficiencies caused by malabsorption during the parasitic infection."
+}

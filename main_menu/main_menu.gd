@@ -5,10 +5,10 @@ var ScenePath :String
 func _enter_tree() -> void:
 	%AnimationPlayer.play("Load")
 func _ready() -> void:
+	ResponsiveSlide.make_responsive(%AnimationPlayer)
 	ScriptGlobal.current_scene = get_tree().current_scene
 	BgGlobal.show()
 	$MenuGridContainer/CaseSelectButton.grab_focus()
-	print("Current Scene:",ScriptGlobal.current_scene)
 	await get_tree().process_frame
 	UpdateLogginState()
 	Check_OS()
@@ -123,23 +123,23 @@ func _on_website_button_button_down() -> void:
 	OS.shell_open("https://imc-hub.github.io/digital-solutions/rx-challenger")
 func _on_faq_button_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
-	OS.shell_open("https://imc-hub.github.io/faq")
+	OS.shell_open("https://imc-hub.github.io/digital-solutions/rx-challenger/faq")
 func _on_privacy_button_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
-	OS.shell_open("https://imc-hub.github.io/privacy")
+	OS.shell_open("https://imc-hub.github.io/digital-solutions/rx-challenger/privacy")
 func _on_terms_button_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
-	OS.shell_open("https://imc-hub.github.io/terms")
+	OS.shell_open("https://imc-hub.github.io/digital-solutions/rx-challenger/terms")
 func _on_about_us_button_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
-	OS.shell_open("https://imc-hub.github.io/about")
+	OS.shell_open("https://imc-hub.github.io/digital-solutions/rx-challenger/about")
 func _on_contact_us_button_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
-	OS.shell_open("https://imc-hub.github.io/contact")
+	OS.shell_open("https://imc-hub.github.io/digital-solutions/rx-challenger/contact")
 
 func _on_imc_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
-	OS.shell_open("https://imc-hub.github.io/")
+	OS.shell_open("https://imc-hub.github.io")
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "Out":
@@ -151,5 +151,12 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		DatabaseGlobal.get_node("VirtualKeyboard/SolvingPanel/VBoxContainer/LineEdit").grab_focus()
 		DatabaseGlobal.get_node("VirtualKeyboard/SolvingPanel/VBoxContainer/LineEdit").clear()
 func _on_tree_exiting() -> void:
-	ScriptGlobal.previous_scene = get_tree().current_scene.name
-	print("Previous Scene :",ScriptGlobal.previous_scene)
+	# The current scene is already gone when the tree is torn down, so it is
+	# checked before it is read.
+	var tree := get_tree()
+	if tree == null:
+		return
+	var scene := tree.current_scene
+	if scene == null:
+		return
+	ScriptGlobal.previous_scene = scene.name

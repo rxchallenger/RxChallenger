@@ -105,7 +105,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 1080.0
-offset_right = 1080.0
+offset_right = 1080.0002
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -117,14 +117,14 @@ Case_1_Button = NodePath("CaseMarginContainer/Panel/ContentMarginContainer/Conte
 [node name="CaseMarginContainer" type="MarginContainer" parent="." unique_id=1202325618]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.507
+anchor_left = 0.037037
 anchor_top = 0.5
-anchor_right = 0.507
+anchor_right = 0.948148
 anchor_bottom = 0.5
-offset_left = -491.56
-offset_top = -812.0
-offset_right = 492.44
-offset_bottom = 872.0
+offset_left = 0.0
+offset_top = -1140.0
+offset_right = 0.0
+offset_bottom = 903.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("4_l8gu1")
@@ -136,20 +136,23 @@ mouse_filter = 1
 
 [node name="CaseIcon" type="TextureRect" parent="CaseMarginContainer/Panel" unique_id=1504890308]
 layout_mode = 0
-offset_left = 272.0
+anchor_left = 0.235772
+anchor_right = 0.235772
+offset_left = 0.0
 offset_top = 6.0
-offset_right = 361.0
+offset_right = 89.0
 offset_bottom = 95.0
 texture = ExtResource("5_ytnog")
 expand_mode = 1
 stretch_mode = 4
 
 [node name="HBoxContainer" type="HSplitContainer" parent="CaseMarginContainer/Panel" unique_id=1376849114]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
 anchor_right = 0.992
 anchor_bottom = 0.054
-offset_right = -0.128052
-offset_bottom = -1.33601
+offset_right = -0.12805176
+offset_bottom = -28.336006
 split_offsets = PackedInt32Array(350)
 split_offset = 350
 
@@ -173,15 +176,15 @@ text = "Case Select"
 
 [node name="ContentMarginContainer" type="MarginContainer" parent="CaseMarginContainer/Panel" unique_id=241966512]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = -1
+anchor_left = 0.036585
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 0.983740
 anchor_bottom = 0.5
-offset_left = -464.0
-offset_top = -733.0
-offset_right = 468.0
-offset_bottom = 812.0
+offset_left = 0.0
+offset_top = -899.0
+offset_right = 0.0
+offset_bottom = 976.5
 grow_horizontal = 2
 grow_vertical = 2
 

@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Mariam Youssef\n\nAge: 28 years\n\nGender: Female\n\nMedical History:\nHirsutism (excessive facial hair growth) for 5 years.\nPolycystic Ovary Syndrome (PCOS), diagnosed 3 years ago.\nNo known drug allergies.\n\nSocial History:\nWorks as a customer service representative.\nNo smoking or alcohol use.\n\nFamily History:\nMother: Type 2 Diabetes.\nFather: Hypertension.",
+  "complaint_dic": "I have excessive hair growth on my face, especially on my upper lip and chin, which is very embarrassing and difficult to manage.",
+  "diagnosis_dic": "Primary Diagnosis: Facial hirsutism secondary to PCOS. Differential Diagnoses: Idiopathic hirsutism. Adrenal or thyroid disorders (less likely, given the history of PCOS).",
+  "lab_dic": "Hormonal Panel:\nTotal Testosterone: 85 ng/dL (high; normal: 15–70 ng/dL for females).\nLH/FSH Ratio: 2.8:1 (indicative of PCOS).\nDHEAS: Normal.\n\nOther Tests:\nFasting Glucose: 95 mg/dL (normal).\nLipid Profile: Within normal limits.",
+  "interaction_dic": "No significant systemic drug interactions since Eflornithine is a topical medication with minimal systemic absorption."
+}

@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Ahmed Salim\n\nAge: 28 years\n\nGender: Male\n\nMedical History:\nDiagnosed with iron-deficiency anemia 6 months ago.\nNo known allergies.\n\nSocial History:\nWorks as a delivery driver, irregular meal patterns.\nSmoker (5-6 cigarettes/day).\nLow dietary intake of iron-rich foods.",
+  "complaint_dic": "Primary Complaint: I’ve been feeling tired and dizzy for the past two weeks, and I noticed a change in my bowel habits. Associated Symptoms: Fatigue, pallor, and shortness of breath on exertion. Mild abdominal discomfort and occasional diarrhea.",
+  "diagnosis_dic": "Primary Diagnosis: Iron Deficiency Anemia complicated by suspected Amebic Colitis. Differential Diagnosis: Rule out gastrointestinal blood loss or malabsorption syndromes.",
+  "lab_dic": "Complete Blood Count (CBC):\nHemoglobin: 9.5 g/dL (Low)\nMean Corpuscular Volume (MCV): 72 fL (Microcytic anemia)\nFerritin: 10 ng/mL (Low)\n\nStool Examination:\nPositive for Entamoeba histolytica cysts.\n\nLiver Function Tests:\nWithin normal limits.",
+  "interaction_dic": "FLAGYL + FEROSE:\nNo significant direct interactions, but gastrointestinal irritation may occur when taken together.\nStagger administration (iron supplement after meals and metronidazole before meals) to minimize discomfort."
+}

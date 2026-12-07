@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Adam Khaled\n\nAge: 6 years\n\nGender: Male\n\nWeight: 22 kg\n\nMedical History:\nRecurrent upper respiratory tract infections (URTIs).\nNo known drug allergies.\nUp-to-date vaccination history.\n\nFamily History:\nOlder sibling with a history of allergic rhinitis.\n\nSocial History:\nLives in a crowded home environment with potential exposure to secondhand smoke.",
+  "complaint_dic": "High fever (39.5°C), persistent sore throat, nasal congestion, and fatigue for three days.",
+  "diagnosis_dic": "Primary Diagnosis: Acute bacterial pharyngitis with associated fever and nasal congestion. Differential Diagnoses: Viral upper respiratory tract infection. Early-stage sinusitis.",
+  "lab_dic": "Complete Blood Count (CBC):\nWhite Blood Cell (WBC): 14,000/µL (elevated, indicating infection).\nNeutrophils: 72% (elevated, suggestive of bacterial infection).\nLymphocytes: 22%.\nHemoglobin: 12 g/dL.\nPlatelets: 250,000/µL.\nC-Reactive Protein (CRP): 45 mg/L (elevated, consistent with bacterial infection).\n\nThroat Culture: Positive for Group A Streptococcus.",
+  "interaction_dic": "Ibuprofen + Paracetamol: May be alternated for fever management, but avoid simultaneous administration to prevent overdose or adverse effects.\nIbuprofen + Cefotaxime: Minimal risk, but monitor for signs of gastrointestinal upset.\nPseudoephedrine: Avoid use close to bedtime to minimize restlessness or insomnia."
+}

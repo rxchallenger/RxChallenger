@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Salma Ahmed\n\nAge: 8 years\n\nGender: Female\n\nMedical History:\nRecurrent upper respiratory tract infections.\nMild allergic rhinitis.\nNo known drug allergies.\n\nSocial History:\nAttends school regularly.\nExposed to secondhand smoke at home (father smokes).\n\nFamily History:\nMother: Asthma.\nFather: Seasonal allergies.",
+  "complaint_dic": "Salma has been having a high fever, sore throat, and difficulty swallowing for the past 3 days. She also developed a dry cough and general body aches.",
+  "diagnosis_dic": "Primary Diagnosis: Acute pharyngitis with secondary bacterial infection. Differential Diagnoses: Acute tonsillitis. Viral upper respiratory tract infection (less likely due to prolonged fever and symptoms).",
+  "lab_dic": "Complete Blood Count (CBC):\nWBC: 13,000/μL (elevated, indicating infection).\nNeutrophils: 80% (elevated, suggesting bacterial infection).\nLymphocytes: 15%.\n\nC-Reactive Protein (CRP):\n25 mg/L (elevated, indicates inflammation).\n\nThroat Swab Culture:\nPositive for Streptococcus pyogenes.",
+  "interaction_dic": "TOPLEXIL + TEMPRA:\nBoth contain paracetamol; avoid duplication to prevent overdose.\n\nDOLPHIN + TEMPRA:\nAdditive analgesic effects; monitor for gastrointestinal irritation.\n\nSEPTRIN + DOLPHIN:\nIncreased risk of gastrointestinal side effects such as nausea or stomach upset."
+}

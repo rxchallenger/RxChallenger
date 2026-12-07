@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Mona Ali\n\nAge: 37 years\n\nGender: Female\n\nMedical History:\nRecurrent episodes of tonsillitis in the past year.\nSeasonal allergies managed with antihistamines.\nNo known drug allergies.\n\nLifestyle:\nWorks as a schoolteacher, frequently exposed to children with respiratory infections.\nNon-smoker, moderate caffeine consumption.",
+  "complaint_dic": "Primary Complaint: Sore throat with difficulty swallowing for the past 3 days. Associated Symptoms: Fever (38.5°C/101.3°F). Swollen lymph nodes in the neck. Mild fatigue and body aches.",
+  "diagnosis_dic": "Primary Diagnosis: Acute bacterial pharyngitis, likely streptococcal. Secondary Diagnosis: Localized throat inflammation with tissue edema.",
+  "lab_dic": "Routine Labs:\nWBC: 12,000/µL (elevated, indicative of bacterial infection).\nCRP: 15 mg/L (elevated).\nThroat swab culture: Positive for Streptococcus pyogenes.",
+  "interaction_dic": "ALPHINTERN (Chymotrypsin + Trypsin) + CLASYNMO (Amoxicillin + Clavulanic Acid):\n\nRisk: No significant interaction.\nManagement: Safe to use concurrently. ALPHINTERN may enhance tissue recovery by reducing inflammation and edema.\nPotential Gastrointestinal Upset:\n\nCLASYNMO may cause mild GI upset (diarrhea or nausea).\nManagement: Recommend taking the antibiotic with food to minimize side effects."
+}

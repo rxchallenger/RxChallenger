@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Kareem Saleh\n\nAge: 25 years\n\nGender: Male\n\nMedical History:\nRecurrent episodes of seasonal allergies.\nHistory of sinusitis two years ago, treated successfully.\nNo known drug allergies.\n\nSocial History:\nWorks as a mechanic, often exposed to dust and fumes.\nSmokes 5-6 cigarettes daily.\n\nFamily History:\nFather has asthma.",
+  "complaint_dic": "I’ve been experiencing a persistent cough, nasal congestion, and a mild fever for the past three days.",
+  "diagnosis_dic": "Primary Diagnosis: Acute sinusitis with postnasal drip causing cough. Differential Diagnosis: Allergic rhinitis (symptoms overlap but fever points towards infection). Bronchitis (less likely as symptoms are mild and localized to the upper respiratory tract).",
+  "lab_dic": "Physical Examination:\nMild tenderness over the maxillary sinuses.\nPostnasal drip observed.\nNormal lung auscultation.\n\nVital Signs:\nTemperature: 37.8°C (low-grade fever).\nBlood pressure: 120/80 mmHg.\n\nLaboratory Tests:\nCBC: Elevated WBC count at 12,000/µL, indicating bacterial infection.\nCRP: Mildly elevated at 8 mg/L (normal <5 mg/L), consistent with bacterial sinusitis.",
+  "interaction_dic": "Ceftriaxone + Desloratadine:\nNo significant interaction. Safe to use concurrently.\n\nCeftriaxone + Herbal Cough Syrup (BABETONE):\nHerbal components may interfere slightly with the absorption of certain medications; administer the herbal syrup at least 1 hour after the antibiotic."
+}

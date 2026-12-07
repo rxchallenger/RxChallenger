@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Mahmoud Tarek\n\nAge: 45 years\n\nGender: Male\n\nMedical History:\nType 2 diabetes mellitus for 10 years, managed with metformin.\nHypertension, controlled with lisinopril.\nHistory of recurrent dermatitis on the face and upper chest.\n\nSocial History:\nWorks as a construction manager, exposed to dust and irritants.\nNon-smoker.\n\nFamily History:\nFather: Psoriasis and hypertension.\nMother: Type 2 diabetes mellitus.",
+  "complaint_dic": "Primary Complaint: I have red, itchy patches on my face and chest that are getting worse. Associated Symptoms: Scaling and mild burning sensation. Intermittent oozing from the affected areas.",
+  "diagnosis_dic": "Primary Diagnosis: Seborrheic dermatitis exacerbation. Differential Diagnosis: Contact dermatitis (ruled out due to lack of exposure to new allergens). Fungal infection (ruled out based on clinical presentation and negative fungal culture).",
+  "lab_dic": "Complete Blood Count (CBC):\nWBC: 8,000/μL (normal).\nNeutrophils: 60%.\nEosinophils: 4% (slightly elevated, consistent with dermatitis).\nBlood Glucose (Fasting): 160 mg/dL (poor control of diabetes).\n\nHbA1c: 8.2% (indicates suboptimal long-term glucose control).\n\nLiver Function Tests: Normal.\n\nSkin Swab Culture: No bacterial or fungal growth.",
+  "interaction_dic": "Betamethasone (DIPROFOS) and Diabetes:\nBetamethasone can increase blood glucose levels, necessitating close monitoring and adjustment of diabetes medications.\nNo significant interactions with TOPZAD."
+}

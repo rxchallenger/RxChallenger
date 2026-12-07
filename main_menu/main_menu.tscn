@@ -153,13 +153,13 @@ script = ExtResource("1_aa8jm")
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=781370308]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
+anchor_left = 0.699074
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 0.948148
 anchor_bottom = 0.5
-offset_left = 215.0
+offset_left = 0.0
 offset_top = -780.0
-offset_right = 454.0
+offset_right = 0.0
 offset_bottom = -561.0
 theme = ExtResource("3_ochsb")
 
@@ -350,14 +350,14 @@ autoplay = &"Load"
 
 [node name="MenuGridContainer" type="VBoxContainer" parent="." unique_id=1700757680]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = -1
+anchor_left = 0.242593
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 0.757407
 anchor_bottom = 0.5
-offset_left = -286.0
+offset_left = 0.0
 offset_top = -300.0
-offset_right = 270.0
+offset_right = 0.0
 offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -403,13 +403,13 @@ expand_icon = true
 [node name="Icon" type="TextureButton" parent="." unique_id=1414777866]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
+anchor_left = 0.064815
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 0.064815
 anchor_bottom = 0.5
-offset_left = -470.0
+offset_left = 0.0
 offset_top = -780.0
-offset_right = -360.0
+offset_right = 110.0
 offset_bottom = -670.0
 texture_normal = ExtResource("9_fsuws")
 texture_pressed = ExtResource("9_fsuws")
@@ -592,14 +592,14 @@ stretch_mode = 4
 
 [node name="IMC" type="TextureButton" parent="." unique_id=686117627]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = -1
+anchor_left = 0.185185
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 0.185185
 anchor_bottom = 0.5
-offset_left = -340.0
+offset_left = 0.0
 offset_top = -780.0
-offset_right = -239.0
+offset_right = 101.0
 offset_bottom = -679.0
 grow_horizontal = 2
 grow_vertical = 2

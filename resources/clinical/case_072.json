@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Mostafa Hassan\n\nAge: 42 years\n\nGender: Male\n\nMedical History:\nDiagnosed with Type 2 Diabetes Mellitus for 8 years, controlled with metformin.\nNo known drug allergies.\n\nSocial History:\nWorks in construction, with frequent exposure to minor cuts and wounds.\nSmoker (10 cigarettes/day).\n\nFamily History:\nFather had diabetes and hypertension.",
+  "complaint_dic": "Primary Complaint: I have a painful and swollen abscess on my right arm that hasn't improved for a few days. Associated Symptoms: Redness and warmth around the area. Mild fever (37.8°C). Limited movement of the arm due to pain.",
+  "diagnosis_dic": "Primary Diagnosis: Localized bacterial skin infection (suspected cellulitis with an abscess). Differential Diagnosis: Deep vein thrombosis (unlikely due to location and lack of systemic symptoms). Septic arthritis (ruled out as the joint is not directly involved).",
+  "lab_dic": "Complete Blood Count (CBC):\n\nWBC: 13,000/μL (elevated, indicating infection).\nNeutrophils: 80% (consistent with bacterial infection).\nC-Reactive Protein (CRP): Elevated.\n\nBlood Glucose: 190 mg/dL (fasting, slightly elevated due to infection).\n\nCulture and Sensitivity of Wound Exudate: Pending.",
+  "interaction_dic": "Low Risk:\nAmoxicillin and flucloxacillin may interact minimally with metformin but generally safe.\nMonitor for gastrointestinal discomfort when combined with enzyme therapy."
+}

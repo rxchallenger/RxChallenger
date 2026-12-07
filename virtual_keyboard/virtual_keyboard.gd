@@ -1,6 +1,6 @@
 extends Control
 
-@onready var keyboard_buttons = get_tree().get_nodes_in_group("Keyboard_Buttons_Gp")
+@onready var keyboard_buttons :Array[Node] = _collect_keyboard_buttons()
 
 @onready var database_global_trades = DatabaseGlobal.get_node(
 "DatabaseMarginContainer/Panel/ContentScrollContainer/ContentVBoxContainer"
@@ -11,14 +11,36 @@ extends Control
 @onready var enter_button = %Enter
 @onready var letter_count = %LetterCount
 @onready var timer = $Timer
+@onready var filter_timer = $FilterTimer
 
 var accept_input := true
 var updating_text := false
+var pending_filter_text := ""
+
+## Uppercase names of the database.  They are built the first time the
+## database is filtered, because the database fills its labels after this
+## keyboard is ready.
+var database_names :PackedStringArray = PackedStringArray()
+var database_names_built := false
+
+## Compiled once instead of on every keystroke.
+var letters_only := RegEx.new()
 
 func _ready() -> void:
+	letters_only.compile("[A-Za-z]")
 	connect_button_signals()
 	update_buttons()
 	update_letter_count()
+
+## Collects the key buttons of this keyboard.
+func _collect_keyboard_buttons() -> Array[Node]:
+	var buttons :Array[Node] = []
+	var panel := get_node_or_null("KeyboardPanel")
+	if panel == null:
+		return buttons
+	for child in panel.find_children("*", "Button", true, false):
+		buttons.append(child)
+	return buttons
 
 func connect_button_signals() -> void:
 	for button in keyboard_buttons:
@@ -34,7 +56,9 @@ func _on_keyboard_button_pressed(button: Button) -> void:
 		tween_button(button)
 
 func _input(event: InputEvent) -> void:
-	if not accept_input:
+	# A keyboard that is not on screen must not swallow the keys of the one
+	# that is.
+	if not accept_input or not is_visible_in_tree():
 		return
 
 	if event.is_action_pressed("ui_accept"):
@@ -70,7 +94,9 @@ func line_edit_typing(button_name: String) -> void:
 	update_buttons()
 	update_letter_count()
 
-	filter_database(line_edit.text.to_upper())
+	# Use debounced filtering for consistency
+	pending_filter_text = line_edit.text.to_upper()
+	filter_timer.start()
 
 	ScriptGlobal.current_text.emit(line_edit.text)
 
@@ -90,12 +116,9 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 
 	updating_text = true
 
-	var regex := RegEx.new()
-	regex.compile("[A-Za-z]")
-
 	var filtered_text := ""
 
-	for result in regex.search_all(new_text):
+	for result in letters_only.search_all(new_text):
 		filtered_text += result.get_string().to_upper()
 
 	if filtered_text != line_edit.text:
@@ -105,7 +128,9 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 	update_buttons()
 	update_letter_count()
 
-	filter_database(filtered_text)
+	# Debounced filtering - restart timer on each keystroke
+	pending_filter_text = filtered_text
+	filter_timer.start()
 
 	ScriptGlobal.current_text.emit(line_edit.text)
 
@@ -115,7 +140,15 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 
 	updating_text = false
 
+
+func _on_filter_timer_timeout() -> void:
+	"""Debounced database filtering - only runs after user stops typing for 150ms"""
+	filter_database(pending_filter_text)
+
 func filter_database(search_text: String) -> void:
+
+	if not database_names_built:
+		_build_database_names()
 
 	if search_text.is_empty():
 
@@ -125,17 +158,27 @@ func filter_database(search_text: String) -> void:
 
 		return
 
-	var matches := []
+	# One pass over the database: the previous version collected the matches
+	# in a list and then searched that list again for every entry, which
+	# turned every keystroke into a quadratic walk over ~1000 entries.
+	var needle := search_text.to_upper()
 
-	for item in database_global_trades:
-		if search_text in item.text.to_upper():
-			matches.append(item)
-
-	for item in database_global_trades:
-		if item in matches and item.text != "":
+	for index in database_global_trades.size():
+		var item = database_global_trades[index]
+		var name :String = database_names[index] if index < database_names.size() else item.text.to_upper()
+		if name != "" and needle in name:
 			item.show()
 		else:
 			item.hide()
+
+
+## Stores the uppercase name of every database entry once, so the filter does
+## not have to upper case the whole database on every keystroke.
+func _build_database_names() -> void:
+	database_names.resize(database_global_trades.size())
+	for index in database_global_trades.size():
+		database_names[index] = database_global_trades[index].text.to_upper()
+	database_names_built = true
 
 func tween_button(button: Button) -> void:
 

@@ -107,54 +107,54 @@ _data = {
 &"RESET": SubResource("Animation_5k1xv")
 }
 
-[node name="1" type="Control" unique_id=1593226736 node_paths=PackedStringArray("TipPanel", "LineEdit_Node")]
+[node name="1" type="Control" unique_id=1593226736 node_paths=PackedStringArray("TipPanel", "LineEdit_Node", "Clinical_Node")]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 1080.0
-offset_right = 1080.0005
+offset_right = 1080.0007
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_p2tmb")
 TipPanel = NodePath("TipPanel")
 LineEdit_Node = NodePath("VirtualKeyboard/SolvingPanel/VBoxContainer/LineEdit")
+Clinical_Node = NodePath("Clinical")
 
-[node name="CaseMarginContainer" parent="." unique_id=811356581 instance=ExtResource("2_h2rf7")]
+[node name="CaseMarginContainer" parent="." unique_id=1632402183 instance=ExtResource("2_h2rf7")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -498.0
-offset_top = -811.0
-offset_right = 502.0
-offset_bottom = 136.0
 
-[node name="Speciality" parent="CaseMarginContainer/Panel" parent_id_path=PackedInt32Array(811356581, 35377892) index="0" unique_id=2140577637]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 338.0
-offset_bottom = 83.0
+[node name="Speciality" parent="CaseMarginContainer/Panel" parent_id_path=PackedInt32Array(1632402183, 35377892) index="0" unique_id=2140577637]
 text = "Neurology"
 
-[node name="PrescriptionTexture" parent="CaseMarginContainer/Panel/TextureMarginContainer" parent_id_path=PackedInt32Array(811356581, 345025926) index="0" unique_id=293743861]
+[node name="PrescriptionTexture" parent="CaseMarginContainer/Panel/TextureMarginContainer" parent_id_path=PackedInt32Array(1632402183, 345025926) index="0" unique_id=293743861]
 texture = ExtResource("3_w4hhy")
 
-[node name="Drug1" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="0" unique_id=1110682478]
-offset_left = 130.0
-offset_top = 128.0
-offset_right = 663.0
-offset_bottom = 205.0
+[node name="Drug1" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="0" unique_id=1110682478]
+offset_top = 120.0
+offset_bottom = 197.0
 text = "ASPOCID"
 
-[node name="Drug2" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="1" unique_id=583615465 groups=["DrugButtons"]]
+[node name="Alt1" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="1" unique_id=1212042374]
+offset_top = 120.0
+offset_bottom = 194.0
+
+[node name="HideDrug1" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="2" unique_id=1091567722]
+offset_top = 120.0
+offset_bottom = 197.0
+
+[node name="DrugLetterCount1" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="3" unique_id=1449345706]
+offset_top = 120.0
+offset_bottom = 194.0
+
+[node name="Drug2" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="4" unique_id=1031711434 groups=["DrugButtons"]]
 layout_mode = 0
-offset_left = 130.0
-offset_top = 283.0
-offset_right = 663.0
-offset_bottom = 360.0
+offset_left = 140.0
+offset_top = 278.0
+offset_right = 673.0
+offset_bottom = 355.0
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -176,12 +176,45 @@ text = "ATOR"
 icon = ExtResource("6_6nvsg")
 expand_icon = true
 
-[node name="Drug3" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="2" unique_id=1783619972 groups=["DrugButtons"]]
+[node name="Alt2" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="5" unique_id=1896670742 groups=["AltTextures"]]
 layout_mode = 0
-offset_left = 130.0
-offset_top = 449.0
-offset_right = 663.0
-offset_bottom = 526.0
+offset_left = 61.9999
+offset_top = 278.0
+offset_right = 140.0
+offset_bottom = 352.0
+texture_normal = ExtResource("7_g35er")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="HideDrug2" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="6" unique_id=1875306623 groups=["HideTextures"]]
+layout_mode = 0
+offset_left = 61.9999
+offset_top = 278.0
+offset_right = 140.0
+offset_bottom = 355.0
+toggle_mode = true
+texture_normal = ExtResource("8_6la6e")
+texture_pressed = ExtResource("9_axgpj")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="DrugLetterCount2" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="7" unique_id=1840621588 groups=["DrugLetterButtons"]]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 278.0
+offset_right = 62.0
+offset_bottom = 352.0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("10_8ygo7")
+theme_override_styles/pressed = ExtResource("10_8ygo7")
+theme_override_styles/focus = ExtResource("10_8ygo7")
+
+[node name="Drug3" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="8" unique_id=180080046 groups=["DrugButtons"]]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 439.0
+offset_right = 673.0
+offset_bottom = 516.0
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -203,12 +236,45 @@ text = "CEREBROLYSIN"
 icon = ExtResource("6_6nvsg")
 expand_icon = true
 
-[node name="Drug4" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="3" unique_id=493712569 groups=["DrugButtons"]]
+[node name="Alt3" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="9" unique_id=1237959785 groups=["AltTextures"]]
 layout_mode = 0
-offset_left = 130.0
-offset_top = 609.0
-offset_right = 663.0
-offset_bottom = 686.0
+offset_left = 61.9999
+offset_top = 439.0
+offset_right = 140.0
+offset_bottom = 513.0
+texture_normal = ExtResource("7_g35er")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="HideDrug3" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="10" unique_id=1032553504 groups=["HideTextures"]]
+layout_mode = 0
+offset_left = 61.9999
+offset_top = 439.0
+offset_right = 140.0
+offset_bottom = 516.0
+toggle_mode = true
+texture_normal = ExtResource("8_6la6e")
+texture_pressed = ExtResource("9_axgpj")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="DrugLetterCount3" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="11" unique_id=1264102658 groups=["DrugLetterButtons"]]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 439.0
+offset_right = 62.0
+offset_bottom = 513.0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("10_8ygo7")
+theme_override_styles/pressed = ExtResource("10_8ygo7")
+theme_override_styles/focus = ExtResource("10_8ygo7")
+
+[node name="Drug4" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="12" unique_id=923982426 groups=["DrugButtons"]]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 601.0
+offset_right = 673.0
+offset_bottom = 678.0
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -230,12 +296,45 @@ text = "FORTAMIND"
 icon = ExtResource("6_6nvsg")
 expand_icon = true
 
-[node name="Drug5" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="4" unique_id=2088255800 groups=["DrugButtons"]]
+[node name="Alt4" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="13" unique_id=774168294 groups=["AltTextures"]]
 layout_mode = 0
-offset_left = 130.0
-offset_top = 750.0
-offset_right = 663.0
-offset_bottom = 827.0
+offset_left = 61.9999
+offset_top = 601.0
+offset_right = 140.0
+offset_bottom = 675.0
+texture_normal = ExtResource("7_g35er")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="HideDrug4" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="14" unique_id=1354598664 groups=["HideTextures"]]
+layout_mode = 0
+offset_left = 61.9999
+offset_top = 601.0
+offset_right = 140.0
+offset_bottom = 678.0
+toggle_mode = true
+texture_normal = ExtResource("8_6la6e")
+texture_pressed = ExtResource("9_axgpj")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="DrugLetterCount4" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="15" unique_id=2131452646 groups=["DrugLetterButtons"]]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 601.0
+offset_right = 62.0
+offset_bottom = 675.0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("10_8ygo7")
+theme_override_styles/pressed = ExtResource("10_8ygo7")
+theme_override_styles/focus = ExtResource("10_8ygo7")
+
+[node name="Drug5" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="16" unique_id=126173162 groups=["DrugButtons"]]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 758.0
+offset_right = 673.0
+offset_bottom = 835.0
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -257,12 +356,45 @@ text = "MEMEXA"
 icon = ExtResource("6_6nvsg")
 expand_icon = true
 
-[node name="Drug6" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="5" unique_id=1171247467 groups=["DrugButtons"]]
+[node name="Alt5" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="17" unique_id=1976395030 groups=["AltTextures"]]
 layout_mode = 0
-offset_left = 128.0
-offset_top = 861.0
-offset_right = 661.0
-offset_bottom = 938.0
+offset_left = 61.9999
+offset_top = 758.0
+offset_right = 140.0
+offset_bottom = 832.0
+texture_normal = ExtResource("7_g35er")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="HideDrug5" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="18" unique_id=38018603 groups=["HideTextures"]]
+layout_mode = 0
+offset_left = 61.9999
+offset_top = 758.0
+offset_right = 140.0
+offset_bottom = 835.0
+toggle_mode = true
+texture_normal = ExtResource("8_6la6e")
+texture_pressed = ExtResource("9_axgpj")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="DrugLetterCount5" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="19" unique_id=741117436 groups=["DrugLetterButtons"]]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 758.0
+offset_right = 62.0
+offset_bottom = 832.0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("10_8ygo7")
+theme_override_styles/pressed = ExtResource("10_8ygo7")
+theme_override_styles/focus = ExtResource("10_8ygo7")
+
+[node name="Drug6" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="20" unique_id=698856474 groups=["DrugButtons"]]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 855.0
+offset_right = 673.0
+offset_bottom = 932.0
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -284,184 +416,34 @@ text = "NEUROTON"
 icon = ExtResource("6_6nvsg")
 expand_icon = true
 
-[node name="Alt1" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="6" unique_id=1212042374]
-offset_left = 51.9999
-offset_top = 128.0
-offset_right = 130.0
-offset_bottom = 202.0
-
-[node name="Alt2" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="7" unique_id=327794176 groups=["AltTextures"]]
+[node name="Alt6" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="21" unique_id=787761443 groups=["AltTextures"]]
 layout_mode = 0
-offset_left = 51.9999
-offset_top = 283.0
-offset_right = 130.0
-offset_bottom = 357.0
+offset_left = 61.9999
+offset_top = 855.0
+offset_right = 140.0
+offset_bottom = 929.0
 texture_normal = ExtResource("7_g35er")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Alt3" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="8" unique_id=1635587873 groups=["AltTextures"]]
+[node name="HideDrug6" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="22" unique_id=1434997079 groups=["HideTextures"]]
 layout_mode = 0
-offset_left = 51.9999
-offset_top = 449.0
-offset_right = 130.0
-offset_bottom = 523.0
-texture_normal = ExtResource("7_g35er")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="Alt4" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="9" unique_id=642756150 groups=["AltTextures"]]
-layout_mode = 0
-offset_left = 51.9999
-offset_top = 609.0
-offset_right = 130.0
-offset_bottom = 683.0
-texture_normal = ExtResource("7_g35er")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="Alt5" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="10" unique_id=1060591241 groups=["AltTextures"]]
-layout_mode = 0
-offset_left = 51.9999
-offset_top = 750.0
-offset_right = 130.0
-offset_bottom = 824.0
-texture_normal = ExtResource("7_g35er")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="Alt6" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="11" unique_id=735004703 groups=["AltTextures"]]
-layout_mode = 0
-offset_left = 49.9999
-offset_top = 861.0
-offset_right = 128.0
-offset_bottom = 935.0
-texture_normal = ExtResource("7_g35er")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="HideDrug1" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="12" unique_id=1091567722]
-offset_left = 51.9999
-offset_top = 128.0
-offset_right = 130.0
-offset_bottom = 205.0
-
-[node name="HideDrug2" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="13" unique_id=482650443 groups=["HideTextures"]]
-layout_mode = 0
-offset_left = 51.9999
-offset_top = 283.0
-offset_right = 130.0
-offset_bottom = 360.0
+offset_left = 61.9999
+offset_top = 855.0
+offset_right = 140.0
+offset_bottom = 932.0
 toggle_mode = true
 texture_normal = ExtResource("8_6la6e")
 texture_pressed = ExtResource("9_axgpj")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="HideDrug3" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="14" unique_id=116792929 groups=["HideTextures"]]
+[node name="DrugLetterCount6" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(1632402183, 309411887) index="23" unique_id=883921204 groups=["DrugLetterButtons"]]
 layout_mode = 0
-offset_left = 51.9999
-offset_top = 449.0
-offset_right = 130.0
-offset_bottom = 526.0
-toggle_mode = true
-texture_normal = ExtResource("8_6la6e")
-texture_pressed = ExtResource("9_axgpj")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="HideDrug4" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="15" unique_id=964282225 groups=["HideTextures"]]
-layout_mode = 0
-offset_left = 51.9999
-offset_top = 609.0
-offset_right = 130.0
-offset_bottom = 686.0
-toggle_mode = true
-texture_normal = ExtResource("8_6la6e")
-texture_pressed = ExtResource("9_axgpj")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="HideDrug5" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="16" unique_id=209206465 groups=["HideTextures"]]
-layout_mode = 0
-offset_left = 51.9999
-offset_top = 750.0
-offset_right = 130.0
-offset_bottom = 827.0
-toggle_mode = true
-texture_normal = ExtResource("8_6la6e")
-texture_pressed = ExtResource("9_axgpj")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="HideDrug6" type="TextureButton" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="17" unique_id=2023997930 groups=["HideTextures"]]
-layout_mode = 0
-offset_left = 49.9999
-offset_top = 861.0
-offset_right = 128.0
-offset_bottom = 938.0
-toggle_mode = true
-texture_normal = ExtResource("8_6la6e")
-texture_pressed = ExtResource("9_axgpj")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="DrugLetterCount1" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="18" unique_id=1449345706]
-offset_left = 20.0
-offset_top = 128.0
-offset_right = 52.0
-offset_bottom = 202.0
-
-[node name="DrugLetterCount2" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="19" unique_id=1641778267 groups=["DrugLetterButtons"]]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 283.0
-offset_right = 52.0
-offset_bottom = 357.0
-theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = ExtResource("10_8ygo7")
-theme_override_styles/pressed = ExtResource("10_8ygo7")
-theme_override_styles/focus = ExtResource("10_8ygo7")
-
-[node name="DrugLetterCount3" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="20" unique_id=167808059 groups=["DrugLetterButtons"]]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 449.0
-offset_right = 52.0
-offset_bottom = 523.0
-theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = ExtResource("10_8ygo7")
-theme_override_styles/pressed = ExtResource("10_8ygo7")
-theme_override_styles/focus = ExtResource("10_8ygo7")
-
-[node name="DrugLetterCount4" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="21" unique_id=1792259274 groups=["DrugLetterButtons"]]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 609.0
-offset_right = 52.0
-offset_bottom = 683.0
-theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = ExtResource("10_8ygo7")
-theme_override_styles/pressed = ExtResource("10_8ygo7")
-theme_override_styles/focus = ExtResource("10_8ygo7")
-
-[node name="DrugLetterCount5" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="22" unique_id=1963352038 groups=["DrugLetterButtons"]]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 750.0
-offset_right = 52.0
-offset_bottom = 824.0
-theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = ExtResource("10_8ygo7")
-theme_override_styles/pressed = ExtResource("10_8ygo7")
-theme_override_styles/focus = ExtResource("10_8ygo7")
-
-[node name="DrugLetterCount6" type="Button" parent="CaseMarginContainer/Panel/ContentControl" parent_id_path=PackedInt32Array(811356581, 309411887) index="23" unique_id=1464295148 groups=["DrugLetterButtons"]]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 861.0
-offset_right = 50.0
-offset_bottom = 935.0
+offset_left = 30.0
+offset_top = 855.0
+offset_right = 62.0
+offset_bottom = 929.0
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = ExtResource("10_8ygo7")
 theme_override_styles/pressed = ExtResource("10_8ygo7")
@@ -470,10 +452,6 @@ theme_override_styles/focus = ExtResource("10_8ygo7")
 [node name="ToolsPanel" parent="." unique_id=1392920960 instance=ExtResource("3_1s82p")]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = -500.0
-offset_top = 147.0
-offset_right = 500.0
-offset_bottom = 301.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=973439854]
 unique_name_in_owner = true
@@ -482,29 +460,10 @@ libraries/ = SubResource("AnimationLibrary_c1sl5")
 [node name="VirtualKeyboard" parent="." unique_id=1930481639 instance=ExtResource("4_jdoth")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.499
-offset_left = -538.92
 
 [node name="TipPanel" parent="." unique_id=1633438969 instance=ExtResource("5_gcic6")]
 unique_name_in_owner = true
 layout_mode = 1
-
-[node name="Control" parent="TipPanel" index="0" unique_id=1003771022]
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TradeMarginContainer" parent="TipPanel/Control" index="0" unique_id=722846868]
-offset_top = 146.0
-
-[node name="TradePicture" parent="TipPanel/Control/TradeMarginContainer/TradePanel" parent_id_path=PackedInt32Array(1633438969, 1189885614) index="1" unique_id=570127443]
-offset_bottom = 474.0
-
-[node name="AlternativesMarginContainer" parent="TipPanel/Control" index="1" unique_id=1991791722]
-offset_left = 28.0
-offset_top = 643.0
-offset_right = 1054.0
-offset_bottom = 1107.0
 
 [node name="Clinical" parent="." unique_id=859963710 instance=ExtResource("6_jr3rb")]
 unique_name_in_owner = true
@@ -530,7 +489,3 @@ offset_bottom = 40.0
 [connection signal="timeout" from="CameraTimer" to="." method="_on_camera_timer_timeout"]
 
 [editable path="CaseMarginContainer"]
-[editable path="ToolsPanel"]
-[editable path="VirtualKeyboard"]
-[editable path="TipPanel"]
-[editable path="Clinical"]

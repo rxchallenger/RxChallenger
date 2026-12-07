@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Salma Hassan\n\nAge: 27 years\n\nGender: Female\n\nMedical History:\nDiagnosed with mild atopic dermatitis during adolescence.\nSeasonal allergies (allergic rhinitis).\nNo history of systemic illnesses or chronic conditions.\n\nSocial History:\nWorks as a teacher, often exposed to dust in the classroom.\nOccasionally uses over-the-counter creams for skin irritation.\nNo smoking or alcohol use.\n\nFamily History:\nMother has a history of eczema.",
+  "complaint_dic": "I have red, itchy patches on my hands and face that don’t seem to heal despite using moisturizing creams.",
+  "diagnosis_dic": "Primary Diagnosis: Impetiginized eczema (secondary bacterial infection of atopic dermatitis). Differential Diagnosis: Contact dermatitis (less likely as no specific irritant identified). Psoriasis (ruled out due to lack of scaling or thickened plaques).",
+  "lab_dic": "Physical Examination:\nRed, inflamed, and crusted patches noted on the hands and perioral area.\nMild excoriations from scratching.\nNo systemic signs of infection (e.g., fever).\n\nLaboratory Tests:\nSkin Swab Culture: Positive for Staphylococcus aureus.\nComplete Blood Count (CBC):\nWhite Blood Cell Count: 10,000/μL (upper limit of normal).\nEosinophils: Elevated at 6% (indicative of atopy).",
+  "interaction_dic": "No significant interactions between Nigella Sativa Oil and Fusidic Acid.\n\nCaution advised to avoid concurrent use of other topical agents that may irritate the skin."
+}

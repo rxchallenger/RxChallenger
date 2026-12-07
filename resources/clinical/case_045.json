@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Omar Hassan\n\nAge: 5 years\n\nGender: Male\n\nMedical History:\nRecurrent upper respiratory tract infections (URTI)\nMild allergy to dust\nNormal growth and development milestones\n\nLifestyle:\nActive preschooler\nDiet predominantly includes homemade meals, with occasional fast food.",
+  "complaint_dic": "Primary Complaint: High fever (39.5°C) and sore throat for the past 2 days. Associated Symptoms: Vomiting (2 episodes in 24 hours), Loss of appetite, Mild abdominal discomfort",
+  "diagnosis_dic": "Primary Diagnosis: Acute Tonsillitis likely bacterial in origin. Secondary Diagnosis: Mild Gastrointestinal Upset likely due to infection or fever.",
+  "lab_dic": "Complete Blood Count (CBC):\nWBC: 14,500/µL (elevated, suggestive of bacterial infection)\nNeutrophils: 75%\nHemoglobin: 11.5 g/dL (normal)\nPlatelets: 310,000/µL (normal)\n\nThroat Swab Culture:\nPositive for Streptococcus pyogenes\n\nC-Reactive Protein (CRP):\n20 mg/L (elevated, indicative of inflammation)",
+  "interaction_dic": "CURAM (Amoxicillin + Clavulanic Acid) + CETAL (Paracetamol):\nRisk: No significant interaction; both are commonly prescribed together.\nManagement: Ensure dosing intervals are adhered to avoid liver strain from paracetamol.\n\nCURAM + MOTINORM (Domperidone):\nRisk: Potential increase in gastrointestinal motility may alter antibiotic absorption.\nManagement: Monitor for reduced efficacy of CURAM; administer CURAM 1 hour before MOTINORM if feasible.\n\nCETAL + MOTINORM:\nRisk: Minimal interaction. Safe for concurrent use."
+}

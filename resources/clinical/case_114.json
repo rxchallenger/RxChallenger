@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Malak Ahmed\n\nAge: 7 years\n\nGender: Female\n\nMedical History:\nLow weight since birth (BMI in the 5th percentile for age).\nMild iron-deficiency anemia diagnosed 1 year ago.\nHistory of frequent upper respiratory infections (4–5 times per year).\n\nFamily History:\nFather: History of migraine.\nMother: Underweight during childhood with similar feeding challenges.\n\nDietary Habits:\nPicky eater with a preference for snacks over balanced meals.\nLimited intake of protein-rich foods and vegetables.",
+  "complaint_dic": "She hasn’t been eating well for months, is very thin, and often seems tired.",
+  "diagnosis_dic": "Primary Diagnosis: Pediatric undernutrition with poor appetite. Differential Diagnosis: Iron-deficiency anemia (likely contributing to fatigue). Subclinical vitamin and mineral deficiencies due to inadequate dietary intake.",
+  "lab_dic": "Complete Blood Count (CBC):\n\nHemoglobin: 10.5 g/dL (low; normal range for age: 11.5–15.5 g/dL).\nMean Corpuscular Volume (MCV): 75 fL (low; normal: 78–95 fL).\nRed Blood Cell Count (RBC): 5.2 million/μL (normal range).\nSerum Ferritin: 8 ng/mL (low; normal range: 12–150 ng/mL).\n\nVitamin D Level: 18 ng/mL (insufficient; normal: ≥20 ng/mL).",
+  "interaction_dic": "Pizotifen + Multivitamins:\nNo direct interactions. However, monitor for excessive weight gain with prolonged use of pizotifen in children."
+}

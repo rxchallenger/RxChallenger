@@ -8,150 +8,148 @@
 [ext_resource type="Texture2D" uid="uid://bkyp35rdc4d4s" path="res://assets/icons/hide.webp" id="5_tafpi"]
 [ext_resource type="Texture2D" uid="uid://gdw18po2h7hb" path="res://addons/silent_wolf/assets/gfx/dummy_info_icon_small.png" id="6"]
 
-[node name="Register" type="TextureRect"]
+[node name="Register" type="TextureRect" unique_id=345307910]
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.437
 anchor_right = 0.5
-anchor_bottom = 0.437
 offset_left = -540.0
-offset_top = -839.04
+offset_top = 6.1035156e-05
 offset_right = 468.0
-offset_bottom = -55.04
+offset_bottom = 784.00006
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_dsws8")
 expand_mode = 1
 script = ExtResource("1")
 
-[node name="BackButton" parent="." instance=ExtResource("2")]
+[node name="BackButton" parent="." unique_id=1269069659 instance=ExtResource("2")]
 layout_mode = 0
 offset_left = 40.0
-offset_top = 528.0
+offset_top = 364.99994
 offset_right = 177.0
-offset_bottom = 569.0
+offset_bottom = 405.99994
 theme_override_font_sizes/font_size = 36
 text = "← Back"
 
-[node name="RevealPassword" type="TextureButton" parent="."]
+[node name="RevealPassword" type="TextureButton" parent="." unique_id=253510866]
 layout_mode = 0
 offset_left = 1008.0
-offset_top = 853.0
+offset_top = 689.99994
 offset_right = 1088.0
-offset_bottom = 933.0
+offset_bottom = 769.99994
 toggle_mode = true
 texture_normal = ExtResource("4_lqv0f")
 texture_pressed = ExtResource("5_tafpi")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="FormContainer" type="VBoxContainer" parent="."]
+[node name="FormContainer" type="VBoxContainer" parent="." unique_id=282773017]
 layout_mode = 0
 offset_left = 48.0
-offset_top = 584.0
+offset_top = 420.99994
 offset_right = 999.0
-offset_bottom = 1303.0
+offset_bottom = 1140.0
 theme_override_constants/separation = 36
 
-[node name="Label" type="Label" parent="FormContainer"]
+[node name="Label" type="Label" parent="FormContainer" unique_id=2137187874]
 layout_mode = 2
 theme_override_font_sizes/font_size = 72
 text = "Sign up"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="MainFormContainer" type="HBoxContainer" parent="FormContainer"]
+[node name="MainFormContainer" type="HBoxContainer" parent="FormContainer" unique_id=104585349]
 layout_mode = 2
 theme_override_constants/separation = 36
 
-[node name="FormLabels" type="VBoxContainer" parent="FormContainer/MainFormContainer"]
+[node name="FormLabels" type="VBoxContainer" parent="FormContainer/MainFormContainer" unique_id=1196713297]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 32
 
-[node name="PlayerNameLabel" type="Label" parent="FormContainer/MainFormContainer/FormLabels"]
+[node name="PlayerNameLabel" type="Label" parent="FormContainer/MainFormContainer/FormLabels" unique_id=294962946]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Username:"
 
-[node name="EmailLabel" type="Label" parent="FormContainer/MainFormContainer/FormLabels"]
+[node name="EmailLabel" type="Label" parent="FormContainer/MainFormContainer/FormLabels" unique_id=1388467252]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Email:"
 
-[node name="PasswordLabel" type="Label" parent="FormContainer/MainFormContainer/FormLabels"]
+[node name="PasswordLabel" type="Label" parent="FormContainer/MainFormContainer/FormLabels" unique_id=1315453811]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Password:"
 
-[node name="ConfirmPasswordLabel" type="Label" parent="FormContainer/MainFormContainer/FormLabels"]
+[node name="ConfirmPasswordLabel" type="Label" parent="FormContainer/MainFormContainer/FormLabels" unique_id=2093226768]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Confirm password:"
 
-[node name="FormInputFields" type="VBoxContainer" parent="FormContainer/MainFormContainer"]
+[node name="FormInputFields" type="VBoxContainer" parent="FormContainer/MainFormContainer" unique_id=1843105391]
 custom_minimum_size = Vector2(460, 0)
 layout_mode = 2
 
-[node name="PlayerName" type="LineEdit" parent="FormContainer/MainFormContainer/FormInputFields"]
+[node name="PlayerName" type="LineEdit" parent="FormContainer/MainFormContainer/FormInputFields" unique_id=424935925]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 max_length = 18
 
-[node name="Email" type="LineEdit" parent="FormContainer/MainFormContainer/FormInputFields"]
+[node name="Email" type="LineEdit" parent="FormContainer/MainFormContainer/FormInputFields" unique_id=734974313]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 max_length = 50
 
-[node name="Password" type="LineEdit" parent="FormContainer/MainFormContainer/FormInputFields"]
+[node name="Password" type="LineEdit" parent="FormContainer/MainFormContainer/FormInputFields" unique_id=1196847427]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 max_length = 30
 secret = true
 
-[node name="ConfirmPassword" type="LineEdit" parent="FormContainer/MainFormContainer/FormInputFields"]
+[node name="ConfirmPassword" type="LineEdit" parent="FormContainer/MainFormContainer/FormInputFields" unique_id=1063567740]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 max_length = 30
 secret = true
 
-[node name="InfoLabels" type="VBoxContainer" parent="FormContainer/MainFormContainer"]
+[node name="InfoLabels" type="VBoxContainer" parent="FormContainer/MainFormContainer" unique_id=1546149459]
+layout_mode = 2
 layout_direction = 3
-layout_mode = 2
 theme = ExtResource("1_dsws8")
 
-[node name="UsernameToolButton" type="Button" parent="FormContainer/MainFormContainer/InfoLabels"]
+[node name="UsernameToolButton" type="Button" parent="FormContainer/MainFormContainer/InfoLabels" unique_id=1882303491]
 layout_mode = 2
 icon = ExtResource("5")
 flat = true
 
-[node name="DummyToolButton1" type="Button" parent="FormContainer/MainFormContainer/InfoLabels"]
+[node name="DummyToolButton1" type="Button" parent="FormContainer/MainFormContainer/InfoLabels" unique_id=741811838]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 icon = ExtResource("6")
 
-[node name="PasswordToolButton" type="Button" parent="FormContainer/MainFormContainer/InfoLabels"]
+[node name="PasswordToolButton" type="Button" parent="FormContainer/MainFormContainer/InfoLabels" unique_id=1378036738]
 layout_mode = 2
 icon = ExtResource("5")
 flat = true
 
-[node name="DummyToolButton2" type="Button" parent="FormContainer/MainFormContainer/InfoLabels"]
+[node name="DummyToolButton2" type="Button" parent="FormContainer/MainFormContainer/InfoLabels" unique_id=252711503]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 icon = ExtResource("6")
 
-[node name="InfoBox" type="Label" parent="FormContainer"]
+[node name="InfoBox" type="Label" parent="FormContainer" unique_id=336175458]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.796078, 0, 0, 1)
 text = "Password should contain at least 8 characters including uppercase and lowercase letters, numbers and (optionally) special characters."
 autowrap_mode = 3
 
-[node name="ErrorMessage" type="Label" parent="FormContainer"]
+[node name="ErrorMessage" type="Label" parent="FormContainer" unique_id=36057225]
 visible = false
 custom_minimum_size = Vector2(36, 0)
 layout_mode = 2
@@ -160,27 +158,27 @@ theme_override_colors/font_color = Color(0.92549, 0, 0, 1)
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="RegisterButton" parent="FormContainer" instance=ExtResource("2")]
+[node name="RegisterButton" parent="FormContainer" unique_id=707879560 instance=ExtResource("2")]
 custom_minimum_size = Vector2(280, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 48
 text = "Register Now"
 
-[node name="ProcessingLabel" type="Label" parent="FormContainer"]
+[node name="ProcessingLabel" type="Label" parent="FormContainer" unique_id=1886648199]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 36
 text = "Processing..."
 
-[node name="LoginLabel" type="Label" parent="FormContainer"]
+[node name="LoginLabel" type="Label" parent="FormContainer" unique_id=932390065]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 36
 text = "Already have an account?"
 
-[node name="LoginNowButton" type="Button" parent="FormContainer"]
+[node name="LoginNowButton" type="Button" parent="FormContainer" unique_id=142828135]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Login now"

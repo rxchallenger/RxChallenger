@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Mohamed Hassan\n\nAge: 35 years\n\nGender: Male\n\nMedical History:\nPreviously healthy with no significant chronic conditions.\nMild seasonal allergies, managed with over-the-counter antihistamines.\n\nSocial History:\nWorks as a sales manager, frequently eats out due to travel.\nNon-smoker, occasional alcohol consumption.\n\nFamily History:\nMother has a history of irritable bowel syndrome (IBS).",
+  "complaint_dic": "Primary Complaint: I’ve had diarrhea for three days, and it’s not getting better. Associated Symptoms: Abdominal cramping and bloating. Mild nausea without vomiting. No fever or blood in stool.",
+  "diagnosis_dic": "Primary Diagnosis: Acute infectious diarrhea, likely due to bacterial gastroenteritis. Differential Diagnosis: Viral gastroenteritis. Food poisoning (e.g., staphylococcal toxin). Parasitic infection (less likely due to lack of systemic symptoms).",
+  "lab_dic": "Stool Analysis:\nPositive for leukocytes.\nNegative for ova, parasites, or significant blood.\n\nComplete Blood Count (CBC):\nHemoglobin: 14.5 g/dL (normal).\nWBC: 9,800/mm³ (normal, slight elevation in neutrophils).\nPlatelets: 210,000/mm³ (normal).\n\nElectrolytes:\nSodium: 136 mEq/L (normal).\nPotassium: 3.4 mEq/L (mildly low).",
+  "interaction_dic": "ANTINAL (Nifuroxazide):\nAn intestinal antiseptic to address suspected bacterial pathogens."
+}

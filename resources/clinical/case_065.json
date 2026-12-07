@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Fatima Ahmed\n\nAge: 28 years\n\nGender: Female\n\nMedical History:\nNo significant past medical history.\nDiagnosed with acne vulgaris in adolescence.\nRecent concerns about skin pigmentation changes, particularly on the face.\n\nSocial History:\nWorks as a teacher.\nLives in a suburban area with moderate sun exposure.\nUses sunscreen sporadically and has not followed a consistent skincare regimen.\n\nFamily History:\nNo known family history of skin conditions or pigmentation disorders.",
+  "complaint_dic": "Primary Complaint: I have dark spots on my face that I want to get rid of. Associated Symptoms: Occasional mild acne flare-ups. No pain or itching associated with the dark spots. Noticeable changes in skin tone over the last 6 months.",
+  "diagnosis_dic": "Primary Diagnosis: Post-inflammatory hyperpigmentation secondary to acne. Differential Diagnosis: Melasma (less likely due to lack of hormonal changes). Solar lentigines (considering sun exposure). Other forms of dermatitis (less likely given presentation).",
+  "lab_dic": "Complete Blood Count (CBC):\nWithin normal limits.\n\nLiver Function Tests:\nNormal.\n\nSkin Scraping (if indicated):\nNo fungal elements present, ruling out tinea or other infections.",
+  "interaction_dic": "Low Risk:\n\nDoxycycline should not be taken with calcium, magnesium, or iron supplements within 2 hours to avoid reduced absorption.\nMinimal interaction expected with topical therapies."
+}

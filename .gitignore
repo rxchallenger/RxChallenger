@@ -6,3 +6,5 @@
 .vscode/
 .vs/
 *.import
+# Local tool metadata
+.serena/

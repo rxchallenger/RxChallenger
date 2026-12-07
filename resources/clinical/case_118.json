@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Fatma Hassan\n\nAge: 45 years\n\nGender: Female\n\nMedical History:\nType 2 Diabetes Mellitus diagnosed 5 years ago.\nRecurrent urinary tract infections (UTIs).\nNo known drug allergies.\n\nFamily History:\nFather had diabetes and hypertension.\nMother had recurrent kidney infections.\n\nLifestyle Factors:\nDrinks minimal water daily (~1 liter).\nSedentary lifestyle due to desk job.",
+  "complaint_dic": "Symptoms: Frequent, painful urination for 3 days. Foul-smelling, cloudy urine. Fever of 38.5°C and general fatigue.",
+  "diagnosis_dic": "Primary Diagnosis: Acute bacterial urinary tract infection (UTI). Differential Diagnosis: Pyelonephritis (due to fever and systemic symptoms).",
+  "lab_dic": "Urinalysis:\nNitrites: Positive.\nLeukocytes: 3+.\nRBCs: 10-15/HPF (hematuria).\nBacteria: Present.\n\nUrine Culture:\nGrowth of Escherichia coli (>100,000 CFU/mL).\nSensitive to Cefixime.\n\nBlood Tests:\nWBC count: 14,000/μL (elevated).\nCRP: 25 mg/L (elevated).\nRenal Function Tests:\nCreatinine: 0.9 mg/dL (normal).\nUrea: 20 mg/dL (normal).",
+  "interaction_dic": "No significant interactions expected with Cefixime in this patient."
+}

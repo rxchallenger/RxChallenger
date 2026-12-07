@@ -1,0 +1,7 @@
+{
+  "history_dic": "Name: Hossam Ahmed\n\nAge: 57 years\n\nGender: Male\n\nMedical History:\nChronic fatigue and weakness for the past six months.\nHistory of gastroesophageal reflux disease (GERD).\nDiagnosed with mild orthostatic hypotension two years ago.\nNo known drug allergies.\n\nSocial History:\nRetired accountant.\nNon-smoker, occasional tea drinker.\n\nFamily History:\nFather: Hypertension and ischemic heart disease.\nMother: Osteoarthritis.",
+  "complaint_dic": "I feel extremely weak and lightheaded when I stand up, and I’ve been experiencing heartburn almost daily.",
+  "diagnosis_dic": "Primary Diagnosis: Orthostatic hypotension exacerbated by nutritional deficiencies. GERD causing chronic discomfort and contributing to fatigue. Differential Diagnoses: Anemia (secondary to poor nutritional intake or chronic GERD). Early signs of adrenal insufficiency.",
+  "lab_dic": "Complete Blood Count (CBC):\nHemoglobin: 11.0 g/dL (low; normal: 13.5–17.5 g/dL for males).\nHematocrit: 35% (low).\nMean Corpuscular Volume (MCV): 78 fL (microcytic anemia).\n\nBasic Metabolic Panel:\nSodium: 136 mmol/L (normal).\nPotassium: 4.0 mmol/L (normal).\nGlucose: 95 mg/dL (normal).\n\nOther Tests:\nFerritin: 12 ng/mL (low; normal: 24–336 ng/mL).\nSerum Iron: 45 µg/dL (low).",
+  "interaction_dic": "Omeprazole + Multivitamins:\nOmeprazole may impair the absorption of certain minerals (e.g., calcium, magnesium, iron).\nPatient may require alternate forms of iron supplementation or increased dietary intake.\n\nMidodrine + Omeprazole:\nNo significant interaction."
+}
