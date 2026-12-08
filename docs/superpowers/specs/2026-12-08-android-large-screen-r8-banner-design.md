@@ -109,6 +109,11 @@ A new autoload, `scripts/board_layout.gd` (`class_name BoardLayout`), owns a
 **board**: the portrait-proportioned rect that holds the game UI.
 
 * The board is a plain `Control` added as a child of the scene-tree root.
+* The autoload's script must not reference `ScriptGlobal` or
+  `ResponsiveSlide`: `scripts/global.gd` already uses `ResponsiveSlide`, and
+  `scripts/responsive_slide.gd` needs the board width, so a
+  `ScriptGlobal ↔ ResponsiveSlide` reference cycle would be a GDScript cyclic
+  dependency. The board reads the window itself instead.
 * The current scene is reparented into the board, so every scene keeps its
   authored anchors, its 1080-px slide animations and its full-rect root
   exactly as they are today.
@@ -124,7 +129,10 @@ A new autoload, `scripts/board_layout.gd` (`class_name BoardLayout`), owns a
   *outside* the board — fills it.
 * `scripts/responsive_slide.gd` scales its slide tracks against the **board**
   width instead of the viewport width. In portrait the two are identical, so
-  nothing changes there.
+  nothing changes there. The board width has to be readable before the scene is
+  parented into the board — the slides are set up in `_enter_tree()` — so the
+  board publishes it as a value the slide helper can ask for, not as a property
+  of the board node.
 * The background photo (`parallax/bg.jpg`, 1080×1920) is stretched over the
   viewport by `BgTextureRect`. In the landscape logical space (5333×2400) that
   would smear the photo 4.6× sideways. `parallax/bg.gd` therefore switches the
@@ -133,11 +141,20 @@ A new autoload, `scripts/board_layout.gd` (`class_name BoardLayout`), owns a
   Portrait keeps its current rect and `STRETCH_SCALE` and is pixel-identical
   to today. The parallax sprite layer keeps tiling either way.
 * Scene hosting: `BoardLayout` listens to `SceneTree.node_added` and reparents
-  any node that is added directly to the tree root and has a `scene_file_path`
-  (an instantiated scene, not an autoload) into the board on the next idle
-  frame. This catches every scene change, including the ones the SilentWolf
-  addon performs internally (`Auth/Login.gd`, `Auth/Register.gd`, …), which a
-  hand-written wrapper at the eight known call sites would miss.
+  the UI scenes into the board on the next idle frame. The rules:
+  * a node that is added directly to the tree root and is **not** an autoload
+    goes into the board — that covers every game scene and every SilentWolf UI
+    scene (`Auth/Login.gd`, `Auth/Register.gd`, …), which a hand-written
+    wrapper at the eight known call sites would miss;
+  * the `DatabaseGlobal` autoload goes into the board as well: the drug
+    database is a full-screen panel with the same proportional layout as the
+    case scenes and would spread across the landscape space otherwise;
+  * the `BgGlobal` parallax background stays **outside** the board — it has to
+    fill the whole window;
+  * the remaining autoloads (`DrugsGlobal`, `SilentWolf`, `ScriptGlobal`,
+    `ByteBrewEntry`) stay where they are; they hold no visible layout.
+  * Autoloads are recognised through `ProjectSettings.get_setting("autoload/"
+    + node.name)`, so the rule survives a rename.
   * A scene's `_ready()` therefore runs once against the un-parented root
     window. The case board starts at alpha 0 (the `Load` animation) and
     `level.gd` awaits a frame before it does any layout work, so the
