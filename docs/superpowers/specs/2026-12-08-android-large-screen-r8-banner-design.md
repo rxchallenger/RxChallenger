@@ -125,6 +125,13 @@ A new autoload, `scripts/board_layout.gd` (`class_name BoardLayout`), owns a
 * `scripts/responsive_slide.gd` scales its slide tracks against the **board**
   width instead of the viewport width. In portrait the two are identical, so
   nothing changes there.
+* The background photo (`parallax/bg.jpg`, 1080×1920) is stretched over the
+  viewport by `BgTextureRect`. In the landscape logical space (5333×2400) that
+  would smear the photo 4.6× sideways. `parallax/bg.gd` therefore switches the
+  photo to `STRETCH_KEEP_ASPECT_COVERED` over the full viewport rect in
+  landscape only, so the artwork is scaled up and cropped instead of smeared.
+  Portrait keeps its current rect and `STRETCH_SCALE` and is pixel-identical
+  to today. The parallax sprite layer keeps tiling either way.
 * Scene hosting: `BoardLayout` listens to `SceneTree.node_added` and reparents
   any node that is added directly to the tree root and has a `scene_file_path`
   (an instantiated scene, not an autoload) into the board on the next idle
