@@ -123,7 +123,7 @@ The **board** is the portrait-proportioned rect that holds the game UI. It is
 *not* a new wrapper node: it is the **scene root's own rect**, forced to the
 board size in landscape. That keeps every scene's node paths, its
 `AnimationPlayer`, its `$Camera2D`, its `get_tree().current_scene` usage and
-every `change_scene_to_file()` call (there are 22 of them, 9 of them inside the
+every `change_scene_to_file()` call (there are 25 of them, 16 of them inside the
 SilentWolf addon) exactly as they are today.
 
 A new autoload, `scripts/board_layout.gd` (`class_name BoardLayout`), owns the
@@ -149,6 +149,11 @@ viewport now covers the whole window: a 2400×1080 window becomes a 5333×2400
 logical space with a uniform 0.45 scale — no distortion. The scene root's
 rect is forced to `board_width × 2400`, and the board is centred on
 `offset_x`. A `CanvasLayer` background (outside the board) fills the window.
+
+`scripts/global.gd::_apply_content_scale_policy()` therefore uses
+`CONTENT_SCALE_ASPECT_EXPAND` in both orientations and loses its landscape
+branch; `LETTERBOX_COLOR` stays as the clear colour, but it is only a safety
+net now — there is no letterbox left to see.
 
 **The camera has to be compensated.** With `anchor_mode = FIXED_TOP_LEFT` the
 camera's canvas transform is `translate(-camera.global_position) * 1/zoom`
@@ -310,7 +315,7 @@ One app-wide banner instead of one per case scene:
 | Area | Approach | Outcome |
 |------|----------|---------|
 | Landscape | Keep `KEEP`, only unlock the orientation | Simplest, no scene changes — but the sides stay a flat colour instead of the artwork. Rejected: it does not answer the request. |
-| Landscape | Reparent the current scene into a wrapper board | Clean conceptually, but `SceneTree::change_scene_to_node()` removes the current scene from the tree root, so every `change_scene_to_file()` — 22 of them, 9 inside the addon — would break. Rejected. |
+| Landscape | Reparent the current scene into a wrapper board | Clean conceptually, but `SceneTree::change_scene_to_node()` removes the current scene from the tree root, so every `change_scene_to_file()` — 25 of them, 16 inside the addon — would break. Rejected. |
 | Landscape | **Force the scene root's own rect to the board** | Chosen. The board is the portrait layout, unchanged; only the background fills the window. No reparenting, no node-path changes; the cost is a camera compensation and a `ResponsiveSlide` offset. |
 | Landscape | Render the game into a `SubViewport` | Conceptually clean, but changes `get_viewport()`/`get_window()` for 160 scenes, the camera, the virtual keyboard and the native ad overlay. Rejected: far too invasive. |
 | Landscape | Attach a second viewport for the background | Depends on undocumented draw-order behaviour of `viewport_attach_to_screen`. Rejected. |
@@ -342,6 +347,8 @@ One app-wide banner instead of one per case scene:
 * Implement `BoardLayout`: the board geometry, the forced scene-root rect, the
   offset, the camera compensation (`position`, `reset_smoothing()`, `offset`
   per zoom step) and the `DatabaseGlobal` treatment.
+* Change `scripts/global.gd::_apply_content_scale_policy()` to use `EXPAND` in
+  both orientations.
 * Extend `ResponsiveSlide`: scale against the board width and add the board
   offset to the position tracks, idempotently.
 * Change the orientation setting in `project.godot`.
