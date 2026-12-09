@@ -211,9 +211,11 @@ Two adjustments in landscape:
   background to resize; a plain `STRETCH_SCALE` is the cheaper alternative but
   looks bad, and `STRETCH_KEEP_ASPECT_COVERED` would show a 4.9× upscaled
   strip, i.e. exactly the blur the review complains about.
-* the parallax scroll follows the camera transform, and the camera's origin
-  moves by `-offset_x`, so `scroll_base_offset` is compensated by `+offset_x`
-  to keep the doodles behind the board.
+* the parallax scroll follows the camera transform, and the camera's origin is
+  the board offset minus itself — i.e. it stays where it is today, so the
+  doodles keep sitting behind the board without a scroll correction. During a
+  pinch-zoom the origin moves by `offset_x * (1 - zoom)`, which shifts the
+  doodles a little; that is the intended parallax behaviour.
 
 **Orientation in `project.godot`**
 
@@ -352,8 +354,8 @@ One app-wide banner instead of one per case scene:
 * Extend `ResponsiveSlide`: scale against the board width and add the board
   offset to the position tracks, idempotently.
 * Change the orientation setting in `project.godot`.
-* Adjust `parallax/bg.gd`: the landscape photo treatment and the parallax
-  scroll compensation.
+* Adjust `parallax/bg.gd`: the landscape photo treatment (mirrored tiles instead
+  of a sideways smear).
 * Write `tools/setup_android_build.ps1` and the keep rules.
 * Write `BannerManager` and simplify `level.gd`.
 * Remove the dead interstitial function, correct `CLAUDE.md`.
