@@ -177,10 +177,27 @@ ancestor offset — the board's centring offset included. The compensation:
   by `camera.reset_smoothing()`. The camera smooths its position
   (`position_smoothing_speed = 3.0`), so without the reset the board would
   glide sideways for about a second after every rotation.
-* `camera.offset = Vector2(offset_x * (1 - camera.zoom.x), 0)`, refreshed
+* `camera.offset = Vector2(offset_x * (1 - 1 / camera.zoom.x), 0)`, refreshed
   whenever the zoom changes (`level.gd` owns the zoom in `_process()`), so the
-  pinch-zoom pivots on the board's left edge instead of on the window's
-  top-left corner.
+  board's left edge stays put while the content grows to the right and down —
+  the same behaviour the board has in portrait, relative to the board.
+
+  The `(1 - 1 / zoom)` form is **measured, not derived**. The camera's canvas
+  transform in Godot 4.7 is
+  `screen = (content - camera_global_position - offset) * zoom`, so the
+  offset enters *before* the zoom is applied. Holding the board's left edge
+  at `offset_x` therefore needs `offset = offset_x * (1 - 1 / zoom)`. The
+  tempting `offset_x * (1 - zoom)` is wrong: at zoom 1.3 it puts the board's
+  left edge at 3594 logical units instead of 2126.5, i.e. 660 window pixels
+  too far right.
+
+  Keeping the board's left edge fixed and keeping the zoom pivot on the
+  board's corner are mutually exclusive — the pivot is the camera's global
+  position plus the offset, and the board's screen position is derived from
+  the same two numbers. The board staying put is the requirement, so the
+  pivot ends up `offset_x / zoom` to the left of the board's corner. The
+  content still grows right and down from the board's corner, which is what
+  the pinch-zoom is for.
 
 With both in place the board's left edge stays at `offset_x` at every zoom
 level, and the `Load`/`Out` slide animations keep behaving exactly as they do
@@ -198,6 +215,13 @@ container + `Camera2D` child — in a 2400×1080 window:
   2400×1080 window;
 * without the camera compensation the same container landed at the window's
   left edge — which is exactly the cancellation described above.
+
+A second measurement fixed the zoom behaviour. With the scene root's
+position moved to 1080 (the slide's start value) the board's left edge stayed
+at **956.98 window pixels** — the camera cancels the root's position exactly,
+so the slide animation stays invisible as it is today. With the corrected
+offset formula the same **956.98 px** was measured at zoom 1.0, 1.00001, 1.15
+and 1.3, at the root position 0 and at 1080.
 
 **Scenes without a camera.** The main menu, case select, settings, exit menu,
 splash screen and the SilentWolf auth screens have no camera, so their board
