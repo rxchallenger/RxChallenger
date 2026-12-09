@@ -55,14 +55,28 @@ Read out of the Godot 4.7 sources (`scene/main/window.cpp`,
 * `content_scale_aspect = KEEP` (the runtime policy in `scripts/global.gd`)
   keeps the board undistorted, but the viewport is then attached to a
   486×1080 sub-rect of the window — the sides are outside the viewport and can
-  only show the clear colour. The background cannot escape the letterbox,
-  because the content-scale transform is applied through
-  `viewport_set_global_canvas_transform` and `renderer_viewport.cpp`'s
-  `_canvas_get_transform()` multiplies it into **every** canvas, `CanvasLayer`
-  children included.
+  only show the clear colour. Measured with a reproduction: under `KEEP` the
+  viewport texture is 1080×2400 and the window's sides are the clear colour,
+  so the background cannot escape the letterbox. The content-scale transform
+  is applied through `viewport_set_global_canvas_transform` and
+  `renderer_viewport.cpp`'s `_canvas_get_transform()` multiplies it into
+  **every** canvas, `CanvasLayer` children included.
 * Consequence: with Godot's built-in content scaling alone it is **impossible**
   to have a full-bleed background and an undistorted portrait UI at the same
-  time. The background fill has to be built explicitly.
+  time. The portrait UI has to be put into an explicit **board**, and the board
+  has to be built out of nodes rather than out of content scaling.
+* Two Godot behaviours shape the board and are verified below:
+  * a `Camera2D` with `anchor_mode = FIXED_TOP_LEFT` cancels **every**
+    ancestor offset, because its canvas transform is
+    `translate(-camera.global_position) * 1/zoom` (`camera_2d.cpp::
+    get_camera_transform()`). A board that offsets the scene therefore has to
+    compensate the camera, or the offset is undone. The same cancellation is
+    why the existing `Load`/`Out` slide animations are invisible in the
+    current build — the camera cancels them too.
+  * `SceneTree::change_scene_to_node()` does `root->remove_child(current_scene)`
+    (`scene/main/scene_tree.cpp`). A board that *reparents* the current scene
+    would break every `change_scene_to_file()` call — including the ones inside
+    the SilentWolf addon. The board therefore must not reparent the scene.
 
 ### Banner never loads
 
@@ -105,60 +119,96 @@ and the ad never arrives. Three more faults make the failure invisible:
 
 ### 1. Portrait board + full-bleed background
 
-A new autoload, `scripts/board_layout.gd` (`class_name BoardLayout`), owns a
-**board**: the portrait-proportioned rect that holds the game UI.
+The **board** is the portrait-proportioned rect that holds the game UI. It is
+*not* a new wrapper node: it is the **scene root's own rect**, forced to the
+board size in landscape. That keeps every scene's node paths, its
+`AnimationPlayer`, its `$Camera2D`, its `get_tree().current_scene` usage and
+every `change_scene_to_file()` call (there are 22 of them, 9 of them inside the
+SilentWolf addon) exactly as they are today.
 
-* The board is a plain `Control` added as a child of the scene-tree root.
-* The autoload's script must not reference `ScriptGlobal` or
-  `ResponsiveSlide`: `scripts/global.gd` already uses `ResponsiveSlide`, and
-  `scripts/responsive_slide.gd` needs the board width, so a
-  `ScriptGlobal ↔ ResponsiveSlide` reference cycle would be a GDScript cyclic
-  dependency. The board reads the window itself instead.
-* The current scene is reparented into the board, so every scene keeps its
-  authored anchors, its 1080-px slide animations and its full-rect root
-  exactly as they are today.
-* The board rect, in logical units:
-  * **portrait** — the whole visible rect. Identical to today's behaviour.
-  * **landscape** — width `2400 * window_height / window_width`, height the full
-    logical height, centred horizontally. On a 1080×2400 phone that is a
-    1080×2400 board; on a 1600×2560 tablet it is 1500×2400 — in both cases
-    exactly the logical width the same device uses in portrait, so the
-    landscape board is the portrait layout, scaled down and centred.
-* The window always uses `CONTENT_SCALE_ASPECT_EXPAND`, so the viewport covers
-  the whole window and the background — a `CanvasLayer` autoload that lives
-  *outside* the board — fills it.
-* `scripts/responsive_slide.gd` scales its slide tracks against the **board**
-  width instead of the viewport width. In portrait the two are identical, so
-  nothing changes there. The board width has to be readable before the scene is
-  parented into the board — the slides are set up in `_enter_tree()` — so the
-  board publishes it as a value the slide helper can ask for, not as a property
-  of the board node.
-* The background photo (`parallax/bg.jpg`, 1080×1920) is stretched over the
-  viewport by `BgTextureRect`. In the landscape logical space (5333×2400) that
-  would smear the photo 4.6× sideways. `parallax/bg.gd` therefore switches the
-  photo to `STRETCH_KEEP_ASPECT_COVERED` over the full viewport rect in
-  landscape only, so the artwork is scaled up and cropped instead of smeared.
-  Portrait keeps its current rect and `STRETCH_SCALE` and is pixel-identical
-  to today. The parallax sprite layer keeps tiling either way.
-* Scene hosting: `BoardLayout` listens to `SceneTree.node_added` and reparents
-  the UI scenes into the board on the next idle frame. The rules:
-  * a node that is added directly to the tree root and is **not** an autoload
-    goes into the board — that covers every game scene and every SilentWolf UI
-    scene (`Auth/Login.gd`, `Auth/Register.gd`, …), which a hand-written
-    wrapper at the eight known call sites would miss;
-  * the `DatabaseGlobal` autoload goes into the board as well: the drug
-    database is a full-screen panel with the same proportional layout as the
-    case scenes and would spread across the landscape space otherwise;
-  * the `BgGlobal` parallax background stays **outside** the board — it has to
-    fill the whole window;
-  * the remaining autoloads (`DrugsGlobal`, `SilentWolf`, `ScriptGlobal`,
-    `ByteBrewEntry`) stay where they are; they hold no visible layout.
-  * Autoloads are recognised through `ProjectSettings.get_setting("autoload/"
-    + node.name)`, so the rule survives a rename.
-  * A scene's `_ready()` therefore runs once against the un-parented root
-    window. The case board starts at alpha 0 (the `Load` animation) and
-    `level.gd` awaits a frame before it does any layout work, so the
-    one-frame mis-layout is not visible.
+A new autoload, `scripts/board_layout.gd` (`class_name BoardLayout`), owns the
+board geometry. It must not reference `ScriptGlobal` or `ResponsiveSlide`:
+`scripts/global.gd` already uses `ResponsiveSlide`, and `scripts/responsive_slide.gd`
+needs the board geometry, so a `ScriptGlobal ↔ ResponsiveSlide` reference cycle
+would be a GDScript cyclic dependency. The board reads the window itself.
+
+**Board geometry** (logical units)
+
+* `board_width = 2400 * min(window_width, window_height) / max(window_width, window_height)`
+  — the logical width the *same device* has in portrait. Phone (1080×2400):
+  1080. Tablet (1600×2560): 1500.
+* `board_height = 2400` — the full logical height.
+* `offset_x = (visible_width - board_width) / 2` — 0 in portrait, 2126.5 on a
+  2400×1080 landscape phone.
+
+**Portrait — unchanged.** `CONTENT_SCALE_ASPECT_EXPAND`, the scene root stays
+full-rect, the board *is* the visible rect. Nothing moves, nothing is forced.
+
+**Landscape.** The window also uses `CONTENT_SCALE_ASPECT_EXPAND`, so the
+viewport now covers the whole window: a 2400×1080 window becomes a 5333×2400
+logical space with a uniform 0.45 scale — no distortion. The scene root's
+rect is forced to `board_width × 2400`, and the board is centred on
+`offset_x`. A `CanvasLayer` background (outside the board) fills the window.
+
+**The camera has to be compensated.** With `anchor_mode = FIXED_TOP_LEFT` the
+camera's canvas transform is `translate(-camera.global_position) * 1/zoom`
+(Godot 4.7 `camera_2d.cpp::get_camera_transform()`), so it cancels every
+ancestor offset — the board's centring offset included. The compensation:
+
+* `camera.position = camera_authored_position - Vector2(offset_x, 0)`, followed
+  by `camera.reset_smoothing()`. The camera smooths its position
+  (`position_smoothing_speed = 3.0`), so without the reset the board would
+  glide sideways for about a second after every rotation.
+* `camera.offset = Vector2(offset_x * (1 - camera.zoom.x), 0)`, refreshed
+  whenever the zoom changes (`level.gd` owns the zoom in `_process()`), so the
+  pinch-zoom pivots on the board's left edge instead of on the window's
+  top-left corner.
+
+With both in place the board's left edge stays at `offset_x` at every zoom
+level, and the `Load`/`Out` slide animations keep behaving exactly as they do
+today (they are cancelled by the camera — a pre-existing quirk that this
+design deliberately does not change).
+
+**Verified.** A standalone reproduction (`%TEMP%/landprobe`, with screenshots)
+built the real scene structure — scene root `Control` → proportional-anchored
+container + `Camera2D` child — in a 2400×1080 window:
+
+* the container anchored `0.037 … 0.963` resolved to **1000.08 px** wide —
+  the identical value it has in portrait (1080-wide board) — so the layout is
+  the portrait layout, unchanged;
+* it landed centred in the window, with the background covering the full
+  2400×1080 window;
+* without the camera compensation the same container landed at the window's
+  left edge — which is exactly the cancellation described above.
+
+**Scenes without a camera.** The main menu, case select, settings, exit menu,
+splash screen and the SilentWolf auth screens have no camera, so their board
+offset has to come from the node itself: the scene root's `position` is
+`offset_x + <slide offset>`. The `Load`/`Out` animations animate the root's
+`position` directly, so `ResponsiveSlide` is extended to add the board offset
+to the tracks and to scale against the **board** width instead of the viewport
+width (in portrait the two are identical, so nothing changes there). The
+extension follows the pattern that is already in place: a second meta key
+remembers the applied offset, so the call stays idempotent and can be repeated
+after a rotation.
+
+**The database panel.** `DatabaseGlobal` is an autoload rather than a scene
+root, but it is a full-screen panel with the same proportional layout, so it
+gets the same board treatment (forced rect + offset).
+
+**The background.** `BgGlobal` is a `ParallaxBackground`, i.e. a `CanvasLayer`
+at `layer = -100`, so it lives outside the board and covers the whole window.
+Two adjustments in landscape:
+
+* the photo (`parallax/bg.jpg`, 1080×1920) must not be smeared 4.9× sideways.
+  Proposal: scale it to the logical height (2400 → 1350 wide) and **mirror**
+  it across the window width instead of stretching it. The request allows the
+  background to resize; a plain `STRETCH_SCALE` is the cheaper alternative but
+  looks bad, and `STRETCH_KEEP_ASPECT_COVERED` would show a 4.9× upscaled
+  strip, i.e. exactly the blur the review complains about.
+* the parallax scroll follows the camera transform, and the camera's origin
+  moves by `-offset_x`, so `scroll_base_offset` is compensated by `+offset_x`
+  to keep the doodles behind the board.
 
 **Orientation in `project.godot`**
 
@@ -260,7 +310,8 @@ One app-wide banner instead of one per case scene:
 | Area | Approach | Outcome |
 |------|----------|---------|
 | Landscape | Keep `KEEP`, only unlock the orientation | Simplest, no scene changes — but the sides stay a flat colour instead of the artwork. Rejected: it does not answer the request. |
-| Landscape | **Portrait board + full-bleed background** | Chosen. The board is the portrait layout, unchanged; only the background fills the window. Costs a board wrapper and a `ResponsiveSlide` width change. |
+| Landscape | Reparent the current scene into a wrapper board | Clean conceptually, but `SceneTree::change_scene_to_node()` removes the current scene from the tree root, so every `change_scene_to_file()` — 22 of them, 9 inside the addon — would break. Rejected. |
+| Landscape | **Force the scene root's own rect to the board** | Chosen. The board is the portrait layout, unchanged; only the background fills the window. No reparenting, no node-path changes; the cost is a camera compensation and a `ResponsiveSlide` offset. |
 | Landscape | Render the game into a `SubViewport` | Conceptually clean, but changes `get_viewport()`/`get_window()` for 160 scenes, the camera, the virtual keyboard and the native ad overlay. Rejected: far too invasive. |
 | Landscape | Attach a second viewport for the background | Depends on undocumented draw-order behaviour of `viewport_attach_to_screen`. Rejected. |
 | R8 | Commit the patched build template to git | The template is version-locked to the Godot build and would go stale on every engine upgrade. Rejected in favour of the setup script. |
@@ -271,9 +322,12 @@ One app-wide banner instead of one per case scene:
 
 ## Verification
 
-1. **Board / landscape** — the headless viewport-simulation harness at the six
+1. **Board / landscape** — the viewport-simulation harness at the six
    reference resolutions plus two landscape sizes: the board is centred and
-   keeps its proportions, the background covers the window, no UI spreads.
+   keeps its proportions (the same pixel values as in portrait), the background
+   covers the window, no UI spreads, the camera compensation holds, and the
+   portrait rendering is unchanged. The mechanism itself is already verified by
+   the standalone reproduction described in the design.
 2. **Policy** — export an AAB locally and read the merged manifest:
    `android:screenOrientation="fullUser"`, `android:resizeableActivity="true"`.
 3. **R8** — export an AAB with the patched template: the Gradle build succeeds,
@@ -285,9 +339,14 @@ One app-wide banner instead of one per case scene:
 
 ## What is left to the builder
 
-* Implement `BoardLayout`, the board hosting, and the `ResponsiveSlide` width
-  change.
+* Implement `BoardLayout`: the board geometry, the forced scene-root rect, the
+  offset, the camera compensation (`position`, `reset_smoothing()`, `offset`
+  per zoom step) and the `DatabaseGlobal` treatment.
+* Extend `ResponsiveSlide`: scale against the board width and add the board
+  offset to the position tracks, idempotently.
 * Change the orientation setting in `project.godot`.
+* Adjust `parallax/bg.gd`: the landscape photo treatment and the parallax
+  scroll compensation.
 * Write `tools/setup_android_build.ps1` and the keep rules.
 * Write `BannerManager` and simplify `level.gd`.
 * Remove the dead interstitial function, correct `CLAUDE.md`.
