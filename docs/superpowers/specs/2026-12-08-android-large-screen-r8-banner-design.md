@@ -150,6 +150,19 @@ logical space with a uniform 0.45 scale — no distortion. The scene root's
 rect is forced to `board_width × 2400`, and the board is centred on
 `offset_x`. A `CanvasLayer` background (outside the board) fills the window.
 
+**The units matter.** `board_width` comes from the window's **aspect ratio**
+(`2400 * min/max`), so it is the same number in pixels and in logical units —
+the scale cancels. `offset_x` on the other hand is computed against the
+**logical** viewport width (`viewport.get_visible_rect().size.x`, 5333 in the
+example), not the window's pixel width (2400). Mixing the two up is the one
+way to get a board that is the right size but not centred.
+
+**When the board is applied.** `BoardLayout` applies the board when it enters
+the tree and again on every window size change, so an app that starts in
+landscape is laid out correctly on its first frame, not only after a rotation.
+The content-scale policy runs first — `global.gd` owns it — because the
+board's geometry is read from the scaled viewport.
+
 `scripts/global.gd::_apply_content_scale_policy()` therefore uses
 `CONTENT_SCALE_ASPECT_EXPAND` in both orientations and loses its landscape
 branch; `LETTERBOX_COLOR` stays as the clear colour, but it is only a safety
@@ -254,17 +267,33 @@ setup script:
     and `shrinkResources true`;
   * writes `android/build/proguard-rules.pro` with the keep rules;
   * makes sure `android/build/src/main/AndroidManifest.xml` carries the AdMob
-    application id meta-data, which today only exists in that untracked file.
+    application id meta-data. The id is a **public** identifier (it ships in
+    every APK's manifest), so it lives in the script as a constant,
+    `ca-app-pub-3213953831362227~1192560885`. The script writes it if it is
+    missing and leaves an existing value alone, so a template reinstall can no
+    longer silently break ads.
 * Keep rules:
   ```
   -keep class org.godotengine.godot.** { *; }
+  -keep class org.godotengine.plugin.** { *; }
   -keep class com.poingstudios.godot.admob.** { *; }
   -keep class com.bytebrew.** { *; }
   -keep class com.google.android.gms.ads.** { *; }
   -dontwarn org.godotengine.**
   ```
   The Godot engine classes and the plugin classes are reached through
-  reflection from GDScript, so they are not visible to R8.
+  reflection from GDScript, so they are not visible to R8. The
+  `org.godotengine.plugin.**` rule is not optional: `GodotPlugin` and the
+  plugin registry live in that package inside `godot-lib.template_release.aar`,
+  and the engine instantiates them **by name from the merged manifest**. Without
+  the rule R8 strips them and the AdMob plugin never registers — the app would
+  start and then show no ads at all, which is the same symptom this whole
+  section is fixing.
+* `shrinkResources` is the riskiest of the three switches: it removes
+  unreferenced entries from the APK's `res/` tree, which is where Godot's
+  splash theme and styles live. It is enabled, but it is the **first switch to
+  drop** if the smoke test shows a missing splash or theme, and the size delta
+  is recorded with and without it so the trade-off is a number, not a guess.
 
 The template stays git-ignored: it is version-locked to the Godot build
 (`.build_version`) and would go stale on every engine upgrade. The script is
@@ -286,15 +315,26 @@ One app-wide banner instead of one per case scene:
   the reason the banner never arrives.
 * On a rotation the anchored adaptive size changes, so the `AdView` is
   destroyed and recreated with the new size and reloaded.
-* An `AdListener` is attached: `on_ad_failed_to_load` prints the AdMob error
-  code and message, `on_ad_loaded` and `on_ad_impression` print as well. The
-  requested unit id and the chosen size are printed when the request is made,
-  so `adb logcat` shows exactly what was asked for.
+* **The `AdView` is not a Godot control.** `AdView` extends
+  `MobileSingletonPlugin` (a `Node`); the plugin's Java side creates a **native
+  Android view** and places it in the activity at the requested
+  `AdPosition`. Two consequences:
+  * the board does not affect it — in landscape the banner spans the full
+    device width at the top of the screen, reaching past the board over the
+    background. That is the normal placement for a banner and it does not
+    stretch the game UI.
+  * the `AdView` object must stay **alive** for as long as the banner is on
+    screen. The autoload holds the reference, so it survives every scene
+    change; nothing may `queue_free()` it.
 * `case_select/cases/level.gd` calls `BannerManager.show_banner()` instead of
   creating a view, and `hide_banner()` when it leaves. The banner keeps its
   current `AdPosition.TOP` placement and its current behaviour (visible in the
   cases, not in the menus).
 * The rewarded ad code path is not touched.
+* An `AdListener` is attached: `on_ad_failed_to_load` prints the AdMob error
+  code and message, `on_ad_loaded` and `on_ad_impression` print as well. The
+  requested unit id and the chosen size are printed when the request is made,
+  so `adb logcat` shows exactly what was asked for.
 
 ### 4. Other defects
 
@@ -339,7 +379,12 @@ One app-wide banner instead of one per case scene:
    `android:screenOrientation="fullUser"`, `android:resizeableActivity="true"`.
 3. **R8** — export an AAB with the patched template: the Gradle build succeeds,
    `mapping.txt` / `usage.txt` are produced, the merged manifest still carries
-   the AdMob application id, and the size delta is recorded.
+   the AdMob application id **and** the
+   `org.godotengine.plugin.v1.PoingGodotAdMob` registration entries, and the
+   size delta is recorded. The installed build is smoke-tested: the app starts,
+   the splash and theme are intact (this is the `shrinkResources` guard), a
+   case plays, and the rewarded ad still works — the rewarded ad is the
+   on-device proof that the plugin is still registered after R8.
 4. **Banner** — cannot be proven on this machine. The code path is
    instrumented (the request prints its unit id, its size and any AdMob error
    code), and the check is done by the user on a physical Android device.
@@ -348,7 +393,8 @@ One app-wide banner instead of one per case scene:
 
 * Implement `BoardLayout`: the board geometry, the forced scene-root rect, the
   offset, the camera compensation (`position`, `reset_smoothing()`, `offset`
-  per zoom step) and the `DatabaseGlobal` treatment.
+  per zoom step) and the `DatabaseGlobal` treatment. It applies the board when
+  it enters the tree and on every window size change.
 * Change `scripts/global.gd::_apply_content_scale_policy()` to use `EXPAND` in
   both orientations.
 * Extend `ResponsiveSlide`: scale against the board width and add the board
@@ -356,7 +402,10 @@ One app-wide banner instead of one per case scene:
 * Change the orientation setting in `project.godot`.
 * Adjust `parallax/bg.gd`: the landscape photo treatment (mirrored tiles instead
   of a sideways smear).
-* Write `tools/setup_android_build.ps1` and the keep rules.
-* Write `BannerManager` and simplify `level.gd`.
+* Write `tools/setup_android_build.ps1`: the `release` build-type patch, the
+  keep rules, and the AdMob application id constant.
+* Write `BannerManager` (init-complete listener, adaptive size, `AdListener`
+  diagnostics, destroy/recreate on rotation, keep the `AdView` alive) and
+  simplify `level.gd`.
 * Remove the dead interstitial function, correct `CLAUDE.md`.
 * Run the verifications above and report the real numbers.
