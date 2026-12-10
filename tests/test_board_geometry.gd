@@ -26,4 +26,18 @@ func _run() -> void:
 	_t.check_equal(Geometry.board_width_for_layout(Vector2(2400, 1080), 5333.0), 1080.0, "landscape board keeps the portrait width")
 	_t.check_equal(Geometry.board_offset_for_layout(Vector2(1080, 2400), 1178.0), 0.0, "portrait offset is zero")
 	_t.check_equal(Geometry.board_offset_for_layout(Vector2(2400, 1080), 5333.0), 2126.5, "landscape offset centres the board")
+	# A zero or negative window size has no usable aspect ratio, so the board
+	# width falls back to zero instead of dividing by zero.
+	_t.check_equal(Geometry.board_width_for(Vector2(0, 0)), 0.0, "zero-size window board width")
+	_t.check_equal(Geometry.board_width_for(Vector2(-2400, -1080)), 0.0, "negative-size window board width")
+	_t.check_equal(Geometry.board_width_for(Vector2(2400, -1080)), 0.0, "negative-height window board width")
+	# A square window counts as portrait, so the board is the visible rect.
+	_t.check_equal(Geometry.board_width_for_layout(Vector2(1080, 1080), 2000.0), 2000.0, "square window board is the visible rect")
+	_t.check_equal(Geometry.board_offset_for_layout(Vector2(1080, 1080), 2000.0), 0.0, "square window offset is zero")
+	# In landscape the board width comes from the aspect ratio, not from the
+	# visible width, so changing the visible width does not change the board.
+	_t.check_equal(Geometry.board_width_for_layout(Vector2(2400, 1080), 9999.0), 1080.0, "landscape board width ignores the visible width")
+	# A visible rect narrower than the board puts the board's left edge
+	# before the visible rect's left edge, so the offset is negative.
+	_t.check_equal(Geometry.board_offset_x(500.0, 1080.0), -290.0, "negative board offset")
 	_t.report(self)
