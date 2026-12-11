@@ -67,10 +67,36 @@ func _run() -> void:
 	untouched.offset = Vector2(5.0, -3.0)
 	root.add_child(untouched)
 	await process_frame
+	Geometry.update_camera_offset(untouched)
+	_t.check_equal(untouched.offset.x, 5.0, "a camera that was never compensated keeps its offset through a zoom refresh")
+	_t.check_equal(untouched.offset.y, -3.0, "a camera that was never compensated keeps its offset through a zoom refresh")
 	Geometry.restore_camera(untouched)
 	_t.check_equal(untouched.position.x, 37.0, "a camera that was never compensated keeps its position")
 	_t.check_equal(untouched.position.y, 11.0, "a camera that was never compensated keeps its position")
 	_t.check_equal(untouched.offset.x, 5.0, "a camera that was never compensated keeps its offset")
 	_t.check_equal(untouched.offset.y, -3.0, "a camera that was never compensated keeps its offset")
+
+	# --- The compensation is composed with the authored offset. ---------
+	var authored := Camera2D.new()
+	authored.position = Vector2(37.0, 11.0)
+	authored.offset = Vector2(5.0, -3.0)
+	authored.zoom = Vector2(1.3, 1.3)
+	root.add_child(authored)
+	await process_frame
+
+	Geometry.apply_camera(authored, 2126.5)
+	_t.check_equal(authored.offset.x, 5.0 + Geometry.camera_offset_x(2126.5, authored.zoom.x), "the compensation is composed with the authored offset")
+	_t.check_equal(authored.offset.y, -3.0, "the authored vertical offset survives the landscape board")
+
+	authored.zoom = Vector2(1.15, 1.15)
+	Geometry.update_camera_offset(authored)
+	_t.check_equal(authored.offset.x, 5.0 + Geometry.camera_offset_x(2126.5, 1.15), "the zoom refresh composes with the authored offset")
+	_t.check_equal(authored.offset.y, -3.0, "the zoom refresh keeps the authored vertical offset")
+
+	Geometry.restore_camera(authored)
+	_t.check_equal(authored.offset.x, 5.0, "the authored offset comes back in portrait")
+	_t.check_equal(authored.offset.y, -3.0, "the authored offset comes back in portrait")
+	_t.check_equal(authored.position.x, 37.0, "the authored position comes back in portrait")
+	_t.check_equal(authored.position.y, 11.0, "the authored position comes back in portrait")
 
 	_t.report(self)

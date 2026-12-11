@@ -33,6 +33,11 @@ const OFFSET_META := &"rx_board_offset_x"
 ## compensation can be applied again without compounding.
 const AUTHORED_POSITION_META := &"rx_board_camera_authored_position"
 
+## Meta key that remembers the offset a camera was authored at, so the
+## compensation can compose with it and the portrait restore can give it
+## back.
+const AUTHORED_OFFSET_META := &"rx_board_camera_authored_offset"
+
 
 ## True when the window is wider than it is high.  A square window counts as
 ## portrait, so the board is never applied to it.
@@ -216,43 +221,58 @@ static func camera_offset_x(offset_x: float, zoom_x: float) -> float:
 
 ## Compensates a camera for the board offset.
 ##
-## The camera's authored position is remembered on the first call, so the
-## compensation can be applied again after a rotation without compounding.
-## reset_smoothing() snaps the camera, otherwise it would glide sideways for
-## about a second after every rotation.
+## The camera's authored position and offset are remembered on the first call,
+## so the compensation can be applied again after a rotation without
+## compounding.  The compensation is **composed** with the authored offset
+## instead of replacing it, so an authored offset (notably offset.y) survives
+## the landscape board.  reset_smoothing() snaps the camera, otherwise it
+## would glide sideways for about a second after every rotation.
 static func apply_camera(camera: Camera2D, offset_x: float) -> void:
 	if camera == null:
 		return
-	var authored: Vector2 = camera.get_meta(AUTHORED_POSITION_META, camera.position)
-	camera.set_meta(AUTHORED_POSITION_META, authored)
+	var authored_position: Vector2 = camera.get_meta(AUTHORED_POSITION_META, camera.position)
+	var authored_offset: Vector2 = camera.get_meta(AUTHORED_OFFSET_META, camera.offset)
+	camera.set_meta(AUTHORED_POSITION_META, authored_position)
+	camera.set_meta(AUTHORED_OFFSET_META, authored_offset)
 	camera.set_meta(OFFSET_META, offset_x)
-	camera.position = authored - Vector2(offset_x, 0.0)
-	camera.offset = Vector2(camera_offset_x(offset_x, camera.zoom.x), 0.0)
+	camera.position = authored_position - Vector2(offset_x, 0.0)
+	camera.offset = authored_offset + Vector2(camera_offset_x(offset_x, camera.zoom.x), 0.0)
 	camera.reset_smoothing()
 
 
 ## Refreshes the camera offset after the zoom changed.  The board's left
 ## edge stays put while the content grows to the right and down.
+##
+## A camera that was never compensated is left alone: writing its offset
+## would force a value the scene never asked for.
 static func update_camera_offset(camera: Camera2D) -> void:
 	if camera == null:
 		return
+	if not camera.has_meta(AUTHORED_OFFSET_META):
+		return
 	var offset_x: float = camera.get_meta(OFFSET_META, 0.0)
-	camera.offset = Vector2(camera_offset_x(offset_x, camera.zoom.x), 0.0)
+	var authored_offset: Vector2 = camera.get_meta(AUTHORED_OFFSET_META)
+	camera.offset = authored_offset + Vector2(camera_offset_x(offset_x, camera.zoom.x), 0.0)
 
 
 ## Puts a camera back the way it was authored.
 ##
 ## The compensation is only for the landscape board: in portrait the camera
-## must sit where the scene put it, with no offset of its own.
+## must sit where the scene put it, with the offset it was authored with.
 ##
-## A camera that was never compensated is left alone.
+## A camera that was never compensated is left alone.  The capture is spent
+## by the restore, so a repeated restore changes nothing and the next
+## landscape compensation captures the authored state again.
 static func restore_camera(camera: Camera2D) -> void:
 	if camera == null:
 		return
 	if not camera.has_meta(AUTHORED_POSITION_META):
 		return
-	var authored: Vector2 = camera.get_meta(AUTHORED_POSITION_META)
-	camera.position = authored
-	camera.offset = Vector2.ZERO
+	var authored_position: Vector2 = camera.get_meta(AUTHORED_POSITION_META)
+	var authored_offset: Vector2 = camera.get_meta(AUTHORED_OFFSET_META, Vector2.ZERO)
+	camera.position = authored_position
+	camera.offset = authored_offset
+	camera.remove_meta(AUTHORED_POSITION_META)
+	camera.remove_meta(AUTHORED_OFFSET_META)
 	camera.set_meta(OFFSET_META, 0.0)
 	camera.reset_smoothing()
