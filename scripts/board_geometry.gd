@@ -17,6 +17,15 @@ extends RefCounted
 ## it never changes.
 const BOARD_HEIGHT := 2400.0
 
+## Meta key that remembers the rect a root was authored with, before the board
+## overwrote it.  The portrait layout is restored from it when the device
+## turns back.
+const ROOT_RECT_META := &"rx_board_root_rect"
+
+## Meta key that remembers the board offset a root was last placed at, so
+## the restore can take exactly that much off the root's position again.
+const ROOT_OFFSET_META := &"rx_board_root_offset_x"
+
 
 ## True when the window is wider than it is high.  A square window counts as
 ## portrait, so the board is never applied to it.
@@ -80,3 +89,101 @@ static func apply_to_scene_root(root: Control, board_width: float, board_height:
 	root.offset_top = 0.0
 	root.offset_right = board_width
 	root.offset_bottom = board_height
+
+
+## Remembers the rect a root was authored with.
+##
+## The capture happens once, before the board overwrites the rect for the
+## first time.  A later call keeps the first capture, otherwise the forced
+## board rect would be remembered as the authored one and the portrait layout
+## could never come back.
+##
+## The size is not stored: it follows from the anchors, the offsets and the
+## parent, and it is worked out again when the root is restored.  Storing it
+## would also be wrong, because a root that is captured on its very first
+## frame may not have its size resolved yet.
+static func capture_root_rect(root: Control) -> void:
+	if root == null:
+		return
+	if root.has_meta(ROOT_RECT_META):
+		return
+	root.set_meta(ROOT_RECT_META, {
+		"anchors": Vector4(root.anchor_left, root.anchor_top, root.anchor_right, root.anchor_bottom),
+		"offsets": Vector4(root.offset_left, root.offset_top, root.offset_right, root.offset_bottom),
+	})
+
+
+## Forces a control to become the board and remembers what it was.
+##
+## The write is absolute: the anchors are pinned to the top left, the offsets
+## carry the board size and the root is put at `offset_x`, so calling it
+## again after a resize or a scene change lands on the same rect instead of
+## moving the board further to the right.
+static func apply_board_to_root(root: Control, board_width: float, board_height: float, offset_x: float) -> void:
+	if root == null:
+		return
+	capture_root_rect(root)
+	apply_to_scene_root(root, board_width, board_height)
+	root.position.x = offset_x
+	root.set_meta(ROOT_OFFSET_META, offset_x)
+
+
+## Puts a root back the way it was authored.
+##
+## A root that the board never touched is left alone, so a portrait run
+## without a landscape run in front of it changes nothing at all.
+##
+## The two kinds of root need different treatment:
+##
+## - A root whose width follows the parent (the full-rect scene roots) owns
+##   its position through the scene's AnimationPlayer, so only the board's
+##   share of the position is taken off and the slide value the animation
+##   reached is kept.  Its size follows the parent again.
+## - A root with a fixed width (the SilentWolf scenes) derives its position
+##   from its offsets, so the authored offsets come back exactly.
+static func restore_root_rect(root: Control) -> void:
+	if root == null:
+		return
+	if not root.has_meta(ROOT_RECT_META):
+		return
+	var captured: Dictionary = root.get_meta(ROOT_RECT_META)
+	var anchors: Vector4 = captured["anchors"]
+	var offsets: Vector4 = captured["offsets"]
+	var applied_offset: float = root.get_meta(ROOT_OFFSET_META, 0.0)
+	var parent_size: Vector2 = root.get_parent_area_size()
+
+	var span_x: float = anchors.z - anchors.x
+	var span_y: float = anchors.w - anchors.y
+
+	var offset_left: float = offsets.x
+	var offset_right: float = offsets.z
+	if span_x > 0.0:
+		# The position belongs to the animation: only the board's share of it
+		# is taken off, the slide value stays.
+		var slide_x: float = root.position.x - applied_offset
+		offset_left = slide_x - anchors.x * parent_size.x
+		offset_right = offset_left + (offsets.z - offsets.x)
+
+	var offset_top: float = offsets.y
+	var offset_bottom: float = offsets.w
+	if span_y > 0.0:
+		# The board never moves the root up or down, so the current height is
+		# the slide value and the shape of the authored rect is kept.
+		var slide_y: float = root.position.y
+		offset_top = slide_y - anchors.y * parent_size.y
+		offset_bottom = offset_top + (offsets.w - offsets.y)
+
+	root.anchor_left = anchors.x
+	root.anchor_top = anchors.y
+	root.anchor_right = anchors.z
+	root.anchor_bottom = anchors.w
+	root.offset_left = offset_left
+	root.offset_top = offset_top
+	root.offset_right = offset_right
+	root.offset_bottom = offset_bottom
+
+	# The root is back in its authored shape, so the capture is spent: a
+	# second restore changes nothing, and the next landscape run captures the
+	# portrait rect again.
+	root.remove_meta(ROOT_RECT_META)
+	root.remove_meta(ROOT_OFFSET_META)

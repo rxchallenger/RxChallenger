@@ -6,6 +6,9 @@ extends Node
 ## every node path, every AnimationPlayer, every $Camera2D and every
 ## change_scene_to_file() call keeps working.
 ##
+## In portrait the board is the visible rect, so the roots are put back the
+## way they were authored instead of staying on the forced landscape rect.
+##
 ## The script has no class_name on purpose: a script whose class_name equals
 ## its autoload name is a parse error ("Class 'X' hides an autoload
 ## singleton"), and the script is reached with preload() everywhere else.
@@ -30,8 +33,9 @@ func _on_node_added(node: Node) -> void:
 
 ## Re-reads the window and re-applies the board to the live scene.
 ##
-## Portrait is a strict no-op: the scene root stays a full-rect control and
-## nothing moves.
+## Landscape: the scene root becomes the board and is centred in the visible
+## rect.  Portrait: the board is the visible rect, so the roots are put back
+## the way they were authored.
 func apply_now() -> void:
 	var window := get_window()
 	if window == null:
@@ -40,6 +44,7 @@ func apply_now() -> void:
 	if window_size.x <= 0 or window_size.y <= 0:
 		return
 	if not Geometry.is_landscape(window_size):
+		_restore_portrait()
 		return
 	var visible_width: float = get_viewport().get_visible_rect().size.x
 	if visible_width <= 0.0:
@@ -58,6 +63,25 @@ func apply_now() -> void:
 		_apply_to(database as Control, board_width, offset_x)
 
 
+## Puts the live scene back the way it was authored.
+##
+## A root that the board never touched is left alone, so a run that never
+## went to landscape changes nothing.
+func _restore_portrait() -> void:
+	var scene := get_tree().current_scene
+	if scene is Control:
+		_restore(scene as Control)
+
+	# The database is an autoload rather than a scene root, but it is a
+	# full-screen panel with the same proportional layout.
+	var database := get_tree().root.get_node_or_null("DatabaseGlobal")
+	if database is Control:
+		_restore(database as Control)
+
+
 func _apply_to(root: Control, board_width: float, offset_x: float) -> void:
-	Geometry.apply_to_scene_root(root, board_width, Geometry.BOARD_HEIGHT)
-	root.position.x = offset_x
+	Geometry.apply_board_to_root(root, board_width, Geometry.BOARD_HEIGHT, offset_x)
+
+
+func _restore(root: Control) -> void:
+	Geometry.restore_root_rect(root)
