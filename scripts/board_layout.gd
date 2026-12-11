@@ -56,6 +56,12 @@ func apply_now() -> void:
 	if scene is Control:
 		_apply_to(scene as Control, board_width, offset_x)
 
+	# The camera cancels the board's centring offset, so it has to be
+	# compensated for it explicitly.
+	var camera := _find_camera(scene)
+	if camera != null:
+		Geometry.apply_camera(camera, offset_x)
+
 	# The database is an autoload rather than a scene root, but it is a
 	# full-screen panel with the same proportional layout.
 	var database := get_tree().root.get_node_or_null("DatabaseGlobal")
@@ -72,6 +78,12 @@ func _restore_portrait() -> void:
 	if scene is Control:
 		_restore(scene as Control)
 
+	# The camera is part of the scene root's layout, so it gets its
+	# compensation back with the rest of the board.
+	var camera := _find_camera(scene)
+	if camera != null:
+		Geometry.restore_camera(camera)
+
 	# The database is an autoload rather than a scene root, but it is a
 	# full-screen panel with the same proportional layout.
 	var database := get_tree().root.get_node_or_null("DatabaseGlobal")
@@ -85,3 +97,17 @@ func _apply_to(root: Control, board_width: float, offset_x: float) -> void:
 
 func _restore(root: Control) -> void:
 	Geometry.restore_root_rect(root)
+
+
+## The first Camera2D of a scene, if it has one.  The case scenes keep
+## theirs directly under the scene root.
+static func _find_camera(node: Node) -> Camera2D:
+	if node == null:
+		return null
+	if node is Camera2D:
+		return node as Camera2D
+	for child in node.get_children():
+		var found := _find_camera(child)
+		if found != null:
+			return found
+	return null

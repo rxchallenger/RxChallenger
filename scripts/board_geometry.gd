@@ -26,6 +26,13 @@ const ROOT_RECT_META := &"rx_board_root_rect"
 ## the restore can take exactly that much off the root's position again.
 const ROOT_OFFSET_META := &"rx_board_root_offset_x"
 
+## Meta key that remembers the board offset a camera was compensated for.
+const OFFSET_META := &"rx_board_offset_x"
+
+## Meta key that remembers the position a camera was authored at, so the
+## compensation can be applied again without compounding.
+const AUTHORED_POSITION_META := &"rx_board_camera_authored_position"
+
 
 ## True when the window is wider than it is high.  A square window counts as
 ## portrait, so the board is never applied to it.
@@ -187,3 +194,65 @@ static func restore_root_rect(root: Control) -> void:
 	# portrait rect again.
 	root.remove_meta(ROOT_RECT_META)
 	root.remove_meta(ROOT_OFFSET_META)
+
+
+## The camera offset that keeps the board's left edge in place at a given
+## zoom.
+##
+## A Camera2D with anchor_mode = FIXED_TOP_LEFT cancels every ancestor
+## offset, because its canvas transform is
+## translate(-camera.global_position) * 1/zoom.  In Godot 4.7 that transform
+## is screen = (content - camera_global_position - offset) * zoom, so the
+## offset enters before the zoom is applied and holding the board's left edge
+## at offset_x needs offset = offset_x * (1 - 1/zoom).
+##
+## This form is measured, not derived: offset_x * (1 - zoom) puts the edge at
+## 3594 logical units at zoom 1.3 instead of 2126.5.
+static func camera_offset_x(offset_x: float, zoom_x: float) -> float:
+	if zoom_x == 0.0:
+		return 0.0
+	return offset_x * (1.0 - 1.0 / zoom_x)
+
+
+## Compensates a camera for the board offset.
+##
+## The camera's authored position is remembered on the first call, so the
+## compensation can be applied again after a rotation without compounding.
+## reset_smoothing() snaps the camera, otherwise it would glide sideways for
+## about a second after every rotation.
+static func apply_camera(camera: Camera2D, offset_x: float) -> void:
+	if camera == null:
+		return
+	var authored: Vector2 = camera.get_meta(AUTHORED_POSITION_META, camera.position)
+	camera.set_meta(AUTHORED_POSITION_META, authored)
+	camera.set_meta(OFFSET_META, offset_x)
+	camera.position = authored - Vector2(offset_x, 0.0)
+	camera.offset = Vector2(camera_offset_x(offset_x, camera.zoom.x), 0.0)
+	camera.reset_smoothing()
+
+
+## Refreshes the camera offset after the zoom changed.  The board's left
+## edge stays put while the content grows to the right and down.
+static func update_camera_offset(camera: Camera2D) -> void:
+	if camera == null:
+		return
+	var offset_x: float = camera.get_meta(OFFSET_META, 0.0)
+	camera.offset = Vector2(camera_offset_x(offset_x, camera.zoom.x), 0.0)
+
+
+## Puts a camera back the way it was authored.
+##
+## The compensation is only for the landscape board: in portrait the camera
+## must sit where the scene put it, with no offset of its own.
+##
+## A camera that was never compensated is left alone.
+static func restore_camera(camera: Camera2D) -> void:
+	if camera == null:
+		return
+	if not camera.has_meta(AUTHORED_POSITION_META):
+		return
+	var authored: Vector2 = camera.get_meta(AUTHORED_POSITION_META)
+	camera.position = authored
+	camera.offset = Vector2.ZERO
+	camera.set_meta(OFFSET_META, 0.0)
+	camera.reset_smoothing()
