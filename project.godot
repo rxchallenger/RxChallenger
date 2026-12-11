@@ -31,6 +31,7 @@ DrugsGlobal="*res://drugs/drugs.tscn"
 DatabaseGlobal="*res://database/database.tscn"
 SilentWolf="*uid://uioaoxcohtcr"
 ScriptGlobal="*res://scripts/global.tscn"
+BoardLayout="*res://scripts/board_layout.gd"
 ByteBrewEntry="*res://ios/plugins/ByteBrewEntry.gd"
 
 [debug]

@@ -61,3 +61,22 @@ static func board_offset_for_layout(window_size: Vector2, visible_width: float) 
 	if not is_landscape(window_size):
 		return 0.0
 	return board_offset_x(visible_width, board_width_for(window_size))
+
+
+## Forces a control to become the board.
+##
+## The anchors are pinned to the top left and the offsets carry the size, so
+## the control's own rect is the board.  The scene root is never reparented:
+## `SceneTree::change_scene_to_node()` removes the current scene from the
+## tree root, so a wrapper node would break every change_scene_to_file().
+static func apply_to_scene_root(root: Control, board_width: float, board_height: float) -> void:
+	if root == null:
+		return
+	root.anchor_left = 0.0
+	root.anchor_top = 0.0
+	root.anchor_right = 0.0
+	root.anchor_bottom = 0.0
+	root.offset_left = 0.0
+	root.offset_top = 0.0
+	root.offset_right = board_width
+	root.offset_bottom = board_height
