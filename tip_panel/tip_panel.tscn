@@ -109,10 +109,9 @@ script = ExtResource("2_a7khj")
 [node name="Control" type="Control" parent="." unique_id=1003771022]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-anchors_preset = -1
 anchor_right = 1.0
-offset_left = 0.0
-offset_right = 0.0
+offset_left = 1080.0
+offset_right = 1080.0
 offset_bottom = 1920.0
 grow_horizontal = 2
 mouse_filter = 1
@@ -123,9 +122,7 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.019444
 anchor_right = 0.969444
-offset_left = 0.0
 offset_top = 133.0
-offset_right = 0.0
 offset_bottom = 636.0
 
 [node name="TradePanel" type="Panel" parent="Control/TradeMarginContainer" unique_id=1189885614]
@@ -143,7 +140,6 @@ text = "Trade"
 [node name="TradePicture" type="TextureRect" parent="Control/TradeMarginContainer/TradePanel" unique_id=570127443]
 unique_name_in_owner = true
 layout_mode = 2
-anchors_preset = -1
 anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 1.0
@@ -169,9 +165,7 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.019444
 anchor_right = 0.969444
-offset_left = 0.0
 offset_top = 651.0
-offset_right = 0.0
 offset_bottom = 1115.0
 
 [node name="AlternativesPanel" type="Panel" parent="Control/AlternativesMarginContainer" unique_id=436103926]
@@ -188,7 +182,6 @@ text = "Alternatives"
 [node name="AlternativesText" type="RichTextLabel" parent="Control/AlternativesMarginContainer/AlternativesPanel" unique_id=1641256269]
 unique_name_in_owner = true
 layout_mode = 2
-anchors_preset = -1
 anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 1.0
@@ -213,9 +206,7 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.030556
 anchor_right = 0.980556
-offset_left = 0.0
 offset_top = 1136.0
-offset_right = 0.0
 offset_bottom = 1897.0
 
 [node name="DrugDataPanel" type="Panel" parent="Control/DrugDataMarginContainer" unique_id=1301493317]
@@ -233,7 +224,6 @@ text = "Drug Data"
 [node name="DrugDataText" type="RichTextLabel" parent="Control/DrugDataMarginContainer/DrugDataPanel" unique_id=204635535]
 unique_name_in_owner = true
 layout_mode = 2
-anchors_preset = -1
 anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 1.0

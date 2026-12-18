@@ -1,11 +1,17 @@
 extends Control
 
+const BoardGeometry := preload("res://scripts/board_geometry.gd")
+
 var ScenePath :String
 @export var Cancel_Button :Button
 
 func _enter_tree() -> void:
 	ResponsiveSlide.make_responsive(%AnimationPlayer)
-	%AnimationPlayer.play("Load")
+	# In landscape the board layout positions the scene root directly;
+	# playing the Load slide here would flash the panel off-screen right
+	# before the board snaps it into place.  Only slide in portrait.
+	if not BoardGeometry.is_landscape(get_window().size):
+		%AnimationPlayer.play("Load")
 
 func _ready() -> void:
 	ScriptGlobal.current_scene = get_tree().current_scene
