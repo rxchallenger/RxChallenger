@@ -43,8 +43,8 @@ Shared logic for all 160 cases:
 | `clinical/clinical.gd` | Patient histories, complaints, diagnoses, lab values, interactions per case (160 cases) |
 
 ### Monetization (AdMob)
-- **Banner**: Top of case scenes
-- **Interstitial**: On case transitions
+- **Banner**: Top of case scenes — one app-wide banner, owned by the `BannerManager` autoload
+- **Interstitial**: Not wired up — no interstitial ad is shown and no interstitial unit id exists
 - **Rewarded**: Hint system — only grant reward on `on_user_earned_reward` callback
 - Android/iOS unit IDs configured in `level.gd`
 
@@ -94,7 +94,7 @@ addons/admob/                        # AdMob integration
 - **Add new case**: Duplicate `1.tscn`, update prescription image, drug buttons, clinical data
 - **Add drug**: Add to `drugs_script.gd` dictionaries (generic_dictionary, drugdata_dictionary, alternatives_dictionary)
 - **Modify progression**: Adjust `total_cases`, `unlocked_cases` logic in `global.gd` and `level.gd`
-- **Ad units**: Update in `level.gd` `_on_load_banner_pressed` / `_on_load_interstitial_pressed`
+- **Ad units**: Banner in `scripts/banner_manager.gd` (`ANDROID_UNIT_ID` / `IOS_UNIT_ID`), rewarded ad in `case_select/cases/level.gd` (`_get_rewarded_ad_unit_id`)
 
 ## Android Release Build (R8)
 

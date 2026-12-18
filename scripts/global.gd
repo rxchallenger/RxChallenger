@@ -224,10 +224,9 @@ func _ready() -> void:
 	var window := get_window()
 	if window != null:
 		window.size_changed.connect(_on_window_size_changed)
-	# Ads and analytics are started before the network calls: the session
-	# check can take a moment and the ads have to be ready as early as
-	# possible.
-	MobileAds.initialize()
+	# Analytics are started before the network calls: the session check can
+	# take a moment.  The ad SDK is initialised by the BannerManager, which
+	# needs the completion callback before it can request a banner.
 	if Engine.has_singleton("ByteBrew"):
 		ByteBrew = Engine.get_singleton("ByteBrew")
 		if OS.get_name() == "Android":

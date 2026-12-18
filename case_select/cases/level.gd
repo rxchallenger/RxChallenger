@@ -31,9 +31,6 @@ var rewarded_ad_loading : bool = false
 var rewarded_ad_unit_id : String = ""
 ## True when the last load attempt failed, so the button can offer a retry.
 var rewarded_ad_failed : bool = false
-## The banner of this case.  The native view has to be destroyed by hand,
-## otherwise every visited case leaves an ad view behind on the device.
-var banner_ad_view :AdView = null
 ## Uppercase trade names of the drug database, built on first use.  Scanning
 ## the ~780 children of DrugsGlobal on every tap was the most expensive part
 ## of opening a drug card.
@@ -105,7 +102,9 @@ func _ready() -> void:
 	#Hiding and Disabling Solved Button
 	_SolvedButton(true,Color(1,1,1,0))
 
-	_on_load_banner_pressed()
+	# The banner belongs to the BannerManager autoload: it survives the scene
+	# change and is only shown while a case is open.
+	BannerManager.show_banner()
 	# The callbacks have to be in place before the ad is requested, otherwise
 	# a fast answer never reaches them.
 	rewarded_ad_load_callback.on_ad_failed_to_load = on_rewarded_ad_failed_to_load
@@ -161,34 +160,6 @@ func _load_rewarded_ad() -> void:
 	rewarded_ad_loading = true
 	rewarded_ad_failed = false
 	_update_reward_button()
-	RewardedAdLoader.new().load(unit_id, AdRequest.new(), rewarded_ad_load_callback)
-
-func _on_load_banner_pressed() -> void:
-	var unit_id : String
-	if OS.get_name() == "Android":
-		unit_id = "ca-app-pub-3213953831362227/4065942055"
-		#Google's = "ca-app-pub-3940256099942544/6300978111"
-		#Mine = "ca-app-pub-3213953831362227/4065942055"
-	elif OS.get_name() == "iOS":
-		unit_id = "ca-app-pub-3940256099942544/2934735716"
-		#Google's = "ca-app-pub-3940256099942544/2934735716"
-	if unit_id.is_empty():
-		return
-	if banner_ad_view != null:
-		return
-	banner_ad_view = AdView.new(unit_id, AdSize.LEADERBOARD, AdPosition.Values.TOP)
-	banner_ad_view.load_ad(AdRequest.new())
-
-func _on_load_interstitial_pressed() -> void:
-	var unit_id : String
-	if OS.get_name() == "Android":
-		unit_id = "ca-app-pub-3213953831362227/8327570866"
-		#Google's = "ca-app-pub-3940256099942544/5224354917"
-		#Mine = "ca-app-pub-3213953831362227/8327570866"
-	elif OS.get_name() == "iOS":
-		unit_id = "ca-app-pub-3940256099942544/1712485313"
-		#Google's = "ca-app-pub-3940256099942544/1712485313"
-
 	RewardedAdLoader.new().load(unit_id, AdRequest.new(), rewarded_ad_load_callback)
 
 func on_rewarded_ad_failed_to_load(adError : LoadAdError) -> void:
@@ -662,11 +633,11 @@ func _on_tree_exiting() -> void:
 
 
 func _exit_tree() -> void:
-	# The native banner has to be destroyed by hand, otherwise every visited
-	# case leaves an ad view behind on the device.
-	if banner_ad_view != null:
-		banner_ad_view.destroy()
-		banner_ad_view = null
+	# The banner view is owned by the BannerManager autoload and survives the
+	# scene change; it is only hidden here.
+	var manager := get_node_or_null("/root/BannerManager")
+	if manager != null:
+		manager.hide_banner()
 
 # Clinical data mapping for unified button handler
 var clinical_data_map : Dictionary = {
