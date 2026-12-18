@@ -35,35 +35,28 @@ var ByteBrew
 
 ## Chooses how the 1080x2400 design board is mapped onto the live window.
 ##
-## Portrait window: EXPAND. The logical height stays at the design 2400 and
-## the width grows with the device aspect (1080 on 20:9, 1350 on 16:9, 1500 on
-## 4:3). The content column is anchored proportionally, so every element keeps
-## the share of the screen the design gave it.
-##
-## Landscape window (desktop, or a platform that ignores the portrait lock):
-## KEEP. Expanding here would squeeze the whole portrait UI into a thin
-## strip in the middle of a wide screen, so the design board is kept at full
-## scale and letterboxed instead.
-##
-## The decision is driven purely by the live window aspect, never by a device
-## list, so it also reacts to a resized desktop window.
+## The board is always expanded.  In portrait the logical viewport is the
+## design board plus whatever the device aspect adds, and in landscape the
+## viewport covers the whole window with a uniform scale, so nothing is
+## distorted.  The portrait layout itself is kept in a centred board
+## (scripts/board_layout.gd), so the game UI keeps its proportions and only
+## the background fills the window.
 func _apply_content_scale_policy() -> void:
 	var window := get_window()
 	if window == null:
 		return
-	var window_size := window.size
-	if window_size.x <= 0 or window_size.y <= 0:
-		return
-	var portrait := window_size.y >= window_size.x
-	var aspect := Window.CONTENT_SCALE_ASPECT_EXPAND if portrait else Window.CONTENT_SCALE_ASPECT_KEEP
-	if window.content_scale_aspect != aspect:
-		window.content_scale_aspect = aspect
+	if window.content_scale_aspect != Window.CONTENT_SCALE_ASPECT_EXPAND:
+		window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 
-## Reacts to a window resize: the content scale policy depends on the live
-## window aspect, and the slide animations are authored against the design
-## width, so they have to follow the new viewport width.
+## Reacts to a window resize: the content scale policy runs first, then the
+## board is re-applied to the scene, then the slide animations follow the new
+## board width.  Both calls are deferred so they run after the viewport has
+## been resized.
 func _on_window_size_changed() -> void:
 	_apply_content_scale_policy()
+	var board := get_node_or_null("/root/BoardLayout")
+	if board != null:
+		board.apply_now.call_deferred()
 	ResponsiveSlide.update_all.call_deferred()
 
 
@@ -231,10 +224,9 @@ func _ready() -> void:
 	var window := get_window()
 	if window != null:
 		window.size_changed.connect(_on_window_size_changed)
-	# Ads and analytics are started before the network calls: the session
-	# check can take a moment and the ads have to be ready as early as
-	# possible.
-	MobileAds.initialize()
+	# Analytics are started before the network calls: the session check can
+	# take a moment.  The ad SDK is initialised by the BannerManager, which
+	# needs the completion callback before it can request a banner.
 	if Engine.has_singleton("ByteBrew"):
 		ByteBrew = Engine.get_singleton("ByteBrew")
 		if OS.get_name() == "Android":

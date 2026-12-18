@@ -17,12 +17,21 @@ extends RefCounted
 ## The applied factor is stored on the animation resource, which makes the
 ## call idempotent and lets it be repeated after a window resize.
 
+## The board geometry.  It is reached with preload() and not through the
+## BoardLayout autoload: a script that is preloaded by a test must not use a
+## bare autoload identifier, that hangs a headless --script run.
+const BoardGeometry := preload("res://scripts/board_geometry.gd")
+
 ## Width of the design board the animations were authored against.
 const DESIGN_WIDTH := 1080.0
 
 ## Meta key used to remember which factor is currently baked into an
 ## animation resource.
 const SCALE_META := &"rx_slide_scale"
+
+## Meta key used to remember which board offset is currently baked into an
+## animation resource.
+const OFFSET_META := &"rx_slide_offset"
 
 ## Animation players that take part in a slide.  Weak references are used so a
 ## closed scene does not stay alive through this registry.
@@ -66,35 +75,59 @@ static func scale_player(player: AnimationPlayer, design_width: float = DESIGN_W
 			viewport = (loop as SceneTree).root
 	if viewport == null:
 		return
-	var viewport_width: float = viewport.get_visible_rect().size.x
-	if viewport_width <= 0.0:
+	var visible_width: float = viewport.get_visible_rect().size.x
+	if visible_width <= 0.0:
 		return
-	var wanted_scale: float = viewport_width / design_width
+	var window_size: Vector2 = viewport.get_window().size
+	# In portrait the board is the visible rect, so the scale is what it has
+	# always been.  In landscape the slide has to cover the board, not the
+	# whole window.
+	var wanted_scale: float = BoardGeometry.board_width_for_layout(window_size, visible_width) / design_width
+	var wanted_offset: float = BoardGeometry.board_offset_for_layout(window_size, visible_width)
 	for animation_name in player.get_animation_list():
 		var animation := player.get_animation(animation_name)
 		if animation != null:
-			scale_animation(animation, wanted_scale)
+			scale_animation(animation, wanted_scale, wanted_offset)
 
 
-## Rescales the `position` value tracks of a single animation.  `wanted_scale`
-## is the ratio between the live viewport width and the design width.
-static func scale_animation(animation: Animation, wanted_scale: float) -> void:
+## Re-scales the `position` value tracks of a single animation.
+##
+## `wanted_scale` is the ratio between the board width and the design width.
+## `wanted_offset` is the distance from the left edge of the visible rect to
+## the board; it is only added to the track of the scene root, because a
+## child track already lives inside the board.
+##
+## Both the scale and the offset are inverted before they are applied, so
+## the call can be repeated after a rotation and the animation resource
+## always holds the authored values scaled to the current layout.
+static func scale_animation(animation: Animation, wanted_scale: float, wanted_offset: float) -> void:
 	var applied_scale: float = animation.get_meta(SCALE_META, 1.0)
-	if is_equal_approx(applied_scale, wanted_scale):
+	var applied_offset: float = animation.get_meta(OFFSET_META, 0.0)
+	if is_equal_approx(applied_scale, wanted_scale) and is_equal_approx(applied_offset, wanted_offset):
 		return
-	var factor: float = wanted_scale / applied_scale
 	for track in animation.get_track_count():
 		if animation.track_get_type(track) != Animation.TYPE_VALUE:
 			continue
-		if animation.track_get_path(track).get_concatenated_subnames() != "position":
+		var path := animation.track_get_path(track)
+		if path.get_concatenated_subnames() != "position":
 			continue
+		# The board offset belongs to the scene root only: a child of the root
+		# lives inside the board and must not be pushed to the right as well.
+		# A root track targets the current node (`.:position`), whose names are
+		# either empty or just `.`, while a child track names a real node.
+		var is_root_track: bool = path.get_concatenated_names() == "" or path.get_concatenated_names() == "."
 		for key in animation.track_get_key_count(track):
 			var value: Variant = animation.track_get_key_value(track, key)
 			if value is Vector2:
-				animation.track_set_key_value(
-					track, key, Vector2(value.x * factor, value.y)
-				)
+				var base_x: float = value.x
+				if is_root_track:
+					base_x -= applied_offset
+				var new_x: float = (base_x / applied_scale) * wanted_scale
+				if is_root_track:
+					new_x += wanted_offset
+				animation.track_set_key_value(track, key, Vector2(new_x, value.y))
 	animation.set_meta(SCALE_META, wanted_scale)
+	animation.set_meta(OFFSET_META, wanted_offset)
 
 
 static func _register(player: AnimationPlayer) -> void:

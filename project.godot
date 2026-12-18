@@ -30,7 +30,9 @@ BgGlobal="*res://parallax/bg.tscn"
 DrugsGlobal="*res://drugs/drugs.tscn"
 DatabaseGlobal="*res://database/database.tscn"
 SilentWolf="*uid://uioaoxcohtcr"
+BannerManager="*res://scripts/banner_manager.gd"
 ScriptGlobal="*res://scripts/global.tscn"
+BoardLayout="*res://scripts/board_layout.gd"
 ByteBrewEntry="*res://ios/plugins/ByteBrewEntry.gd"
 
 [debug]
@@ -45,7 +47,7 @@ window/size/mode=2
 window/size/extend_to_title=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/handheld/orientation=1
+window/handheld/orientation=6
 mouse_cursor/custom_image="uid://blnntaeg13ku3"
 
 [editor_plugins]

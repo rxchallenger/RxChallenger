@@ -1,5 +1,7 @@
 extends Control
 
+const BoardGeometry := preload("res://scripts/board_geometry.gd")
+
 # AdMob classes (global classes, no preload needed)
 # const OnUserEarnedRewardListener := preload("res://addons/admob/src/api/listeners/OnUserEarnedRewardListener.gd")
 # const RewardedItem := preload("res://addons/admob/src/api/core/RewardedItem.gd")
@@ -29,9 +31,6 @@ var rewarded_ad_loading : bool = false
 var rewarded_ad_unit_id : String = ""
 ## True when the last load attempt failed, so the button can offer a retry.
 var rewarded_ad_failed : bool = false
-## The banner of this case.  The native view has to be destroyed by hand,
-## otherwise every visited case leaves an ad view behind on the device.
-var banner_ad_view :AdView = null
 ## Uppercase trade names of the drug database, built on first use.  Scanning
 ## the ~780 children of DrugsGlobal on every tap was the most expensive part
 ## of opening a drug card.
@@ -70,8 +69,12 @@ func _process(_delta: float) -> void:
 	# The zoom only moves while the player pinches the prescription, so the
 	# camera is left alone the rest of the time instead of being rewritten
 	# every frame.
-	if not is_equal_approx($Camera2D.zoom.x, desired_zoom.x):
-		$Camera2D.zoom = lerp($Camera2D.zoom, desired_zoom, 0.15)
+	var previous_zoom :Vector2 = $Camera2D.zoom
+	$Camera2D.zoom = $Camera2D.zoom.lerp(desired_zoom, _delta * 5.0)
+	if not is_equal_approx(previous_zoom.x, $Camera2D.zoom.x):
+		# The camera offset holds the board's left edge in place while the
+		# content grows to the right and down.
+		BoardGeometry.update_camera_offset($Camera2D)
 	#%ToolsPanel/%CDTimer.set_wait_time(0.01)
 
 func _ready() -> void:
@@ -99,7 +102,9 @@ func _ready() -> void:
 	#Hiding and Disabling Solved Button
 	_SolvedButton(true,Color(1,1,1,0))
 
-	_on_load_banner_pressed()
+	# The banner belongs to the BannerManager autoload: it survives the scene
+	# change and is only shown while a case is open.
+	BannerManager.show_banner()
 	# The callbacks have to be in place before the ad is requested, otherwise
 	# a fast answer never reaches them.
 	rewarded_ad_load_callback.on_ad_failed_to_load = on_rewarded_ad_failed_to_load
@@ -155,34 +160,6 @@ func _load_rewarded_ad() -> void:
 	rewarded_ad_loading = true
 	rewarded_ad_failed = false
 	_update_reward_button()
-	RewardedAdLoader.new().load(unit_id, AdRequest.new(), rewarded_ad_load_callback)
-
-func _on_load_banner_pressed() -> void:
-	var unit_id : String
-	if OS.get_name() == "Android":
-		unit_id = "ca-app-pub-3213953831362227/4065942055"
-		#Google's = "ca-app-pub-3940256099942544/6300978111"
-		#Mine = "ca-app-pub-3213953831362227/4065942055"
-	elif OS.get_name() == "iOS":
-		unit_id = "ca-app-pub-3940256099942544/2934735716"
-		#Google's = "ca-app-pub-3940256099942544/2934735716"
-	if unit_id.is_empty():
-		return
-	if banner_ad_view != null:
-		return
-	banner_ad_view = AdView.new(unit_id, AdSize.LEADERBOARD, AdPosition.Values.TOP)
-	banner_ad_view.load_ad(AdRequest.new())
-
-func _on_load_interstitial_pressed() -> void:
-	var unit_id : String
-	if OS.get_name() == "Android":
-		unit_id = "ca-app-pub-3213953831362227/8327570866"
-		#Google's = "ca-app-pub-3940256099942544/5224354917"
-		#Mine = "ca-app-pub-3213953831362227/8327570866"
-	elif OS.get_name() == "iOS":
-		unit_id = "ca-app-pub-3940256099942544/1712485313"
-		#Google's = "ca-app-pub-3940256099942544/1712485313"
-
 	RewardedAdLoader.new().load(unit_id, AdRequest.new(), rewarded_ad_load_callback)
 
 func on_rewarded_ad_failed_to_load(adError : LoadAdError) -> void:
@@ -656,11 +633,11 @@ func _on_tree_exiting() -> void:
 
 
 func _exit_tree() -> void:
-	# The native banner has to be destroyed by hand, otherwise every visited
-	# case leaves an ad view behind on the device.
-	if banner_ad_view != null:
-		banner_ad_view.destroy()
-		banner_ad_view = null
+	# The banner view is owned by the BannerManager autoload and survives the
+	# scene change; it is only hidden here.
+	var manager := get_node_or_null("/root/BannerManager")
+	if manager != null:
+		manager.hide_banner()
 
 # Clinical data mapping for unified button handler
 var clinical_data_map : Dictionary = {

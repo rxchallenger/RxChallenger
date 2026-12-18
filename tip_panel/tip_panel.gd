@@ -2,8 +2,10 @@ extends Control
 
 var parent :Node
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	ResponsiveSlide.make_responsive(%AnimationPlayer)
+
+func _ready() -> void:
 	hide()
 
 func _on_done_button_button_down() -> void:

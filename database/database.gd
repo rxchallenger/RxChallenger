@@ -27,10 +27,10 @@ var drug_pictures :Dictionary = {}
 #endregion
 
 func _enter_tree() -> void:
+	ResponsiveSlide.make_responsive(%AnimationPlayer)
 	hide()
 
 func _ready() -> void:
-	ResponsiveSlide.make_responsive(%AnimationPlayer)
 	Loading_Drugs()
 
 

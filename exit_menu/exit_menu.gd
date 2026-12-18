@@ -4,10 +4,10 @@ var ScenePath :String
 @export var Cancel_Button :Button
 
 func _enter_tree() -> void:
+	ResponsiveSlide.make_responsive(%AnimationPlayer)
 	%AnimationPlayer.play("Load")
 
 func _ready() -> void:
-	ResponsiveSlide.make_responsive(%AnimationPlayer)
 	ScriptGlobal.current_scene = get_tree().current_scene
 	Cancel_Button.grab_focus()
 
