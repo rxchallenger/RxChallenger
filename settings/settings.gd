@@ -5,10 +5,10 @@ var ScenePath :String
 
 
 func _enter_tree() -> void:
+	ResponsiveSlide.make_responsive($AnimationPlayer)
 	$AnimationPlayer.play("Load")
 
 func _ready() -> void:
-	ResponsiveSlide.make_responsive($AnimationPlayer)
 	ScriptGlobal.current_scene = get_tree().current_scene
 	BgGlobal.show()
 	OkButton.grab_focus()

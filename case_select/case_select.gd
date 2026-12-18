@@ -13,10 +13,10 @@ var value_up :float = 0.0
 @export var Case_1_Button :Button
 
 func _enter_tree() -> void:
+	ResponsiveSlide.make_responsive(%AnimationPlayer)
 	%AnimationPlayer.play("Load")
 
 func _ready() -> void:
-	ResponsiveSlide.make_responsive(%AnimationPlayer)
 	#SaveLoad()
 	ScriptGlobal.current_scene = get_tree().current_scene
 	Loading_Cases()
