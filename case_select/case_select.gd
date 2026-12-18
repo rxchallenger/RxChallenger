@@ -1,7 +1,5 @@
 extends Control
 
-const BoardGeometry := preload("res://scripts/board_geometry.gd")
-
 var ScenePath :String
 @export var locked_icon :Resource
 @export var unlocked_icon :Resource
@@ -16,13 +14,13 @@ var value_up :float = 0.0
 
 func _enter_tree() -> void:
 	ResponsiveSlide.make_responsive(%AnimationPlayer)
-	# In landscape the board layout positions the scene root directly;
-	# playing the Load slide here would flash the panel off-screen right
-	# before the board snaps it into place.  Only slide in portrait.
-	if BoardGeometry.is_landscape(get_window().size):
-		modulate = Color(1, 1, 1, 1)
-	else:
-		%AnimationPlayer.play("Load")
+	%AnimationPlayer.play("Load")
+	# Pin the authored slide base.  Godot's editor re-saves offset_left/offset_right
+	# on launch (parking the panel off-screen on a stretched window), and
+	# BoardLayout captures the root rect on its first deferred pass, so the
+	# authored values must be set here - before that capture runs.
+	offset_left = 0.0
+	offset_right = 1080.0
 
 func _ready() -> void:
 	#SaveLoad()
