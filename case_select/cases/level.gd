@@ -73,7 +73,7 @@ func _process(_delta: float) -> void:
 	# camera is left alone the rest of the time instead of being rewritten
 	# every frame.
 	var previous_zoom :Vector2 = $Camera2D.zoom
-	$Camera2D.zoom = $Camera2D.zoom.lerp(desired_zoom, delta * 5.0)
+	$Camera2D.zoom = $Camera2D.zoom.lerp(desired_zoom, _delta * 5.0)
 	if not is_equal_approx(previous_zoom.x, $Camera2D.zoom.x):
 		# The camera offset holds the board's left edge in place while the
 		# content grows to the right and down.
