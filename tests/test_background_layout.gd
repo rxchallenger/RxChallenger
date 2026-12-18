@@ -17,12 +17,12 @@ func _run() -> void:
 	var rect: TextureRect = bg.get_node("BgTextureRect")
 
 	bg.apply_layout(true, 5333.0)
-	_t.check_equal(rect.offset_right, 5333.0 / 1.25, "the landscape photo spans the window")
-	_t.check_equal(rect.offset_bottom, 1920.0, "the landscape photo is one tile tall")
-	_t.check_equal(rect.scale.x, 5.0 / 6.0, "the landscape tile is scaled to the logical height")
-	_t.check_equal(rect.scale.y, 5.0 / 6.0, "the landscape tile is scaled to the logical height")
-	_t.check(rect.stretch_mode == TextureRect.STRETCH_TILE, "the landscape photo tiles")
-	_t.check(rect.texture_repeat == CanvasItem.TEXTURE_REPEAT_MIRROR, "the landscape photo mirrors")
+	_t.check_equal(rect.offset_right, 0.0, "the landscape photo spans the window")
+	_t.check_equal(rect.offset_bottom, 0.0, "the landscape photo fills the viewport")
+	_t.check_equal(rect.scale.x, 1.0, "the landscape photo is not scaled")
+	_t.check_equal(rect.scale.y, 1.0, "the landscape photo is not scaled")
+	_t.check(rect.stretch_mode == TextureRect.STRETCH_SCALE, "the landscape photo stretches")
+	_t.check(rect.texture_repeat == CanvasItem.TEXTURE_REPEAT_DISABLED, "the landscape photo does not repeat")
 
 	bg.apply_layout(false, 1080.0)
 	_t.check_equal(rect.anchor_right, 1.0, "portrait restores the anchored rect")

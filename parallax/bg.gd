@@ -54,17 +54,17 @@ func apply_current_layout() -> void:
 func apply_layout(landscape: bool, visible_width: float) -> void:
 	var rect := $BgTextureRect
 	if landscape:
-		# One tile of the photo, scaled to the logical height, repeated and
-		# mirrored across the window.
-		rect.anchor_right = 0.0
-		rect.anchor_bottom = 0.0
+		# The photo is stretched as a whole across the window width, not
+		# repeated or mirrored.
+		rect.anchor_right = 1.0
+		rect.anchor_bottom = 1.0
 		rect.offset_left = 0.0
 		rect.offset_top = 0.0
-		rect.offset_right = visible_width / TILE_SCALE
-		rect.offset_bottom = TEXTURE_SIZE.y
-		rect.scale = Vector2(NODE_SCALE, NODE_SCALE)
-		rect.stretch_mode = TextureRect.STRETCH_TILE
-		rect.texture_repeat = CanvasItem.TEXTURE_REPEAT_MIRROR
+		rect.offset_right = 0.0
+		rect.offset_bottom = 0.0
+		rect.scale = Vector2.ONE
+		rect.stretch_mode = TextureRect.STRETCH_SCALE
+		rect.texture_repeat = CanvasItem.TEXTURE_REPEAT_DISABLED
 	else:
 		# The portrait layout of parallax/bg.tscn, unchanged.
 		rect.anchor_right = 1.0
