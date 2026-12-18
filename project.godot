@@ -35,6 +35,10 @@ ScriptGlobal="*res://scripts/global.tscn"
 BoardLayout="*res://scripts/board_layout.gd"
 ByteBrewEntry="*res://ios/plugins/ByteBrewEntry.gd"
 
+[editor_settings]
+
+editor/file_system/use_metadata_files=true
+
 [debug]
 
 settings/gdscript/always_track_local_variables=true
