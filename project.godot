@@ -46,7 +46,7 @@ window/size/mode=2
 window/size/extend_to_title=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/handheld/orientation=1
+window/handheld/orientation=6
 mouse_cursor/custom_image="uid://blnntaeg13ku3"
 
 [editor_plugins]

@@ -1,5 +1,7 @@
 extends Control
 
+const BoardGeometry := preload("res://scripts/board_geometry.gd")
+
 # AdMob classes (global classes, no preload needed)
 # const OnUserEarnedRewardListener := preload("res://addons/admob/src/api/listeners/OnUserEarnedRewardListener.gd")
 # const RewardedItem := preload("res://addons/admob/src/api/core/RewardedItem.gd")
@@ -70,8 +72,12 @@ func _process(_delta: float) -> void:
 	# The zoom only moves while the player pinches the prescription, so the
 	# camera is left alone the rest of the time instead of being rewritten
 	# every frame.
-	if not is_equal_approx($Camera2D.zoom.x, desired_zoom.x):
-		$Camera2D.zoom = lerp($Camera2D.zoom, desired_zoom, 0.15)
+	var previous_zoom :Vector2 = $Camera2D.zoom
+	$Camera2D.zoom = $Camera2D.zoom.lerp(desired_zoom, delta * 5.0)
+	if not is_equal_approx(previous_zoom.x, $Camera2D.zoom.x):
+		# The camera offset holds the board's left edge in place while the
+		# content grows to the right and down.
+		BoardGeometry.update_camera_offset($Camera2D)
 	#%ToolsPanel/%CDTimer.set_wait_time(0.01)
 
 func _ready() -> void:
