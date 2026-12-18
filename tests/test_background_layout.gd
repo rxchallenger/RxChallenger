@@ -27,7 +27,7 @@ func _run() -> void:
 	bg.apply_layout(false, 1080.0)
 	_t.check_equal(rect.anchor_right, 1.0, "portrait restores the anchored rect")
 	_t.check_equal(rect.anchor_bottom, 0.667, "portrait restores the anchored rect")
-	_t.check_equal(rect.offset_right, -360.0, "portrait restores the offsets")
+	_t.check_equal(rect.offset_right, 0.0, "portrait restores the offsets")
 	_t.check_equal(rect.offset_bottom, -0.640015, "portrait restores the offsets")
 	_t.check_equal(rect.scale.x, 1.0, "portrait restores the scale")
 	_t.check(rect.stretch_mode == TextureRect.STRETCH_SCALE, "portrait restores the stretch mode")

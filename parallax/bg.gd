@@ -71,7 +71,7 @@ func apply_layout(landscape: bool, visible_width: float) -> void:
 		rect.anchor_bottom = 0.667
 		rect.offset_left = 0.0
 		rect.offset_top = 0.0
-		rect.offset_right = -360.0
+		rect.offset_right = 0.0
 		rect.offset_bottom = -0.640015
 		rect.scale = Vector2.ONE
 		rect.stretch_mode = TextureRect.STRETCH_SCALE

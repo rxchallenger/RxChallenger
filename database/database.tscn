@@ -293,7 +293,9 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.037037
 anchor_right = 0.962963
+offset_left = 1040.0
 offset_top = 60.0
+offset_right = 1040.001
 offset_bottom = 1349.0
 grow_horizontal = 2
 theme = ExtResource("1_nkv3q")
@@ -307,7 +309,6 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.286
 anchor_right = 0.386
-offset_right = 0.0
 offset_bottom = 92.0
 grow_horizontal = 2
 texture = ExtResource("3_ge66g")
@@ -4371,10 +4372,16 @@ libraries/ = SubResource("AnimationLibrary_upaut")
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
+offset_left = 1080.0
+offset_right = 1080.0005
 
 [node name="TipPanel" parent="." unique_id=1994277927 instance=ExtResource("4_nd3ei")]
 unique_name_in_owner = true
 layout_mode = 1
+
+[node name="Control" parent="TipPanel" index="0" unique_id=1003771022]
+offset_left = 1080.0
+offset_right = 1079.9998
 
 [connection signal="button_down" from="DatabaseMarginContainer/Panel/HBoxContainer/BackButton" to="." method="_on_back_button_button_down"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

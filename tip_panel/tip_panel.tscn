@@ -142,11 +142,16 @@ text = "Trade"
 
 [node name="TradePicture" type="TextureRect" parent="Control/TradeMarginContainer/TradePanel" unique_id=570127443]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 21.0
-offset_top = 101.0
-offset_right = 1006.0
-offset_bottom = 482.0
+layout_mode = 2
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
 expand_mode = 1
 
 [node name="TradeTextureRect" type="TextureRect" parent="Control/TradeMarginContainer/TradePanel" unique_id=362132106]
@@ -182,11 +187,16 @@ text = "Alternatives"
 
 [node name="AlternativesText" type="RichTextLabel" parent="Control/AlternativesMarginContainer/AlternativesPanel" unique_id=1641256269]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 31.0
-offset_top = 114.0
-offset_right = 998.0
-offset_bottom = 441.0
+layout_mode = 2
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
 
 [node name="AlternativesTextureRect" type="TextureRect" parent="Control/AlternativesMarginContainer/AlternativesPanel" unique_id=1350967764]
 layout_mode = 0
@@ -222,11 +232,16 @@ text = "Drug Data"
 
 [node name="DrugDataText" type="RichTextLabel" parent="Control/DrugDataMarginContainer/DrugDataPanel" unique_id=204635535]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 36.0
-offset_top = 114.0
-offset_right = 993.0
-offset_bottom = 559.0
+layout_mode = 2
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
 
 [node name="DrugDataTextureRect" type="TextureRect" parent="Control/DrugDataMarginContainer/DrugDataPanel" unique_id=1614203868]
 layout_mode = 0

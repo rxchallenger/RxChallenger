@@ -2,9 +2,11 @@
 .godot/
 /android/
 /builds/android/
-/builds/windows/
+/builds/linux/
 .vscode/
 .vs/
 *.import
 # Local tool metadata
 .serena/
+# Export logs
+build_export*.log
