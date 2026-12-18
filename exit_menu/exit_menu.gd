@@ -10,7 +10,9 @@ func _enter_tree() -> void:
 	# In landscape the board layout positions the scene root directly;
 	# playing the Load slide here would flash the panel off-screen right
 	# before the board snaps it into place.  Only slide in portrait.
-	if not BoardGeometry.is_landscape(get_window().size):
+	if BoardGeometry.is_landscape(get_window().size):
+		modulate = Color(1, 1, 1, 1)
+	else:
 		%AnimationPlayer.play("Load")
 
 func _ready() -> void:
