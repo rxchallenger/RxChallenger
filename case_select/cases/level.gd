@@ -222,8 +222,23 @@ func _on_show_pressed():
 	_load_rewarded_ad()
 
 func _on_user_earned_reward(_rewarded_item : RewardedItem) -> void:
-	# Reveal one unsolved drug
-	_on_help_button_button_down()
+	# Reveal one unsolved drug after the ad reward is earned.
+	var loop :int = 1
+	for x in range(DrugButtons_Nodes.size()):
+		var HideDrug_Node = get_node_or_null("CaseMarginContainer/Panel/ContentControl/HideDrug%s"%str(loop))
+		if HideDrug_Node == null:
+			loop += 1
+			continue
+		if x<DrugButtons_Nodes.size() && DrugButtons_Nodes[x].is_visible() == false && HideDrug_Node.is_visible() == false:
+			Solve(DrugButtons_Nodes[x].text)
+			%ToolsPanel/%CDTimer.start()
+			_HelpButton(true,Color(1,1,1,0))
+			if OS.get_name() == "Android" or OS.get_name() == "iOS":
+				DisplayServer.virtual_keyboard_hide()
+			break
+		else:
+			x += 1
+			loop +=1
 #endregion
 
 
@@ -670,24 +685,19 @@ func _on_clinical_button_down(button_name: String) -> void:
 
 #region Help
 func _on_help_button_button_down() -> void:
-	var loop :int = 1
-	for x in range(DrugButtons_Nodes.size()):
-		var HideDrug_Node = get_node_or_null("CaseMarginContainer/Panel/ContentControl/HideDrug%s"%str(loop))
-		if HideDrug_Node == null:
-			loop += 1
-			continue
-		if x<DrugButtons_Nodes.size() && DrugButtons_Nodes[x].is_visible() == false && HideDrug_Node.is_visible() == false:
-			Solve(DrugButtons_Nodes[x].text)
-			%ToolsPanel/%CDTimer.start()
-			_HelpButton(true,Color(1,1,1,0))
-			# Load ad on demand when user taps help
-			_load_rewarded_ad()
-			if OS.get_name() == "Android" or OS.get_name() == "iOS":
-				DisplayServer.virtual_keyboard_hide()
-			break
-		else:
-			x += 1
-			loop +=1
+	# Show the rewarded ad.  The drug is revealed in _on_user_earned_reward
+	# once the reward is actually earned — no reward without a successful
+	# ad callback, per the ad compliance rule.
+	if rewarded_ad != null:
+		rewarded_ad.show(on_user_earned_reward_listener)
+		# Pre-load next ad after showing
+		_load_rewarded_ad()
+		return
+	# No ad is ready to be shown.  A tap retries the load instead of doing
+	# nothing, so the button always reacts to the player.
+	if rewarded_ad_unit_id.is_empty():
+		return
+	_load_rewarded_ad()
 func _on_solved_button_button_down() -> void:
 	for DrugButtons_Node in DrugButtons_Nodes:
 		Solve(DrugButtons_Node.text)
