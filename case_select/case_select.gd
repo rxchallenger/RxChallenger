@@ -19,8 +19,13 @@ func _enter_tree() -> void:
 	# on launch (parking the panel off-screen on a stretched window), and
 	# BoardLayout captures the root rect on its first deferred pass, so the
 	# authored values must be set here - before that capture runs.
+	# offset_right must stay 0.0 so the root width equals the viewport width
+	# (parent_w + offset_right - offset_left).  Any non-zero offset_right makes
+	# the case select menu wider than the window - it "suddenly becomes too wide"
+	# when the window is narrowed.  The slide entrance itself is driven by the
+	# AnimationPlayer position track (1080 -> 0), scaled by ResponsiveSlide.
 	offset_left = 0.0
-	offset_right = 1080.0
+	offset_right = 0.0
 
 func _ready() -> void:
 	#SaveLoad()
