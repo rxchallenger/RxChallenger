@@ -162,7 +162,7 @@ func _load_rewarded_ad() -> void:
 	_update_reward_button()
 	RewardedAdLoader.new().load(unit_id, AdRequest.new(), rewarded_ad_load_callback)
 
-func on_rewarded_ad_failed_to_load(adError : LoadAdError) -> void:
+func on_rewarded_ad_failed_to_load(_adError : LoadAdError) -> void:
 	rewarded_ad_loading = false
 	rewarded_ad_failed = true
 	_update_reward_button()

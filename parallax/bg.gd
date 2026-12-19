@@ -50,8 +50,9 @@ func apply_current_layout() -> void:
 
 ## Lays the photo out for the current orientation.
 ##
-## `visible_width` is the logical width of the viewport.
-func apply_layout(landscape: bool, visible_width: float) -> void:
+## `_visible_width` is retained for API compatibility; the layout is
+## driven solely by the landscape flag.
+func apply_layout(landscape: bool, _visible_width: float) -> void:
 	var rect := $BgTextureRect
 	if landscape:
 		# The photo is stretched as a whole across the window width, not

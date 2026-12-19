@@ -165,8 +165,8 @@ func filter_database(search_text: String) -> void:
 
 	for index in database_global_trades.size():
 		var item = database_global_trades[index]
-		var name :String = database_names[index] if index < database_names.size() else item.text.to_upper()
-		if name != "" and needle in name:
+		var entry_name :String = database_names[index] if index < database_names.size() else item.text.to_upper()
+		if entry_name != "" and needle in entry_name:
 			item.show()
 		else:
 			item.hide()

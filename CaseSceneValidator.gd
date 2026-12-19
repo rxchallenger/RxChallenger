@@ -110,7 +110,7 @@ func validate_case_scene(case_path: String, case_num: int) -> Dictionary:
 			result.info.append("%s OK" % instance_name)
 
 	# Check 5: Signal connections to level.gd methods
-	var required_signals = [
+	var _required_signals = [
 		{"signal": "tree_exiting", "method": "_on_tree_exiting"},
 		{"signal": "button_down", "method": "_on_back_button_button_down", "from": "BackButton"},
 		{"signal": "button_down", "method": "_on_next_button_button_down", "from": "NextButton"},

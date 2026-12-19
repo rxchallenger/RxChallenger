@@ -53,11 +53,11 @@ static func make_responsive(player: AnimationPlayer, design_width: float = DESIG
 ## follows the aspect ratio of the window.
 static func update_all() -> void:
 	var alive: Array[WeakRef] = []
-	for reference in _players:
-		var player := reference.get_ref() as AnimationPlayer
+	for ref in _players:
+		var player := ref.get_ref() as AnimationPlayer
 		if player == null:
 			continue
-		alive.append(reference)
+		alive.append(ref)
 		scale_player(player)
 	_players = alive
 
@@ -131,7 +131,7 @@ static func scale_animation(animation: Animation, wanted_scale: float, wanted_of
 
 
 static func _register(player: AnimationPlayer) -> void:
-	for reference in _players:
-		if reference.get_ref() == player:
+	for ref in _players:
+		if ref.get_ref() == player:
 			return
 	_players.append(weakref(player))
