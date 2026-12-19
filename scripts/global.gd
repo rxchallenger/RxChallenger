@@ -225,10 +225,10 @@ func sync_progress() -> void:
 ## offline is not discarded.  A timestamped cloud still beats a legacy local
 ## without a timestamp, because 0 is the oldest possible value.  When the
 ## cloud has no usable progress the local is uploaded (it is the only copy).
-func _resolve_sync_action(local_updated_at :int, cloud_updated_at :int, cloud_has_progress :bool) -> String:
+func _resolve_sync_action(local_ts :int, cloud_updated_at :int, cloud_has_progress :bool) -> String:
 	if not cloud_has_progress:
 		return "upload"
-	if cloud_updated_at > local_updated_at:
+	if cloud_updated_at > local_ts:
 		return "apply"
 	return "upload"
 
