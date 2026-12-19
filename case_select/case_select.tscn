@@ -104,8 +104,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.0
-offset_right = 0.0
+offset_left = 1080.0
+offset_right = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -132,32 +132,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 
-[node name="CaseIcon" type="TextureRect" parent="CaseMarginContainer/Panel/HBoxContainer" unique_id=1504890308]
-layout_mode = 2
-mouse_filter = 1
-custom_minimum_size = Vector2(60, 60)
-texture = ExtResource("5_ytnog")
-expand_mode = 1
-stretch_mode = 4
-
 [node name="HBoxContainer" type="HBoxContainer" parent="CaseMarginContainer/Panel" unique_id=1376849114]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.0
-anchor_top = 0.0
 anchor_right = 1.0
-anchor_bottom = 0.0
-offset_top = 0.0
 offset_bottom = 95.0
 size_flags_horizontal = 3
-separation = 6
-
-[node name="Label" type="Label" parent="CaseMarginContainer/Panel/HBoxContainer" unique_id=1528616300]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 1
-text = "Case Select"
-horizontal_alignment = 1
 
 [node name="BackButton" type="TextureButton" parent="CaseMarginContainer/Panel/HBoxContainer" unique_id=673587696]
 unique_name_in_owner = true
@@ -170,6 +150,20 @@ texture_hover = ExtResource("5_dgauc")
 texture_disabled = ExtResource("5_dgauc")
 texture_focused = ExtResource("5_dgauc")
 ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="CaseMarginContainer/Panel/HBoxContainer" unique_id=1528616300]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+text = "Case Select"
+horizontal_alignment = 1
+
+[node name="CaseMarginContainer_Panel_HBoxContainer#CaseIcon" type="TextureRect" parent="CaseMarginContainer/Panel/HBoxContainer" unique_id=1504890308]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("5_ytnog")
+expand_mode = 2
 stretch_mode = 4
 
 [node name="ContentMarginContainer" type="MarginContainer" parent="CaseMarginContainer/Panel" unique_id=241966512]
