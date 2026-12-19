@@ -39,7 +39,7 @@ func Tween_Anim() -> void:
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	match anim_name:
 		"Out": get_tree().change_scene_to_file(ScenePath)
-		"Load": Tween_Anim()
+		#"Load": Tween_Anim()
 func _on_tree_exiting() -> void:
 	# The current scene is already gone when the tree is torn down, so it is
 	# checked before it is read.

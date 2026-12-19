@@ -20,8 +20,10 @@ func _ready() -> void:
 	OkButton.grab_focus()
 	Mute_Button_Logic()
 
+
 func Tween_Anim() -> void:
 	var tween :Tween = create_tween().set_loops()
+	var back_position = %BackButton.get_screen_position()
 	tween.tween_property(%TrashButton, "position:x", position.x+10, 0.5 ).as_relative()
 	tween.tween_property(%TrashButton, "position:x", position.x-10, 0.5 ).as_relative()
 	tween.tween_property(%BackButton, "position:x", position.x+10, 0.5 ).as_relative()
@@ -66,7 +68,7 @@ func _on_ok_button_button_down() -> void:
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	match anim_name:
 		"Out": get_tree().change_scene_to_file(ScenePath)
-		"Load": Tween_Anim()
+		#"Load": Tween_Anim()
 func _on_tree_exiting() -> void:
 	# The current scene is already gone when the tree is torn down, so it is
 	# checked before it is read.

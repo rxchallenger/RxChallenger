@@ -4,7 +4,7 @@
 [ext_resource type="Theme" uid="uid://cv40tygwaw1ho" path="res://themes/theme.tres" id="2_ajm4n"]
 [ext_resource type="Texture2D" uid="uid://huc8ypyexyg" path="res://assets/icons/setting.webp" id="3_d0r5i"]
 [ext_resource type="Texture2D" uid="uid://bv2iul2lvfax3" path="res://assets/icons/left_arrow.webp" id="3_tih8q"]
-[ext_resource type="Texture2D" uid="uid://desq3v0mqrjpl" path="res://assets/icons/deletekey.webp" id="4_37g3r"]
+[ext_resource type="Texture2D" uid="uid://c63c8bk6gfccm" path="res://assets/icons/deletekey.webp" id="4_37g3r"]
 [ext_resource type="Texture2D" uid="uid://b55d50ob1hcw1" path="res://assets/icons/audio.webp" id="6_w2he1"]
 [ext_resource type="Texture2D" uid="uid://dapifop4snlv5" path="res://assets/icons/checked.webp" id="6_wnuai"]
 [ext_resource type="Texture2D" uid="uid://bjp886s6qoewr" path="res://assets/icons/mute.webp" id="7_b2vjp"]
@@ -129,8 +129,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.0
-offset_right = 0.0
+offset_left = 1080.0
+offset_right = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_v17lr")
