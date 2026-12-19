@@ -17,10 +17,11 @@ extends Node
 
 ## The banner unit id of the Android app.
 ##
-## Google's test banner id is used so test ads load on any device during
-## development.  Replace with your production unit id for release builds and
-## register test devices in your AdMob console to avoid invalid-activity issues.
-const ANDROID_UNIT_ID := "ca-app-pub-3940256099942544/2934735716"
+## Production unit id.  Your Samsung Galaxy A15 4G is registered as a test
+## device in your AdMob console, so test ads will be served instead of live
+## ads during development.  Do not change this unless you need test ads on
+## an unregistered device.
+const ANDROID_UNIT_ID := "ca-app-pub-3213953831362227/4065942055"
 
 ## The banner unit id of the iOS build.  It is Google's public test id.
 const IOS_UNIT_ID := "ca-app-pub-3940256099942544/2934735716"
