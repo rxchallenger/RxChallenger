@@ -90,7 +90,6 @@ func _on_logout_button_pressed() -> void:
 	ScriptGlobal.get_node("BackAudio").play()
 	if SilentWolf.Auth.logged_in_player:
 		SilentWolf.Auth.logout_player()
-		ScriptGlobal.initialize_data()
 func _on_register_button_pressed() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
 	get_tree().change_scene_to_file("res://addons/silent_wolf/Auth/Register.tscn")
