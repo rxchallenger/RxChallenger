@@ -32,6 +32,15 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	Loading_Drugs()
+	# The database is a persistent autoload.  Reset any filter left by a
+	# previous visit when it is shown again.
+	visibility_changed.connect(_on_visibility_changed)
+
+func _on_visibility_changed() -> void:
+	if is_visible_in_tree():
+		var keyboard := get_node_or_null("VirtualKeyboard")
+		if keyboard != null and keyboard.has_method("reset_for_open"):
+			keyboard.reset_for_open()
 
 
 func Loading_Drugs() -> void:

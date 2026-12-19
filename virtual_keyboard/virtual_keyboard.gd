@@ -26,6 +26,12 @@ var database_names_built := false
 ## Compiled once instead of on every keystroke.
 var letters_only := RegEx.new()
 
+## True when this keyboard belongs to the database screen.  The keyboard
+## scene is shared with the cases; only the database keyboard filters the
+## drug list, so a case keyboard must not hide the database's buttons.
+func _is_database_keyboard() -> bool:
+	return get_parent().name == "DatabaseGlobal"
+
 func _ready() -> void:
 	letters_only.compile("[A-Za-z]")
 	connect_button_signals()
@@ -94,9 +100,11 @@ func line_edit_typing(button_name: String) -> void:
 	update_buttons()
 	update_letter_count()
 
-	# Use debounced filtering for consistency
-	pending_filter_text = line_edit.text.to_upper()
-	filter_timer.start()
+	# Only the database keyboard filters the drug list.  The case keyboard
+	# shares this scene but must not touch the database's persistent list.
+	if _is_database_keyboard():
+		pending_filter_text = line_edit.text.to_upper()
+		filter_timer.start()
 
 	ScriptGlobal.current_text.emit(line_edit.text)
 
@@ -128,9 +136,10 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 	update_buttons()
 	update_letter_count()
 
-	# Debounced filtering - restart timer on each keystroke
-	pending_filter_text = filtered_text
-	filter_timer.start()
+	# Debounced filtering - only the database keyboard filters the drug list
+	if _is_database_keyboard():
+		pending_filter_text = filtered_text
+		filter_timer.start()
 
 	ScriptGlobal.current_text.emit(line_edit.text)
 
@@ -143,6 +152,8 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 
 func _on_filter_timer_timeout() -> void:
 	"""Debounced database filtering - only runs after user stops typing for 150ms"""
+	if not _is_database_keyboard():
+		return
 	filter_database(pending_filter_text)
 
 func filter_database(search_text: String) -> void:
@@ -179,6 +190,22 @@ func _build_database_names() -> void:
 	for index in database_global_trades.size():
 		database_names[index] = database_global_trades[index].text.to_upper()
 	database_names_built = true
+
+## Prepares the keyboard and the drug list for a fresh visit to the
+## database.
+##
+## The database is a persistent autoload, so a filter left by a previous
+## visit (or by a case keyboard, which used to share this list) would keep
+## every drug hidden when the database is shown again.
+func reset_for_open() -> void:
+	if not _is_database_keyboard():
+		return
+	line_edit.clear()
+	filter_timer.stop()
+	pending_filter_text = ""
+	update_buttons()
+	update_letter_count()
+	filter_database("")
 
 func tween_button(button: Button) -> void:
 
