@@ -133,7 +133,7 @@ func _create_ad_view() -> void:
 		push_warning("banner: no valid ad size (AdMob plugin not available?), banner disabled")
 		return
 	print("banner: requesting unit %s at %dx%d" % [unit_id, size.width, size.height])
-	_ad_view = AdView.new(unit_id, size, AdPosition.Values.TOP)
+	_ad_view = AdView.new(unit_id, size, AdPosition.Values.BOTTOM)
 	_ad_view_size = size
 	_ad_view.ad_listener.on_ad_loaded = _on_ad_loaded
 	_ad_view.ad_listener.on_ad_failed_to_load = _on_ad_failed_to_load
