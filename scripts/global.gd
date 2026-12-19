@@ -30,10 +30,6 @@ var bus_mute_state : bool
 signal answer_signal
 @warning_ignore("unused_signal")
 signal current_text
-## Emitted when cloud_load() finishes, whether the backend answered or not.
-## case_select awaits this so Loading_Cases() runs only after progress is
-## refreshed from the cloud (or the call has given up).
-signal cloud_load_complete
 
 var ByteBrew
 
@@ -204,7 +200,7 @@ func _read_progress_value(source :Dictionary, key :String, fallback :int) -> int
 	var value = source.get(key, fallback)
 	if typeof(value) == TYPE_INT:
 		return value
-	if typeof(value) == TYPE_REAL:
+	if typeof(value) == TYPE_FLOAT:
 		return int(value)
 	return fallback
 func initialize_data() -> void:
