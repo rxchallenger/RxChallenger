@@ -145,10 +145,30 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 1080.0
-offset_right = 1080.0
+offset_right = 1079.9995
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_aa8jm")
+
+[node name="IMC" type="TextureButton" parent="." unique_id=686117627]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.185185
+anchor_top = 0.5
+anchor_right = 0.185185
+anchor_bottom = 0.5
+offset_top = -780.0
+offset_right = 100.999985
+offset_bottom = -679.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("18_iri28")
+texture_pressed = ExtResource("18_iri28")
+texture_hover = ExtResource("18_iri28")
+texture_disabled = ExtResource("18_iri28")
+texture_focused = ExtResource("18_iri28")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=781370308]
 layout_mode = 1
@@ -414,7 +434,7 @@ texture_focused = ExtResource("9_fsuws")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="PanelMarginContainer" type="MarginContainer" parent="." unique_id=1450362765]
+[node name="PanelMarginContainer" type="MarginContainer" parent="Icon" unique_id=1450362765]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -422,16 +442,18 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -450.0
-offset_top = -750.0
-offset_right = 450.0
-offset_bottom = 750.0
+offset_left = -35.000412
+offset_top = 284.0
+offset_right = 864.9996
+offset_bottom = 1199.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("3_iri28")
 
-[node name="Panel" type="Panel" parent="PanelMarginContainer" unique_id=2020936688]
+[node name="Panel" type="Panel" parent="Icon/PanelMarginContainer" unique_id=2020936688]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PanelMarginContainer/Panel" unique_id=763257625]
+[node name="Label" type="Label" parent="Icon/PanelMarginContainer/Panel" unique_id=763257625]
 layout_mode = 0
 offset_left = 344.0
 offset_top = 8.0
@@ -439,7 +461,7 @@ offset_right = 459.0
 offset_bottom = 91.0
 text = "Info"
 
-[node name="IconTextureRect" type="TextureRect" parent="PanelMarginContainer/Panel" unique_id=1449467548]
+[node name="IconTextureRect" type="TextureRect" parent="Icon/PanelMarginContainer/Panel" unique_id=1449467548]
 layout_mode = 0
 offset_left = 250.0
 offset_right = 342.0
@@ -447,7 +469,7 @@ offset_bottom = 92.0
 texture = ExtResource("9_fsuws")
 expand_mode = 1
 
-[node name="IconBackButton" type="TextureButton" parent="PanelMarginContainer/Panel" unique_id=96245498]
+[node name="IconBackButton" type="TextureButton" parent="Icon/PanelMarginContainer/Panel" unique_id=96245498]
 layout_mode = 0
 offset_left = 20.0
 offset_right = 121.0
@@ -456,12 +478,12 @@ texture_normal = ExtResource("10_n0aqu")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="IconDoneButton" type="Button" parent="PanelMarginContainer/Panel" unique_id=338549146]
+[node name="IconDoneButton" type="Button" parent="Icon/PanelMarginContainer/Panel" unique_id=338549146]
 layout_mode = 0
-offset_left = 250.0
-offset_top = 677.0
-offset_right = 467.0
-offset_bottom = 778.0
+offset_left = 300.00024
+offset_top = 710.0
+offset_right = 517.00024
+offset_bottom = 814.0
 theme_override_styles/normal = ExtResource("11_qub3y")
 text = "Done"
 
@@ -469,7 +491,7 @@ text = "Done"
 visible = false
 layout_mode = 0
 offset_left = 202.0
-offset_top = 531.0
+offset_top = 479.0
 offset_right = 740.0
 offset_bottom = 1049.0
 theme = ExtResource("3_iri28")
@@ -585,26 +607,6 @@ texture_normal = ExtResource("16_eg5fs")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="IMC" type="TextureButton" parent="." unique_id=686117627]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.185185
-anchor_top = 0.5
-anchor_right = 0.185185
-anchor_bottom = 0.5
-offset_top = -780.0
-offset_right = 101.0
-offset_bottom = -679.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("18_iri28")
-texture_pressed = ExtResource("18_iri28")
-texture_hover = ExtResource("18_iri28")
-texture_disabled = ExtResource("18_iri28")
-texture_focused = ExtResource("18_iri28")
-ignore_texture_size = true
-stretch_mode = 0
-
 [node name="Announcement" type="Label" parent="." unique_id=1784641644]
 layout_mode = 1
 anchors_preset = -1
@@ -623,6 +625,7 @@ wait_time = 0.2
 autostart = true
 
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
+[connection signal="button_down" from="IMC" to="." method="_on_imc_button_down"]
 [connection signal="pressed" from="VBoxContainer/LoginButton" to="." method="_on_login_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/LogoutButton" to="." method="_on_logout_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/RegisterButton" to="." method="_on_register_button_pressed"]
@@ -641,5 +644,4 @@ autostart = true
 [connection signal="button_down" from="Icon/ContentMarginContainer/VBoxContainer/TermsHBoxContainer/TermsButton" to="." method="_on_terms_button_button_down"]
 [connection signal="button_down" from="Icon/ContentMarginContainer/VBoxContainer/AboutUsHBoxContainer/AboutUsButton" to="." method="_on_about_us_button_button_down"]
 [connection signal="button_down" from="Icon/ContentMarginContainer/VBoxContainer/ContactUsHBoxContainer/ContactUsButton" to="." method="_on_contact_us_button_button_down"]
-[connection signal="button_down" from="IMC" to="." method="_on_imc_button_down"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

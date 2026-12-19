@@ -102,7 +102,7 @@ func _on_icon_button_down() -> void:
 	ScriptGlobal.get_node("ClickAudio").play()
 	for node in $Icon.get_children():
 		node.show()
-	$PanelMarginContainer.show()
+	$Icon/PanelMarginContainer.show()
 	$VBoxContainer.hide()
 	$MenuGridContainer.hide()
 	$Icon.self_modulate= Color(1,1,1,0.001)
@@ -111,7 +111,7 @@ func _on_icon_back_button_button_down() -> void:
 	ScriptGlobal.get_node("BackAudio").play()
 	for node in $Icon.get_children():
 		node.hide()
-	$PanelMarginContainer.hide()
+	$Icon/PanelMarginContainer.hide()
 	$VBoxContainer.show()
 	$MenuGridContainer.show()
 	$Icon.self_modulate= Color(1,1,1,1)
@@ -121,7 +121,7 @@ func _on_icon_done_button_button_down() -> void:
 	ScriptGlobal.get_node("BackAudio").play()
 	for node in $Icon.get_children():
 		node.hide()
-	$PanelMarginContainer.hide()
+	$Icon/PanelMarginContainer.hide()
 	$VBoxContainer.show()
 	$MenuGridContainer.show()
 	$Icon.self_modulate= Color(1,1,1,1)

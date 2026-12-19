@@ -23,7 +23,6 @@ func _ready() -> void:
 
 func Tween_Anim() -> void:
 	var tween :Tween = create_tween().set_loops()
-	var back_position = %BackButton.get_screen_position()
 	tween.tween_property(%TrashButton, "position:x", position.x+10, 0.5 ).as_relative()
 	tween.tween_property(%TrashButton, "position:x", position.x-10, 0.5 ).as_relative()
 	tween.tween_property(%BackButton, "position:x", position.x+10, 0.5 ).as_relative()
