@@ -27,7 +27,9 @@ func _on_login_complete(sw_result: Dictionary) -> void:
 func login_success() -> void:
 	var scene_name = SilentWolf.auth_config.redirect_to_scene
 	SWLogger.info("logged in as: " + str(SilentWolf.Auth.logged_in_player))
-	ScriptGlobal.cloud_load()
+	# Await cloud load so progress is in memory before the scene changes;
+	# otherwise case_select loads before unlocked_cases is updated.
+	await ScriptGlobal.cloud_load()
 	get_tree().change_scene_to_file(scene_name)
 
 

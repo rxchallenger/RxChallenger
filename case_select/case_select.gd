@@ -28,8 +28,12 @@ func _enter_tree() -> void:
 	offset_right = 0.0
 
 func _ready() -> void:
-	#SaveLoad()
 	ScriptGlobal.current_scene = get_tree().current_scene
+	# Fetch cloud progress before drawing cases so unlocked_cases reflects
+	# the latest server state on every entry to case select, not only at
+	# app startup (global.gd _ready may run before login, and Login.gd does
+	# not await cloud_load() before changing scene).
+	await ScriptGlobal.cloud_load()
 	Loading_Cases()
 	Case_1_Button.grab_focus()
 
