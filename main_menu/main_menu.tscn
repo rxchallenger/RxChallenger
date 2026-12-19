@@ -414,127 +414,8 @@ texture_focused = ExtResource("9_fsuws")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="ContentMarginContainer" type="MarginContainer" parent="PanelMarginContainer" unique_id=1867407465]
-layout_mode = 0
-mouse_filter = 0
-offset_left = 202.0
-offset_top = 531.0
-offset_right = 740.0
-offset_bottom = 1049.0
-theme = ExtResource("3_iri28")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelMarginContainer/ContentMarginContainer" unique_id=11291031]
-layout_mode = 2
-
-[node name="WebsiteHBoxContainer" type="HBoxContainer" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer" unique_id=888170673]
-layout_mode = 2
-
-[node name="WebsiteLabel" type="Label" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer/WebsiteHBoxContainer" unique_id=2126928553]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Website"
-
-[node name="WebsiteButton" type="TextureButton" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer/WebsiteHBoxContainer" unique_id=1918384297]
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-size_flags_horizontal = 10
-texture_normal = ExtResource("11_m5wb0")
-ignore_texture_size = true
-stretch_mode = 4
-
-[node name="FAQHBoxContainer" type="HBoxContainer" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer" unique_id=884334217]
-layout_mode = 2
-
-[node name="FAQLabel" type="Label" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer/FAQHBoxContainer" unique_id=1082337780]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "FAQ"
-
-[node name="FAQButton" type="TextureButton" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer/FAQHBoxContainer" unique_id=179851502]
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-size_flags_horizontal = 10
-texture_normal = ExtResource("12_43ryc")
-ignore_texture_size = true
-stretch_mode = 4
-
-[node name="PrivacyHBoxContainer" type="HBoxContainer" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer" unique_id=2063873843]
-layout_mode = 2
-
-[node name="PrivacyLabel" type="Label" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer/PrivacyHBoxContainer" unique_id=1668449605]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Privacy"
-
-[node name="PrivacyButton" type="TextureButton" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer/PrivacyHBoxContainer" unique_id=185063155]
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-size_flags_horizontal = 10
-texture_normal = ExtResource("13_62rel")
-ignore_texture_size = true
-stretch_mode = 4
-
-[node name="TermsHBoxContainer" type="HBoxContainer" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer" unique_id=213681429]
-layout_mode = 2
-
-[node name="TermsLabel" type="Label" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer/TermsHBoxContainer" unique_id=1190756534]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Terms"
-
-[node name="TermsButton" type="TextureButton" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer/TermsHBoxContainer" unique_id=1263730234]
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-size_flags_horizontal = 10
-texture_normal = ExtResource("14_g5e3k")
-ignore_texture_size = true
-stretch_mode = 4
-
-[node name="AboutUsHBoxContainer" type="HBoxContainer" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer" unique_id=1446375052]
-layout_mode = 2
-
-[node name="AboutUsLabel" type="Label" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer/AboutUsHBoxContainer" unique_id=393586678]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "About Us"
-
-[node name="AboutUsButton" type="TextureButton" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer/AboutUsHBoxContainer" unique_id=251002691]
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-size_flags_horizontal = 10
-texture_normal = ExtResource("15_4h3f8")
-ignore_texture_size = true
-stretch_mode = 4
-
-[node name="ContactUsHBoxContainer" type="HBoxContainer" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer" unique_id=226538722]
-layout_mode = 2
-
-[node name="ContactUsLabel" type="Label" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer/ContactUsHBoxContainer" unique_id=333853444]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Contact Us"
-
-[node name="ContactUsButton" type="TextureButton" parent="PanelMarginContainer/ContentMarginContainer/VBoxContainer/ContactUsHBoxContainer" unique_id=882506279]
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-size_flags_horizontal = 10
-texture_normal = ExtResource("16_eg5fs")
-ignore_texture_size = true
-stretch_mode = 4
-
 [node name="PanelMarginContainer" type="MarginContainer" parent="." unique_id=1450362765]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -545,8 +426,6 @@ offset_left = -450.0
 offset_top = -750.0
 offset_right = 450.0
 offset_bottom = 750.0
-grow_horizontal = 2
-grow_vertical = 2
 theme = ExtResource("3_iri28")
 
 [node name="Panel" type="Panel" parent="PanelMarginContainer" unique_id=2020936688]
@@ -585,6 +464,126 @@ offset_right = 467.0
 offset_bottom = 778.0
 theme_override_styles/normal = ExtResource("11_qub3y")
 text = "Done"
+
+[node name="ContentMarginContainer" type="MarginContainer" parent="Icon" unique_id=1867407465]
+visible = false
+layout_mode = 0
+offset_left = 202.0
+offset_top = 531.0
+offset_right = 740.0
+offset_bottom = 1049.0
+theme = ExtResource("3_iri28")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Icon/ContentMarginContainer" unique_id=11291031]
+layout_mode = 2
+
+[node name="WebsiteHBoxContainer" type="HBoxContainer" parent="Icon/ContentMarginContainer/VBoxContainer" unique_id=888170673]
+layout_mode = 2
+
+[node name="WebsiteLabel" type="Label" parent="Icon/ContentMarginContainer/VBoxContainer/WebsiteHBoxContainer" unique_id=2126928553]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Website"
+
+[node name="WebsiteButton" type="TextureButton" parent="Icon/ContentMarginContainer/VBoxContainer/WebsiteHBoxContainer" unique_id=1918384297]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+texture_normal = ExtResource("11_m5wb0")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="FAQHBoxContainer" type="HBoxContainer" parent="Icon/ContentMarginContainer/VBoxContainer" unique_id=884334217]
+layout_mode = 2
+
+[node name="FAQLabel" type="Label" parent="Icon/ContentMarginContainer/VBoxContainer/FAQHBoxContainer" unique_id=1082337780]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "FAQ"
+
+[node name="FAQButton" type="TextureButton" parent="Icon/ContentMarginContainer/VBoxContainer/FAQHBoxContainer" unique_id=179851502]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+texture_normal = ExtResource("12_43ryc")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="PrivacyHBoxContainer" type="HBoxContainer" parent="Icon/ContentMarginContainer/VBoxContainer" unique_id=2063873843]
+layout_mode = 2
+
+[node name="PrivacyLabel" type="Label" parent="Icon/ContentMarginContainer/VBoxContainer/PrivacyHBoxContainer" unique_id=1668449605]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Privacy"
+
+[node name="PrivacyButton" type="TextureButton" parent="Icon/ContentMarginContainer/VBoxContainer/PrivacyHBoxContainer" unique_id=185063155]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+texture_normal = ExtResource("13_62rel")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="TermsHBoxContainer" type="HBoxContainer" parent="Icon/ContentMarginContainer/VBoxContainer" unique_id=213681429]
+layout_mode = 2
+
+[node name="TermsLabel" type="Label" parent="Icon/ContentMarginContainer/VBoxContainer/TermsHBoxContainer" unique_id=1190756534]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Terms"
+
+[node name="TermsButton" type="TextureButton" parent="Icon/ContentMarginContainer/VBoxContainer/TermsHBoxContainer" unique_id=1263730234]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+texture_normal = ExtResource("14_g5e3k")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="AboutUsHBoxContainer" type="HBoxContainer" parent="Icon/ContentMarginContainer/VBoxContainer" unique_id=1446375052]
+layout_mode = 2
+
+[node name="AboutUsLabel" type="Label" parent="Icon/ContentMarginContainer/VBoxContainer/AboutUsHBoxContainer" unique_id=393586678]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "About Us"
+
+[node name="AboutUsButton" type="TextureButton" parent="Icon/ContentMarginContainer/VBoxContainer/AboutUsHBoxContainer" unique_id=251002691]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+texture_normal = ExtResource("15_4h3f8")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="ContactUsHBoxContainer" type="HBoxContainer" parent="Icon/ContentMarginContainer/VBoxContainer" unique_id=226538722]
+layout_mode = 2
+
+[node name="ContactUsLabel" type="Label" parent="Icon/ContentMarginContainer/VBoxContainer/ContactUsHBoxContainer" unique_id=333853444]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Contact Us"
+
+[node name="ContactUsButton" type="TextureButton" parent="Icon/ContentMarginContainer/VBoxContainer/ContactUsHBoxContainer" unique_id=882506279]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+texture_normal = ExtResource("16_eg5fs")
+ignore_texture_size = true
+stretch_mode = 4
 
 [node name="IMC" type="TextureButton" parent="." unique_id=686117627]
 layout_mode = 1
@@ -634,13 +633,13 @@ autostart = true
 [connection signal="button_down" from="MenuGridContainer/SettingsButton" to="." method="_on_settings_button_button_down"]
 [connection signal="button_down" from="MenuGridContainer/ExitButton" to="." method="_on_exit_button_button_down"]
 [connection signal="button_down" from="Icon" to="." method="_on_icon_button_down"]
-[connection signal="button_down" from="PanelMarginContainer/Panel/IconBackButton" to="." method="_on_icon_back_button_button_down"]
-[connection signal="button_down" from="PanelMarginContainer/Panel/IconDoneButton" to="." method="_on_icon_done_button_button_down"]
-[connection signal="button_down" from="PanelMarginContainer/ContentMarginContainer/VBoxContainer/WebsiteHBoxContainer/WebsiteButton" to="." method="_on_website_button_button_down"]
-[connection signal="button_down" from="PanelMarginContainer/ContentMarginContainer/VBoxContainer/FAQHBoxContainer/FAQButton" to="." method="_on_faq_button_button_down"]
-[connection signal="button_down" from="PanelMarginContainer/ContentMarginContainer/VBoxContainer/PrivacyHBoxContainer/PrivacyButton" to="." method="_on_privacy_button_button_down"]
-[connection signal="button_down" from="PanelMarginContainer/ContentMarginContainer/VBoxContainer/TermsHBoxContainer/TermsButton" to="." method="_on_terms_button_button_down"]
-[connection signal="button_down" from="PanelMarginContainer/ContentMarginContainer/VBoxContainer/AboutUsHBoxContainer/AboutUsButton" to="." method="_on_about_us_button_button_down"]
-[connection signal="button_down" from="PanelMarginContainer/ContentMarginContainer/VBoxContainer/ContactUsHBoxContainer/ContactUsButton" to="." method="_on_contact_us_button_button_down"]
+[connection signal="button_down" from="Icon/PanelMarginContainer/Panel/IconBackButton" to="." method="_on_icon_back_button_button_down"]
+[connection signal="button_down" from="Icon/PanelMarginContainer/Panel/IconDoneButton" to="." method="_on_icon_done_button_button_down"]
+[connection signal="button_down" from="Icon/ContentMarginContainer/VBoxContainer/WebsiteHBoxContainer/WebsiteButton" to="." method="_on_website_button_button_down"]
+[connection signal="button_down" from="Icon/ContentMarginContainer/VBoxContainer/FAQHBoxContainer/FAQButton" to="." method="_on_faq_button_button_down"]
+[connection signal="button_down" from="Icon/ContentMarginContainer/VBoxContainer/PrivacyHBoxContainer/PrivacyButton" to="." method="_on_privacy_button_button_down"]
+[connection signal="button_down" from="Icon/ContentMarginContainer/VBoxContainer/TermsHBoxContainer/TermsButton" to="." method="_on_terms_button_button_down"]
+[connection signal="button_down" from="Icon/ContentMarginContainer/VBoxContainer/AboutUsHBoxContainer/AboutUsButton" to="." method="_on_about_us_button_button_down"]
+[connection signal="button_down" from="Icon/ContentMarginContainer/VBoxContainer/ContactUsHBoxContainer/ContactUsButton" to="." method="_on_contact_us_button_button_down"]
 [connection signal="button_down" from="IMC" to="." method="_on_imc_button_down"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
