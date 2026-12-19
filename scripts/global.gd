@@ -30,6 +30,10 @@ var bus_mute_state : bool
 signal answer_signal
 @warning_ignore("unused_signal")
 signal current_text
+## Emitted when cloud_load() finishes, whether the backend answered or not.
+## case_select awaits this so Loading_Cases() runs only after progress is
+## refreshed from the cloud (or the call has given up).
+signal cloud_load_complete
 
 var ByteBrew
 
@@ -149,6 +153,8 @@ func cloud_load() -> void:
 
 	if not SilentWolf.Auth.logged_in_player:
 
+		emit_signal("cloud_load_complete")
+
 		return
 
 
@@ -165,11 +171,15 @@ func cloud_load() -> void:
 			"Cloud load unavailable"
 		)
 
+		emit_signal("cloud_load_complete")
+
 		return
 
 	var cloud_data = sw_result.get("player_data", null)
 
 	if not cloud_data is Dictionary:
+
+		emit_signal("cloud_load_complete")
 
 		return
 
@@ -183,6 +193,8 @@ func cloud_load() -> void:
 	score = _read_progress_value(cloud_data, "score", score)
 
 	save_data()
+
+	emit_signal("cloud_load_complete")
 
 ## Reads one progress value from the cloud payload.  Values that are not
 ## whole numbers are ignored, so a damaged backend answer cannot replace the
