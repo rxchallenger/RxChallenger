@@ -16,7 +16,11 @@ extends Node
 ## singleton").
 
 ## The banner unit id of the Android app.
-const ANDROID_UNIT_ID := "ca-app-pub-3213953831362227/4065942055"
+##
+## Google's test banner id is used so test ads load on any device during
+## development.  Replace with your production unit id for release builds and
+## register test devices in your AdMob console to avoid invalid-activity issues.
+const ANDROID_UNIT_ID := "ca-app-pub-3940256099942544/2934735716"
 
 ## The banner unit id of the iOS build.  It is Google's public test id.
 const IOS_UNIT_ID := "ca-app-pub-3940256099942544/2934735716"
@@ -120,10 +124,12 @@ func _current_ad_size() -> AdSize:
 func _create_ad_view() -> void:
 	var unit_id := _banner_unit_id()
 	if unit_id.is_empty():
+		push_warning("banner: no unit id for this platform, banner disabled")
 		return
 	var size := _current_ad_size()
 	if size == null or size.width <= 0 or size.height <= 0:
 		# The AdMob plugin is not there, so there is no banner to create.
+		push_warning("banner: no valid ad size (AdMob plugin not available?), banner disabled")
 		return
 	print("banner: requesting unit %s at %dx%d" % [unit_id, size.width, size.height])
 	_ad_view = AdView.new(unit_id, size, AdPosition.Values.TOP)
