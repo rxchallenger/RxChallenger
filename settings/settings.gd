@@ -45,7 +45,9 @@ func _on_back_button_button_down() -> void:
 func _on_mute_button_pressed() -> void:
 	AudioServer.set_bus_mute(ScriptGlobal.master_bus, not AudioServer.is_bus_mute(ScriptGlobal.master_bus))
 	ScriptGlobal.bus_mute_state = AudioServer.is_bus_mute(ScriptGlobal.master_bus)
-	ScriptGlobal.save_data()
+	# Preserve the progress timestamp: the mute state is not progress, and
+	# re-stamping it here would make the local look newer than the cloud.
+	ScriptGlobal.save_data(ScriptGlobal.local_updated_at)
 
 func Mute_Button_Logic() -> void:
 	if AudioServer.is_bus_mute(ScriptGlobal.master_bus) == true:

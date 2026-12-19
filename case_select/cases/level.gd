@@ -90,6 +90,12 @@ func _ready() -> void:
 	HideTexture_Nodes_Logic()
 	HideTexture_Nodes_Visibility("hide")
 	AltTexture_Nodes_Visibility("show")
+	# The case has its own keyboard.  Focus the LineEdit without asking the
+	# system keyboard for one: on Android the soft keyboard would pop up over
+	# the banner that BannerManager shows at the bottom of the screen, and it
+	# covers the banner and the bottom of the board.  The custom keyboard
+	# handles the input, so the system keyboard must stay closed.
+	LineEdit_Node.virtual_keyboard_show_on_focus = false
 	LineEdit_Node.grab_focus()
 	GoNextButton_Logic()
 	#%ToolsPanel/%CDTimer.set_wait_time(0.1)

@@ -29,13 +29,16 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	ScriptGlobal.current_scene = get_tree().current_scene
-	# Fetch cloud progress before drawing cases so unlocked_cases reflects
-	# the latest server state on every entry to case select, not only at
-	# app startup (global.gd _ready may run before login, and Login.gd does
-	# not await cloud_load() before changing scene).  cloud_load() is awaited
-	# so Loading_Cases() runs only after progress is refreshed from the cloud.
+	# Make the local and cloud progress agree before drawing cases so
+	# unlocked_cases reflects the latest server state on every entry to case
+	# select, not only at app startup (global.gd _ready may run before login,
+	# and Login.gd does not await a sync before changing scene).
+	# sync_progress() uploads the local save when it is newer and otherwise
+	# applies the cloud copy, so a failed cloud save after a win cannot roll
+	# the local progress back.  It is awaited so Loading_Cases() runs only
+	# after progress is resolved.
 	if SilentWolf.Auth.logged_in_player:
-		await ScriptGlobal.cloud_load()
+		await ScriptGlobal.sync_progress()
 	Loading_Cases()
 	Case_1_Button.grab_focus()
 

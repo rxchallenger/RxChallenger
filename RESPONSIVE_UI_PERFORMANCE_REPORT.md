@@ -110,12 +110,12 @@ The letterbox bars are tinted with `LETTERBOX_COLOR` (`Color(0.934, 0.9375, 0.91
 | # | Defect | Root cause | Fix |
 |---|--------|-----------|-----|
 | 1 | **Unbounded await on the backend** — the app could freeze forever | SilentWolf emits its `sw_*_complete` signals **only** when `SWUtils.check_http_response()` returns true; on a failed request the signal never fires. `HTTPRequest` has no default timeout and SilentWolf sets none | New `scripts/signal_timeout.gd` (`SignalTimeout.wait()`) gives every backend await a 10 s deadline (`ScriptGlobal.BACKEND_TIMEOUT`) and returns `null` on timeout. The **vendored addon was deliberately left untouched** |
-| 2 | **Cloud progress was never restored** | `await SilentWolf.Auth.auto_login_player()` returns immediately (it only *starts* the request — verified empirically on Godot 4.7), so `cloud_load()` ran before the session existed and its result was discarded | `_ready()` now awaits `sw_session_check_complete` through `SignalTimeout.wait`, then `cloud_load()` |
+| 2 | **Cloud progress was never restored** | `await SilentWolf.Auth.auto_login_player()` returns immediately (it only *starts* the request — verified empirically on Godot 4.7), so `cloud_load()` ran before the session existed and its result was discarded | `_ready()` now awaits `sw_session_check_complete` through `SignalTimeout.wait`, then `ScriptGlobal.sync_progress()`. The sync fetches the cloud copy and merges it with the local (newer side wins; see §11). `Login.gd` and `case_select.gd` await the same sync before changing scenes / drawing the case list, so a restored session is covered on every entry. The old `cloud_load()` function was replaced by `sync_progress()` |
 | 3 | **Player stuck on the solved case** | `Win()` awaited the leaderboard submission *before* releasing the Next button | The button is released first; the leaderboard call moved into a bounded `_submit_leaderboard_score()` helper |
 | 4 | **Crash in pinch-to-zoom** | `event.size` was read on `InputEventScreenTouch` / `InputEventScreenDrag`, which have no `size` property | Replaced with `events.size() <= 1` |
 | 5 | **Crash on every scene teardown** | Six scripts read `get_tree().current_scene.name` in `_on_tree_exiting()`, where `current_scene` is already `null` | Null-guarded in `main_menu`, `case_select`, `exit_menu`, `settings`, `splash_screen`, `level` |
 | 6 | **Type error on unknown drug names** | `Dictionary.get()` without a default returned `null` into a `String` variable | All reads wrapped in `str(... .get(key, ""))` (`level.gd`, `database.gd`) |
-| 7 | **Crash on an unreadable save file** | `FileAccess.open()` result used without a null check | Null-checked in `save_data()` / `load_data()`; the loaded values are **type-validated** (`TYPE_INT`×4, `TYPE_BOOL`) and a damaged file falls back to `initialize_data()` instead of feeding nulls into the progress |
+| 7 | **Crash on an unreadable save file** | `FileAccess.open()` result used without a null check | Null-checked in `save_data()` / `load_data()`; the loaded values are **type-validated** (`TYPE_INT`×4, `TYPE_BOOL`) and a damaged file falls back to `initialize_data()` instead of feeding nulls into the progress. The save now carries a sixth `updated_at` value (Unix seconds, the merge key); it is read only when trailing data exists, so legacy five-value saves load without a decode error and their timestamp is unknown (0), which lets a newer cloud copy still win. The mute toggle passes the current progress timestamp through so changing mute does not re-stamp the progress |
 | 8 | **Wrong keyboard answered the keystrokes** | The keyboard collected its buttons with `get_tree().get_nodes_in_group("Keyboard_Buttons_Gp")` — a **tree-wide** query that returned the buttons of *both* keyboards | Buttons are now collected from the keyboard's own `KeyboardPanel` subtree |
 | 9 | **Quadratic database filter** | `filter_database()` collected matches into a list and then searched that list again for every entry — an O(N²) walk over ~1 000 entries on every keystroke, plus a `RegEx` compiled per keystroke | Single pass over a cached uppercase name array; the regex is compiled once in `_ready()` |
 | 10 | **Every image download ran twice** | `image_download_api.gd` emitted `res_received` twice | Duplicate emission removed; a 15 s request timeout added |
@@ -273,7 +273,7 @@ A separate 15-check probe was run against the real scenes at each of the six res
 - Physical-device rendering on real Android/iOS hardware.
 - Real AdMob ad loading, the rewarded-ad reward callback and banner/interstitial presentation on a device. *The desktop probe exercises the button's state machine and the "no ad unit on this platform" branch; the plugin's `_plugin` handle is `null` off-Android, so the real load/show/callback path was never executed.*
 - A real Web export run (the web-only image-download path was exercised in code, but not against the live GitHub-hosted asset URLs in a browser).
-- Live SilentWolf login / registration / cloud-sync / leaderboard round-trips (the code path is now bounded and null-checked, but the backend calls themselves were not executed against the live service).
+- Live SilentWolf login / registration / cloud-sync / leaderboard round-trips (the code path is bounded and null-checked, and the sync merge/save logic was headless-tested — 32/32 checks covering the newer-wins decision, tie/unknown favour local, legacy five-value saves and the apply path — but the backend calls themselves were not executed against the live service).
 - Android lifecycle: backgrounding, rotation lock, process death and save restoration.
 - Real touch input. The probe injects synthetic mouse events; the same `Control` hit-testing path is used by touch, but real finger input on glass was not exercised.
 
@@ -285,7 +285,7 @@ A separate 15-check probe was run against the real scenes at each of the six res
 2. **Tip panel visually overlaps the virtual keyboard** on the case screen. Compared against the pre-change screenshots — this is the original layout, not a regression. Fixing it needs a design decision about whether the card should push the keyboard down or float above it.
 3. **`_on_load_interstitial_pressed()` is dead code** in `level.gd` — it is connected to nothing, and it loads a *rewarded* ad using the *interstitial* unit id. Left untouched because changing ad logic without a concrete mandate is out of scope; it should either be wired to the interstitial unit or deleted.
 4. **`ScriptGlobal.previous_scene` is written but never read** — six scripts assign it in `_on_tree_exiting()`; no code consumes it. Harmless, but it is dead state.
-5. **The local save file is not cleared on logout** — `initialize_data()` resets the in-memory values and pushes to the cloud, but `user://save_file.save` keeps the old progress on disk. That is a business decision, left as-is.
+5. **Logout does not clear the local save** — that is deliberate: logging out clears only the session, while `initialize_data()` resets the in-memory values and leaves `user://save_file.save` untouched and no longer pushes defaults to the cloud (that could overwrite real cloud progress). On the next sync after login, the local save is uploaded when it is newer or tied and the cloud copy is applied when it is newer, so progress survives login/logout cycles. The deliberate full reset is the trash button, which deletes the cloud data and saves defaults.
 6. **`CaseSceneValidator.gd` and `FixExportBindings.gd`** sit in the project root as developer tools. They are tracked in git; consider moving them to a `tools/` directory.
 7. **Ad init ordering** — `MobileAds.initialize()` is now called before the session check, so the first banner request can still race the SDK's own init on a cold start. AdMob buffers this internally, so it is not a defect, but it is worth a look if banners appear late on first launch.
 8. **AdMob plugin accumulates signal connections** — found during the regression round. In `addons/admob/src/api/RewardedAd.gd`, `register_callbacks()` adds **five permanent plugin-signal connections** on every `RewardedAd.new()`, and `show()` adds another one per show **without `CONNECT_ONE_SHOT`**. With roughly two ad loads per case across 160 cases, the connection count grows without bound. This is in the third-party addon, so it is **reported, not patched**; the app-side fix would be to reuse a single `RewardedAd` instance and to disconnect the callbacks in `_exit_tree()`.
@@ -308,7 +308,7 @@ A separate 15-check probe was run against the real scenes at each of the six res
 1. **Run a physical-device pass** on the six resolutions (or their real equivalents) before the next release — the simulation cannot cover GPU, OEM or lifecycle behaviour.
 2. **Add a resolution-regression harness to the repo** as a proper test script rather than a scratch file, so every future layout change can be re-measured automatically. The probe used for the regression round (§3.4) does exactly this — geometry, hit-testing, drift and state checks at the six resolutions — and is the natural starting point.
 3. **Wire up or delete `_on_load_interstitial_pressed()`** — it currently mislabels a rewarded ad as an interstitial.
-4. **Add a Godot unit-test suite** for the pieces that are now pure logic and deserve it: `SignalTimeout.wait()` (timeout path, one-shot path, null-signal path), `SignalTimeout`-guarded cloud load/save, the save-file type validation, and `ResponsiveSlide.scale_animation()` idempotency.
+4. **Add a Godot unit-test suite** for the pieces that are now pure logic and deserve it: `SignalTimeout.wait()` (timeout path, one-shot path, null-signal path), `SignalTimeout`-guarded cloud load/save, the save-file type validation, the sync merge decision (newer-wins, ties/unknown favour local, legacy five-value saves) and a timestamped save/load round-trip, and `ResponsiveSlide.scale_animation()` idempotency.
 
 **Medium value**
 5. **Move the drug picture cache out of the scene** into a shared `DrugsGlobal` helper — `level.gd` and `database.gd` currently each build their own copy of the same map.
@@ -339,10 +339,48 @@ A separate 15-check probe was run against the real scenes at each of the six res
 | Existing visual design and functionality preserved | ✅ no colour, font, asset or gameplay change |
 | Performance: rendering, GDScript, loading, mobile, network, resources | ✅ 9 concrete improvements, none speculative (all remove measurable work) |
 | Stability: runtime errors, crashes, invalid refs, signals, transitions, Android, Web | ✅ 13 defects fixed; Android/Web paths reviewed and hardened |
-| Auth / cloud / ads / business logic untouched without a concrete issue | ✅ the addon was left untouched; the timeout was added app-side; rewarded-ad grant still only on `on_user_earned_reward` |
+| Auth / cloud / ads / business logic untouched without a concrete issue | ✅ the addon was left untouched; the timeout was added app-side; rewarded-ad grant still only on `on_user_earned_reward`. The app-side cloud sync was later extended with the newer-wins merge (§11); the addon itself was still not modified |
 | Godot 4.7 compatibility | ✅ verified on 4.7-rc2; `await` in a static function confirmed working |
 | No medical data invented | ✅ the drug databases were not modified |
 | Backup / Git checkpoint before significant changes | ✅ eight checkpoints, listed in §5 |
 | Errors and warnings not silently ignored | ✅ each fix carries an explanatory comment; production `print()` removed |
 | Nothing claimed as tested that was not tested | ✅ §7 explicitly separates simulated from device validation |
 | Reported interaction bugs (database shift, arrow clicks, reward button) | ✅ root cause traced, failing check captured first, fixed and re-verified at all six resolutions — 0 failures (§3.4) |
+
+---
+
+## 11. Post-audit addition: offline→cloud progress sync (2026-12-19)
+
+This section documents the progress sync added after the audit was written. It supersedes the `cloud_load()` description in §3.2 row 2 and the "local save not cleared on logout" note in §8 item 5.
+
+**Goal:** a player who played offline (or never logged in) and logs in later must not lose local case/score progress; the cloud copy wins when it is newer.
+
+**Implementation**
+
+| File | Change |
+|------|--------|
+| `scripts/global.gd` | `save_data()` takes an optional `updated_at` (Unix seconds; defaults to now) and writes it as the sixth save value. `load_data()` reads that sixth value only when trailing data exists, so legacy five-value saves load without a decode error; a missing/non-int timestamp is stored as 0 (unknown). `cloud_save()` sends the same timestamp as `updated_at`. New `sync_progress()` fetches the cloud copy and merges it: `_resolve_sync_action()` returns `upload` when the local is newer, tied, or unknown (or the cloud has no usable progress) and `apply` when the cloud timestamp is newer. Applying writes the cloud values back to the local save with the cloud timestamp, so the local mirrors the cloud and cannot be re-uploaded or rolled back. `_read_progress_value()` accepts ints and floats (JSON numbers can arrive as doubles) and falls back per value. `initialize_data()` no longer pushes defaults to the cloud. |
+| `addons/silent_wolf/Auth/Login.gd` | `login_success()` awaits `sync_progress()` before changing scenes. |
+| `case_select/case_select.gd` | `_ready()` awaits `sync_progress()` before drawing the case list, because the autoload's `_ready` can run before login. |
+| `settings/settings.gd` | Mute saves with the current progress timestamp, so changing mute does not make the local look newer than the cloud. |
+
+**Merge rules (newer side wins):**
+
+| Situation | Result |
+|-----------|--------|
+| Local newer than cloud | Upload the local |
+| Local tied with cloud | Upload the local (offline progress is not discarded) |
+| Cloud newer than local | Apply the cloud values and rewrite the local with the cloud timestamp |
+| Cloud has no usable progress | Upload the local (it is the only copy) |
+| Cloud unreachable / times out after `BACKEND_TIMEOUT` | Keep the local; the sync fails soft (warning only) |
+| Legacy local (no timestamp, 0) vs timestamped cloud | Apply the cloud (0 is the oldest possible value) |
+| Timestamped local vs legacy cloud (0) | Upload the local |
+| Both unknown (0 vs 0) | Upload the local |
+
+**Verified:** a temporary headless harness (32/32 checks, exit 0, no app script errors) covered the pure resolver cases, a timestamped save/load round-trip, a legacy five-value save load (values intact, timestamp 0, no decode error), and the apply path (cloud values written and the local timestamp mirrored). The harness and its save/session backups were removed afterwards and the real user save/session restored.
+
+**Known limitations:**
+
+- The merge assumes the device that syncs is the device that made the progress; merging progress from two offline devices needs a different design.
+- A reinstall with a legacy (untimestamped) cloud payload and no local save uploads the local defaults, because both timestamps are 0 — an accepted edge of the rules above.
+- The live SilentWolf backend round-trip was not executed, and these source changes are not yet in an exported build; a rebuild/reinstall is needed to exercise them on device.

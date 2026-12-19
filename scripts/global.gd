@@ -26,6 +26,11 @@ var score :int
 var master_bus = AudioServer.get_bus_index("Master")
 var bus_mute_state : bool
 
+## Timestamp (Unix seconds) of the last local progress change.  Used to
+## decide whether the local save or the cloud copy is newer when syncing.
+## 0 means unknown (for example a save written before timestamps existed).
+var local_updated_at :int = 0
+
 @warning_ignore("unused_signal")
 signal answer_signal
 @warning_ignore("unused_signal")
@@ -60,16 +65,25 @@ func _on_window_size_changed() -> void:
 	ResponsiveSlide.update_all.call_deferred()
 
 
-func save_data() -> void:
+## Writes the local progress.  The timestamp records when the progress was
+## last changed; it is what the cloud sync compares against.  Passing the
+## current local_updated_at (or 0 to keep it unknown) for a non-progress
+## change such as the mute state prevents that change from making the local
+## progress look newer than it is.
+func save_data(updated_at :int = -1) -> void:
 	var file :FileAccess = FileAccess.open(SAVE_FILE, FileAccess.WRITE)
 	if file == null:
 		push_warning("Could not write the save file: " + error_string(FileAccess.get_open_error()))
 		return
+	if updated_at < 0:
+		updated_at = int(Time.get_unix_time_from_system())
+	local_updated_at = updated_at
 	file.store_var(total_cases)
 	file.store_var(unlocked_cases)
 	file.store_var(current_case)
 	file.store_var(score)
 	file.store_var(bus_mute_state)
+	file.store_var(updated_at)
 	file.close()
 
 func load_data() -> void:
@@ -101,6 +115,13 @@ func load_data() -> void:
 
 	var saved_mute_state = file.get_var()
 
+	# The sixth value (the progress timestamp) only exists in saves written
+	# by the newer version.  Reading it unconditionally would print a decode
+	# error on the older five-value saves, so check for trailing data first.
+	var saved_updated_at :Variant = null
+	if file.get_position() < file.get_length():
+		saved_updated_at = file.get_var()
+
 	file.close()
 
 	# A truncated or damaged file used to feed nulls straight into the
@@ -124,6 +145,14 @@ func load_data() -> void:
 
 	bus_mute_state = saved_mute_state
 
+	if typeof(saved_updated_at) == TYPE_INT:
+		local_updated_at = saved_updated_at
+	else:
+		# Saves written before timestamps existed have no sixth value:
+		# treat the progress timestamp as unknown so a newer cloud copy
+		# can still win.
+		local_updated_at = 0
+
 
 	AudioServer.set_bus_mute(
 		master_bus,
@@ -136,7 +165,8 @@ func cloud_save() -> void:
 		"total_cases" = total_cases,
 		"unlocked_cases" = unlocked_cases,
 		"current_case" = current_case,
-		"score" = score
+		"score" = score,
+		"updated_at" = _progress_timestamp()
 	}
 	var sw_result = await SignalTimeout.wait(
 		SilentWolf.Players.sw_save_player_data_complete,
@@ -145,12 +175,25 @@ func cloud_save() -> void:
 	)
 	if sw_result == null:
 		push_warning("The cloud save did not answer in time.")
-func cloud_load() -> void:
 
+## Returns the progress timestamp to store in the cloud: the local timestamp
+## when known, otherwise the current time (a local save without a timestamp
+## is uploaded as if it were just written).
+func _progress_timestamp() -> int:
+	if local_updated_at > 0:
+		return local_updated_at
+	return int(Time.get_unix_time_from_system())
+
+## Makes the local save and the cloud copy agree.  The newer side wins: the
+## local is uploaded when it is newer (or timestamps are tied), so progress
+## made offline is saved to the cloud when the user logs in; the cloud values
+## are applied and written back to the local save with the cloud timestamp
+## when the cloud is newer, so the local mirrors the cloud and the next sync
+## cannot loop or roll the local back to an older value.  A cloud that cannot
+## be reached leaves the local progress untouched.
+func sync_progress() -> void:
 	if not SilentWolf.Auth.logged_in_player:
-
 		return
-
 
 	var sw_result = await SignalTimeout.wait(
 		SilentWolf.Players.sw_get_player_data_complete,
@@ -158,31 +201,51 @@ func cloud_load() -> void:
 		func(): SilentWolf.Players.get_player_data(SilentWolf.Auth.logged_in_player)
 	)
 
-
 	if sw_result == null or not sw_result.get("success", false):
-
-		push_warning(
-			"Cloud load unavailable"
-		)
-
+		push_warning("Cloud sync unavailable; keeping local progress.")
 		return
 
 	var cloud_data = sw_result.get("player_data", null)
-
 	if not cloud_data is Dictionary:
-
+		# Nothing usable for this player: the local progress is the only copy.
+		await cloud_save()
 		return
 
+	var cloud_updated_at := _read_progress_value(cloud_data, "updated_at", 0)
+	var action := _resolve_sync_action(local_updated_at, cloud_updated_at, _cloud_has_progress(cloud_data))
 
+	if action == "upload":
+		await cloud_save()
+	else:
+		_apply_cloud_progress(cloud_data, cloud_updated_at)
+
+## Pure merge decision: "upload" when the local should be sent to the cloud,
+## "apply" when the cloud should replace the local progress.  The newer side
+## wins; ties and unknown timestamps favor the local, so progress made
+## offline is not discarded.  A timestamped cloud still beats a legacy local
+## without a timestamp, because 0 is the oldest possible value.  When the
+## cloud has no usable progress the local is uploaded (it is the only copy).
+func _resolve_sync_action(local_updated_at :int, cloud_updated_at :int, cloud_has_progress :bool) -> String:
+	if not cloud_has_progress:
+		return "upload"
+	if cloud_updated_at > local_updated_at:
+		return "apply"
+	return "upload"
+
+func _cloud_has_progress(cloud_data :Dictionary) -> bool:
+	for key in ["total_cases", "unlocked_cases", "current_case", "score"]:
+		if cloud_data.has(key):
+			return true
+	return false
+
+func _apply_cloud_progress(cloud_data :Dictionary, cloud_updated_at :int) -> void:
 	total_cases = _read_progress_value(cloud_data, "total_cases", total_cases)
-
 	unlocked_cases = _read_progress_value(cloud_data, "unlocked_cases", unlocked_cases)
-
 	current_case = _read_progress_value(cloud_data, "current_case", current_case)
-
 	score = _read_progress_value(cloud_data, "score", score)
-
-	save_data()
+	# Mirror the cloud timestamp so the local save stays in sync with the
+	# cloud instead of looking newer and being uploaded again.
+	save_data(cloud_updated_at)
 
 ## Reads one progress value from the cloud payload.  Accepts both ints and
 ## floats (JSON numbers often arrive as doubles), converting to int.  Values
@@ -200,20 +263,16 @@ func initialize_data() -> void:
 	unlocked_cases = 1
 	current_case = 1
 	score = 0
+	local_updated_at = 0
 	player_data = {
 		"total_cases" = 160,
 		"unlocked_cases" = 1,
 		"current_case" = 1,
 		"score" = 0
 	}
-	if SilentWolf.Auth.logged_in_player:
-		var sw_result = await SignalTimeout.wait(
-			SilentWolf.Players.sw_save_player_data_complete,
-			BACKEND_TIMEOUT,
-			func(): SilentWolf.Players.save_player_data(SilentWolf.Auth.logged_in_player, player_data)
-		)
-		if sw_result == null:
-			push_warning("The cloud save did not answer in time.")
+	# No cloud push here: the next sync (login, app start, case select) fetches
+	# the cloud and applies it when it is newer.  Pushing defaults here could
+	# overwrite real cloud progress when the local save was missing or damaged.
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(LETTERBOX_COLOR)
 	load_data()
@@ -239,8 +298,8 @@ func _ready() -> void:
 			pass
 	# The session check is awaited on its own signal: auto_login_player()
 	# only starts the request, it does not wait for it.  Without this the
-	# cloud progress was loaded before the session existed and was therefore
+	# cloud progress was synced before the session existed and was therefore
 	# always discarded.
 	SilentWolf.Auth.auto_login_player()
 	await SignalTimeout.wait(SilentWolf.Auth.sw_session_check_complete, BACKEND_TIMEOUT)
-	await cloud_load()
+	await sync_progress()

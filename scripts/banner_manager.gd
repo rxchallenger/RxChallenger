@@ -132,14 +132,19 @@ func _create_ad_view() -> void:
 		# The AdMob plugin is not there, so there is no banner to create.
 		push_warning("banner: no valid ad size (AdMob plugin not available?), banner disabled")
 		return
+	print("banner: AdMob plugin version ", MobileAds.get_version())
 	print("banner: requesting unit %s at %dx%d" % [unit_id, size.width, size.height])
-	_ad_view = AdView.new(unit_id, size, AdPosition.Values.BOTTOM)
+	_ad_view = AdView.new(unit_id, size, AdPosition.BOTTOM)
 	_ad_view_size = size
 	_ad_view.ad_listener.on_ad_loaded = _on_ad_loaded
 	_ad_view.ad_listener.on_ad_failed_to_load = _on_ad_failed_to_load
 	_ad_view.ad_listener.on_ad_impression = _on_ad_impression
-	_ad_view.show()
+	# Load the ad before showing the view. The plugin sample does the same:
+	# show() before load_ad() leaves the native view in a state where the
+	# callback may never arrive.
 	_ad_view.load_ad(AdRequest.new())
+	_ad_view.show()
+	print("banner: load_ad called for %s" % unit_id)
 
 
 ## Destroys the native banner view.
@@ -160,4 +165,9 @@ func _on_ad_impression() -> void:
 
 
 func _on_ad_failed_to_load(load_ad_error : LoadAdError) -> void:
+	# The v5.1.0 plugin builds the error object from the native payload and
+	# hands us null when that payload is empty.
+	if load_ad_error == null:
+		push_warning("banner: the ad failed to load (no error detail)")
+		return
 	push_warning("banner: the ad failed to load, code %d, %s" % [load_ad_error.code, load_ad_error.message])

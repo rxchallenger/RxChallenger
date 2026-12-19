@@ -36,7 +36,7 @@ anchors_preset = -1
 anchor_left = 0.037037
 anchor_right = 0.962963
 offset_top = 50.0
-offset_bottom = 1050.0
+offset_bottom = 1008.0
 grow_horizontal = 2
 theme = ExtResource("1_oreib")
 
@@ -112,8 +112,10 @@ anchor_left = 0.02
 anchor_top = 0.5
 anchor_right = 0.979
 anchor_bottom = 0.5
-offset_top = -374.5
-offset_bottom = 451.5
+offset_left = 3.8146973e-05
+offset_top = -381.0
+offset_right = 6.1035156e-05
+offset_bottom = 462.0
 grow_horizontal = 2
 grow_vertical = 2
 

@@ -11,6 +11,13 @@ var max_scores = 10
 
 
 func _ready():
+	# The @tool script also runs in the editor, where the SilentWolf autoload
+	# can be missing its Scores member (stale autoload/script). A direct
+	# SilentWolf.Scores access then hard-errors, so check it first. The
+	# runtime autoload always provides Scores, so normal behavior is unchanged.
+	if SilentWolf == null or SilentWolf.get("Scores") == null:
+		print("WARNING: SilentWolf.Scores is not available; skipping leaderboard load.")
+		return
 	print("SilentWolf.Scores.leaderboards: " + str(SilentWolf.Scores.leaderboards))
 	print("SilentWolf.Scores.ldboard_config: " + str(SilentWolf.Scores.ldboard_config))
 	var scores = SilentWolf.Scores.scores

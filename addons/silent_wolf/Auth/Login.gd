@@ -27,10 +27,11 @@ func _on_login_complete(sw_result: Dictionary) -> void:
 func login_success() -> void:
 	var scene_name = SilentWolf.auth_config.redirect_to_scene
 	SWLogger.info("logged in as: " + str(SilentWolf.Auth.logged_in_player))
-	# Await cloud load so progress is in memory before the scene changes;
-	# otherwise case_select loads before unlocked_cases is updated.
+	# Await the cloud sync so progress is in memory before the scene changes;
+	# the sync uploads the local save when it is newer, so progress made
+	# offline before logging in is not lost.
 	if SilentWolf.Auth.logged_in_player:
-		await ScriptGlobal.cloud_load()
+		await ScriptGlobal.sync_progress()
 	get_tree().change_scene_to_file(scene_name)
 
 
