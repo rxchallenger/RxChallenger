@@ -149,8 +149,6 @@ func cloud_load() -> void:
 
 	if not SilentWolf.Auth.logged_in_player:
 
-		emit_signal("cloud_load_complete")
-
 		return
 
 
@@ -167,15 +165,11 @@ func cloud_load() -> void:
 			"Cloud load unavailable"
 		)
 
-		emit_signal("cloud_load_complete")
-
 		return
 
 	var cloud_data = sw_result.get("player_data", null)
 
 	if not cloud_data is Dictionary:
-
-		emit_signal("cloud_load_complete")
 
 		return
 
@@ -189,8 +183,6 @@ func cloud_load() -> void:
 	score = _read_progress_value(cloud_data, "score", score)
 
 	save_data()
-
-	emit_signal("cloud_load_complete")
 
 ## Reads one progress value from the cloud payload.  Accepts both ints and
 ## floats (JSON numbers often arrive as doubles), converting to int.  Values
