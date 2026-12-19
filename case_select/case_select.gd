@@ -32,12 +32,10 @@ func _ready() -> void:
 	# Fetch cloud progress before drawing cases so unlocked_cases reflects
 	# the latest server state on every entry to case select, not only at
 	# app startup (global.gd _ready may run before login, and Login.gd does
-	# not await cloud_load() before changing scene).  cloud_load() starts an
-	# async backend call and returns immediately; we await its completion
-	# signal so Loading_Cases() runs only after progress is refreshed.
+	# not await cloud_load() before changing scene).  cloud_load() is awaited
+	# so Loading_Cases() runs only after progress is refreshed from the cloud.
 	if SilentWolf.Auth.logged_in_player:
-		ScriptGlobal.cloud_load()
-		await ScriptGlobal.cloud_load_complete
+		await ScriptGlobal.cloud_load()
 	Loading_Cases()
 	Case_1_Button.grab_focus()
 

@@ -196,14 +196,17 @@ func cloud_load() -> void:
 
 	emit_signal("cloud_load_complete")
 
-## Reads one progress value from the cloud payload.  Values that are not
-## whole numbers are ignored, so a damaged backend answer cannot replace the
-## progress with something that breaks the case selection.
+## Reads one progress value from the cloud payload.  Accepts both ints and
+## floats (JSON numbers often arrive as doubles), converting to int.  Values
+## that are not numbers are ignored, so a damaged backend answer cannot
+## replace the progress with something that breaks the case selection.
 func _read_progress_value(source :Dictionary, key :String, fallback :int) -> int:
 	var value = source.get(key, fallback)
-	if typeof(value) != TYPE_INT:
-		return fallback
-	return value
+	if typeof(value) == TYPE_INT:
+		return value
+	if typeof(value) == TYPE_REAL:
+		return int(value)
+	return fallback
 func initialize_data() -> void:
 	total_cases = 160
 	unlocked_cases = 1
